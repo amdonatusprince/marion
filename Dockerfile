@@ -17,6 +17,6 @@ COPY --from=build --chown=node:node /app/shared ./shared
 COPY --from=build --chown=node:node /app/scenarios ./scenarios
 COPY --from=build --chown=node:node /app/samples ./samples
 RUN mkdir -p /data && chown node:node /data
-USER node
 EXPOSE 8080
-CMD ["node", "--import", "tsx", "server/main.ts"]
+# Hosts mount the disk as root. This hands it to the "node" user, then runs the server as that user and never as root.
+CMD ["sh", "-c", "chown -R node:node /data && exec setpriv --reuid=node --regid=node --clear-groups node --import tsx server/main.ts"]

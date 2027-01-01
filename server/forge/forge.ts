@@ -65,7 +65,7 @@ export async function forge(pages: string[], source: { url: string; id: string }
 
   // 1. Investigator: facts with exact quotes.
   progress('reading', `Reading ${pages.length} pages`);
-  const found = await askJson({ schema: InvestigatorDraft, system: PROMPTS.investigator, input: report, level: 'high', timeoutMs: 200_000 });
+  const found = await askJson({ schema: InvestigatorDraft, system: PROMPTS.investigator, document: report, input: 'The report is the first message.', timeoutMs: 200_000 });
   if (!found.enough_evidence) return { ok: false, why: 'This report doesn’t contain enough evidence to build a simulation.', missing: found.missing.slice(0, 6) };
   await fixQuotes(pages, report, found, notes);
   if (found.facts.length < 6) return { ok: false, why: 'Too few facts could be matched to exact words in this report.', missing: found.missing.slice(0, 6) };
@@ -131,9 +131,9 @@ async function fixQuotes(pages: string[], report: string, found: InvestigatorDra
   let bad = found.facts.filter((f) => !locate(f));
   if (bad.length) {
     const fixed = await askJson({
-      schema: QuoteFixes, level: 'low', timeoutMs: 120_000,
+      schema: QuoteFixes, document: report, timeoutMs: 120_000,
       system: 'These quotes were not found word for word in the report. For each fact, copy 8 to 35 consecutive words from one page that support it, and give the page from the nearest [[PAGE n]] marker above. Leave a fact out if the report doesn’t support it.',
-      input: `${JSON.stringify(bad.map(({ id, statement, page, quote }) => ({ id, statement, page, quote })))}\n\n${report}`,
+      input: `${JSON.stringify(bad.map(({ id, statement, page, quote }) => ({ id, statement, page, quote })))}`,
     });
     for (const f of bad) Object.assign(f, fixed.facts.find((x) => x.id === f.id) ?? {});
     bad = bad.filter((f) => !locate(f));
@@ -145,8 +145,8 @@ async function fixQuotes(pages: string[], report: string, found: InvestigatorDra
 async function audit(report: string, found: InvestigatorDraft, notes: string[]) {
   const claims = found.facts.filter((f) => f.known_by.length).map(({ id, statement, known_by }) => ({ fact: id, statement, crew: known_by }));
   const { checks } = await askJson({
-    schema: AuditorDraft, system: PROMPTS.auditor, level: 'medium', timeoutMs: 200_000,
-    input: `CREW: ${JSON.stringify(found.crew.map(({ id, job }) => ({ id, job })))}\nCLAIMS: ${JSON.stringify(claims)}\n\n${report}`,
+    schema: AuditorDraft, system: PROMPTS.auditor, document: report, timeoutMs: 200_000,
+    input: `CREW: ${JSON.stringify(found.crew.map(({ id, job }) => ({ id, job })))}\nCLAIMS: ${JSON.stringify(claims)}`,
   });
   let dropped = 0;
   const facts = found.facts.map((f) => ({
@@ -177,7 +177,7 @@ async function writeRules(report: string, known: string, base: Base, job: string
   let feedback = '';
   let problems: Problem[] = [];
   for (let attempt = 1; attempt <= 4; attempt++) {
-    const d = await askJson({ schema: WriterDraft, system: PROMPTS.writer, input: `${known}${feedback}\n\n${report}`, level: 'high', timeoutMs: 240_000 });
+    const d = await askJson({ schema: WriterDraft, system: PROMPTS.writer, document: report, input: `${known}${feedback}`, timeoutMs: 240_000 });
     const scenario = {
       ...base,
       seat: { job: cut(job, 80), brief: d.brief.slice(0, 4).map((b) => cut(b, 320)), goal: cut(d.goal, 200) },
@@ -207,10 +207,10 @@ async function buildScene(view: '3d_site' | '2d', pages: string[], report: strin
   let feedback = '';
   let problems: Problem[] = [];
   for (let attempt = 1; attempt <= 4; attempt++) {
-    const input = `${known}\nMinutes in the simulation: ${scenario.clock.length}${feedback}\n\n${report}`;
+    const input = `${known}\nMinutes in the simulation: ${scenario.clock.length}${feedback}`;
     let scene: unknown;
     if (view === '3d_site') {
-      const d = await askJson({ schema: Scene3DDraft, system: PROMPTS.scene3d, input, level: 'medium', timeoutMs: 200_000 });
+      const d = await askJson({ schema: Scene3DDraft, system: PROMPTS.scene3d, document: report, input, timeoutMs: 200_000 });
       for (const o of d.objects) {
         o.id = slug(o.id); o.label = cut(o.label, 70); o.inspect = cut(o.inspect, 320); o.reveals = o.inspect ? real(o.reveals) : [];
         // An object is confirmed only if code can find its quote.
@@ -220,7 +220,7 @@ async function buildScene(view: '3d_site' | '2d', pages: string[], report: strin
       settle(d.objects);
       scene = { view, ...d, connections: d.connections.map((c) => ({ ...c, from: slug(c.from), to: slug(c.to) })), hazard: { ...d.hazard, source: slug(d.hazard.source), flag } };
     } else {
-      const d = await askJson({ schema: Scene2DDraft, system: PROMPTS.scene2d, input, level: 'medium', timeoutMs: 200_000 });
+      const d = await askJson({ schema: Scene2DDraft, system: PROMPTS.scene2d, document: report, input, timeoutMs: 200_000 });
       for (const p of d.places) p.id = slug(p.id); for (const l of d.links) { l.from = slug(l.from); l.to = slug(l.to); }
       const focus = frame(d);
       const lost = (b: boolean) => (b ? { all: [`flag:${flag}`], any: [], none: [] } : null);

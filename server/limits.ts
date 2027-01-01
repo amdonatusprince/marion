@@ -6,7 +6,7 @@ import { env } from './env.ts';
 
 export function visitor(c: Context): string {
   // Only trust the forwarded address when the app is known to sit behind the host's own proxy.
-  const forwarded = env.trustProxy ? c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() : undefined;
+  const forwarded = env.trustProxy ? (c.req.header('x-real-ip') ?? c.req.header('x-forwarded-for')?.split(',').at(-1))?.trim() : undefined;
   if (forwarded) return forwarded;
   try { return getConnInfo(c).remote.address ?? 'unknown'; } catch { return 'unknown'; }
 }

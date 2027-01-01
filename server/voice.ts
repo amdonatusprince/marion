@@ -1,6 +1,6 @@
 import { Modality } from '@google/genai';
 import { roleCard, type Memory } from './crew.ts';
-import { gemini, VOICE } from './gemini.ts';
+import { budget, gemini, GeminiError, VOICE } from './gemini.ts';
 import type { Scenario } from '../shared/scenario.ts';
 
 /** Settings for one voice line. They are locked inside the token, so the browser can't change them. */
@@ -31,16 +31,19 @@ ${earlier ? `\nWHAT YOU TWO HAVE SAID SO FAR\n${earlier}` : ''}`,
 
 /** A one-use pass for one voice line. The browser gets this and never sees the real key. */
 export async function voiceToken(s: Scenario, crewId: string, memory: Memory): Promise<{ token: string; model: string }> {
+  if (!budget.open) throw Object.assign(new GeminiError('Today’s budget is used up'), { closed: true });
   const config = voiceConfig(s, crewId, memory);
   const now = Date.now();
   const made = await gemini().authTokens.create({
     config: {
       uses: 1,
       newSessionExpireTime: new Date(now + 60_000).toISOString(),
-      expireTime: new Date(now + 10 * 60_000).toISOString(),
+      expireTime: new Date(now + 5 * 60_000).toISOString(),
       liveConnectConstraints: { model: VOICE, config: config as any },
     },
   });
   if (!made.name) throw new Error('no token came back');
+  // The browser talks to Gemini directly, so the cost isn't known here. This is two minutes of talk, which is more than most calls.
+  budget.add(0.05);
   return { token: made.name, model: VOICE };
 }

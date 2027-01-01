@@ -68,10 +68,10 @@ describe('uploaded reports', () => {
   it('refuses other files, other sites and too many builds', async () => {
     expect((await send('/api/reports', 'POST', pdf, '', 'text/html')).status).toBe(415); expect((await send('/api/reports', 'POST', new Uint8Array(4), '', 'application/pdf')).status).toBe(422);
     expect((await app.request('/api/reports', { method: 'POST', headers: { 'sec-fetch-site': 'cross-site', 'content-type': 'application/pdf' }, body: pdf })).status).toBe(403);
-    for (let i = 0; i < 4; i++) await upload(); expect((await send('/api/reports', 'POST', pdf, '', 'application/pdf')).status).toBe(429);
+    for (let i = 0; i < 2; i++) await upload(); expect((await send('/api/reports', 'POST', pdf, '', 'application/pdf')).status).toBe(429);
   });
   it('builds two at a time and makes the rest wait their turn', async () => {
-    const go: (() => void)[] = []; forge = (...a) => new Promise((done) => go.push(() => done(made(...a)))); const all = [await upload(), await upload(), await upload()];
+    const go: (() => void)[] = []; forge = (...a) => new Promise((done) => go.push(() => done(made(...a)))); const all = [await upload(), await upload(), reports.start(['A page'], '')];
     const states = () => all.map((x) => reports.owned(x.id, x.pass)!.status); expect(states()).toEqual(['building', 'building', 'queued']); go[0](); await new Promise((r) => setTimeout(r, 15)); expect(states()).toEqual(['draft', 'building', 'building']);
   });
 });

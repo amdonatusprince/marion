@@ -3,7 +3,7 @@ import { extractText, getDocumentProxy } from 'unpdf';
 export const MAX_BYTES = 25 * 1024 * 1024;
 export const MAX_PAGES = 320;
 /** About 400,000 tokens, well inside what Gemini can read at once. */
-export const MAX_CHARS = 1_600_000;
+export const MAX_CHARS = 1_000_000;
 
 /** A problem the person uploading can understand and fix. */
 export class ReportError extends Error {}

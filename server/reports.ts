@@ -9,7 +9,7 @@ import { Scenario } from '../shared/scenario.ts';
 import { env } from './env.ts';
 import type { Forged, Progress, Step } from './forge/forge.ts';
 import { MAX_BYTES, ReportError } from './forge/pages.ts';
-import { isClosed, safeError } from './gemini.ts';
+import { budget, isClosed, safeError } from './gemini.ts';
 import { DailyCap, Limiter, visitor } from './limits.ts';
 import type { Lookup } from './app.ts';
 
@@ -116,7 +116,7 @@ export class Reports {
 }
 
 export function reportRoutes(reports: Reports, tools: Pick<Tools, 'open' | 'sample'>) {
-  const perVisitor = new Limiter(4, 3_600_000); const opens = new Limiter(12, 3_600_000); const looks = new Limiter(120, 60_000); const daily = new DailyCap(env.dailyUploads);
+  const perVisitor = new Limiter(2, 3_600_000); const opens = new Limiter(12, 3_600_000); const looks = new Limiter(120, 60_000); const daily = new DailyCap(env.dailyUploads);
   const pass = (c: Context) => c.req.header('x-marion-pass');
   const gone = (c: Context) => c.json({ error: 'There’s no report here, or this browser can’t open it.' }, 404);
   const view = (r: Report) => ({ id: r.id, status: r.status, step: r.step, note: r.note, notes: r.notes, why: r.why, missing: r.missing, created: r.created, days: KEEP_DAYS, scenario: r.scenario });
@@ -126,8 +126,8 @@ export function reportRoutes(reports: Reports, tools: Pick<Tools, 'open' | 'samp
     find(reports.play);
     const room = (c: Context) => {
       if (reports.full) return c.json({ error: 'Several reports are already being built. Try again in a few minutes.' }, 503);
-      if (!perVisitor.allow(visitor(c))) return c.json({ error: 'You can build four reports an hour. Please try again later.' }, 429);
-      if (!daily.allow()) return c.json({ error: 'Marion has built all the reports it can today. Please come back tomorrow.' }, 503);
+      if (!perVisitor.allow(visitor(c))) return c.json({ error: 'You can build two reports an hour. Please try again later.' }, 429);
+      if (!budget.roomToBuild || !daily.allow()) return c.json({ error: 'Marion has built all the reports it can today. Please come back tomorrow.' }, 503);
       return null;
     };
     const small = bodyLimit({ maxSize: 8 * 1024, onError: (c) => c.json({ error: 'That’s too much text at once.' }, 413) });
@@ -135,7 +135,7 @@ export function reportRoutes(reports: Reports, tools: Pick<Tools, 'open' | 'samp
     app.post('/api/reports', bodyLimit({ maxSize: MAX_BYTES, onError: (c) => c.json({ error: 'This file is larger than 25 MB.' }, 413) }), async (c) => {
       if (c.req.header('content-type') !== 'application/pdf') return c.json({ error: 'Choose a PDF file.' }, 415);
       if (!opens.allow(visitor(c))) return c.json({ error: 'That’s a lot of files in one hour. Please try again later.' }, 429);
-      // A file that can't be read doesn't count against the four builds an hour.
+      // A file that can't be read doesn't count against the two builds an hour.
       try { const pages = await tools.open(new Uint8Array(await c.req.arrayBuffer())); return room(c) ?? c.json(reports.start(pages, ''), 202); }
       catch (e) { if (e instanceof ReportError) return c.json({ error: e.message }, 422); throw e; }
     });

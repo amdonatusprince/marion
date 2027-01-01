@@ -20,8 +20,10 @@ export const env = {
   /** Where uploaded scenarios are kept. */
   dataDir: process.env.DATA_DIR ?? '.data',
   /** Limits that protect the key on a public site. */
-  dailyVoiceCalls: number('DAILY_VOICE_CALLS', 1500),
-  dailyTextCalls: number('DAILY_TEXT_CALLS', 8000),
-  dailyUploads: number('DAILY_UPLOADS', 40),
+  /** US dollars. Gemini stops for the day when this much is spent. */
+  dailyBudget: number('DAILY_BUDGET', 3),
+  dailyVoiceCalls: number('DAILY_VOICE_CALLS', 200),
+  dailyTextCalls: number('DAILY_TEXT_CALLS', 1500),
+  dailyUploads: number('DAILY_UPLOADS', 6),
   trustProxy: process.env.TRUST_PROXY === '1',
 };
