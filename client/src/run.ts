@@ -95,9 +95,10 @@ export class Run {
 /** Lets the engine run on without the player, to see whether the ending has already changed. */
   private ahead() {
     if (this.world.ending || this.world.working.length || this.world.pending) { this.safe = null; if (!this.world.working.length) this.fast = 0; return; }
-    const end = act(this.s, this.world, this.s.clock.length, { type: 'wait' }).world; this.won = this.s.endings.find((e) => e.id === end.ending)?.outcome === 'averted';
+    const was = this.safe; const end = act(this.s, this.world, this.s.clock.length, { type: 'wait' }).world; this.won = this.s.endings.find((e) => e.id === end.ending)?.outcome === 'averted';
     this.safe = this.s.endings.find((e) => e.id === end.ending)?.outcome !== 'historical' ? end.minute : null;
-    if (this.safe === null) this.fast = 0;
+    // Skipping stops when the order is done. Going on to the ending is the player's choice.
+    if (this.safe === null || was === null) this.fast = 0;
   }
   skip() { this.fast = this.world.working.length ? 12 : this.safe === null ? 0 : Math.max(4, ((this.safe - this.minute) * this.s.clock.seconds_per_minute) / 5); this.changed(); }
   select(crew: string) { if (crew !== this.crew) { this.crew = crew; this.error = ''; this.changed(); } }

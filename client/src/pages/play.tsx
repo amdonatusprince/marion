@@ -22,7 +22,7 @@ export function Play({ id }: { id: string }) {
 
 function Game({ s, again }: { s: Scenario; again: () => void }) {
   const run = useRun(useMemo(() => new Run(s), [s]));
-  const [focus, setFocus] = useState('wide'); const [panel, setPanel] = useState<'notes' | 'orders' | null>(null);
+  const [focus, setFocus] = useState('wide'); const [panel, setPanel] = useState<'notes' | 'orders' | null>(null); const open = useRef(panel); open.current = panel;
   const [looked, setLooked] = useState(new Set<string>()); const [text, setText] = useState('');
   const [muted, setMuted] = useState(sounds.muted); const box = useRef<HTMLInputElement>(null);
   const [, redraw] = useState(0); const voice = useMemo(() => new Voice(run, () => redraw((n) => n + 1), toast), [run]);
@@ -46,7 +46,7 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
   useEffect(() => {
     // Space talks, unless it is being typed or is pressing some other button.
     const talks = (e: KeyboardEvent) => { const x = e.target as HTMLElement; return e.code === 'Space' && (x === document.body || !!x.closest('.talk, .people, .mark') || (x === box.current && !box.current!.value)); };
-    const down = (e: KeyboardEvent) => { if (e.key === 'Escape') setPanel(null); if (talks(e)) { e.preventDefault(); if (!e.repeat) void voice.press(); } };
+    const down = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.repeat) { if (open.current) setPanel(null); else run.hold('player', !run.paused); } if (talks(e)) { e.preventDefault(); if (!e.repeat) void voice.press(); } };
     const up = (e: KeyboardEvent) => { if (e.code === 'Space' && voice.state === 'listening') { e.preventDefault(); voice.release(); } };
     addEventListener('keydown', down); addEventListener('keyup', up); return () => { removeEventListener('keydown', down); removeEventListener('keyup', up); };
   }, [voice]);
