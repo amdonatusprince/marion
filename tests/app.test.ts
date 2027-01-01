@@ -71,7 +71,7 @@ describe('limits', () => {
 describe('voice lines', () => {
   it('carry only that person’s facts and orders', () => {
     for (const s of library.values()) for (const c of s.crew) {
-      const config = JSON.stringify(voiceConfig(s, c.id, { told: [], talk: [], minute: 0 })); const mine = factsKnownBy(s, c.id);
+      const config = JSON.stringify(voiceConfig(s, c.id, { told: [], talk: [], minute: 0, orders: [] })); const mine = factsKnownBy(s, c.id);
       for (const f of s.facts) expect(config.includes(JSON.stringify(f.statement).slice(1, -1)), `${s.id}/${c.id}/${f.id}`).toBe(mine.includes(f));
       for (const o of s.orders) expect(config.includes(`"${o.id}"`)).toBe(o.to === c.id);
     }

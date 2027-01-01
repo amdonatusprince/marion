@@ -5,7 +5,8 @@ import { api } from '../api.ts';
 import { sounds } from '../audio.ts';
 import { Run, useRun } from '../run.ts';
 import { spotForCrew, Stage } from '../scene/stage.tsx';
-import { Button, Header, Icon, IconButton, Link, Message, Page } from '../ui.tsx';
+import { Button, Header, Icon, IconButton, Link, Message, Page, toast } from '../ui.tsx';
+import { Voice } from '../voice.ts';
 import { DebriefView, source } from './debrief.tsx';
 
 const OPENERS = ['What are you doing right now?', 'Is anything worrying you?', 'What have you been told?'];
@@ -24,7 +25,8 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
   const [focus, setFocus] = useState('wide'); const [panel, setPanel] = useState<'notes' | 'orders' | null>(null);
   const [looked, setLooked] = useState(new Set<string>()); const [text, setText] = useState('');
   const [muted, setMuted] = useState(sounds.muted); const box = useRef<HTMLInputElement>(null);
-  useEffect(() => () => { run.stop(); sounds.end(); }, [run]);
+  const [, redraw] = useState(0); const voice = useMemo(() => new Voice(run, () => redraw((n) => n + 1), toast), [run]);
+  useEffect(() => () => { voice.close(); run.stop(); sounds.end(); }, [run]);
   useEffect(() => { run.onMoment = (m) => sounds.moment(m.sound); }, [run]);
 
   const call = (crew: string) => { run.select(crew); setFocus(`${spotForCrew(s, crew)}#${Date.now()}`); };
@@ -32,18 +34,22 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
     run.look(object); setLooked((l) => new Set(l).add(object)); setFocus(`${object}#${Date.now()}`);
     const o = inspectables(s).find((x) => x.id === object)!; run.moment = { n: Date.now(), minute: run.now, kind: 'event', id: object, text: o.inspect, sound: 'none' }; run.changed();
   };
-  const begin = (slow: boolean) => { sounds.begin(s); run.start(slow); call(run.crew); setTimeout(() => box.current?.focus({ preventScroll: true }), 50); };
+  const begin = (slow: boolean) => { sounds.begin(s); run.start(slow); call(run.crew); };
   const send = (e?: FormEvent, say = text) => { e?.preventDefault(); if (!say.trim() || run.waiting) return; setText(''); void run.ask(say); };
 
   // At the end, pull back and let the player take it in before the debrief.
   useEffect(() => {
     if (run.phase !== 'ending') return;
-    setPanel(null); setFocus(`${s.endings.find((e) => e.id === run.world.ending)?.outcome === 'averted' ? 'wide' : 'above'}#end`); sounds.ending(s.endings.find((e) => e.id === run.world.ending)!.outcome);
+    voice.close(); setPanel(null); setFocus(`${s.endings.find((e) => e.id === run.world.ending)?.outcome === 'averted' ? 'wide' : 'above'}#end`); sounds.ending(s.endings.find((e) => e.id === run.world.ending)!.outcome);
     const t = setTimeout(() => run.show('debrief'), 9000); return () => clearTimeout(t);
   }, [run.phase]);
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setPanel(null); }; addEventListener('keydown', key); return () => removeEventListener('keydown', key);
-  }, []);
+    // Space talks, unless it is being typed or is pressing some other button.
+    const talks = (e: KeyboardEvent) => { const x = e.target as HTMLElement; return e.code === 'Space' && (x === document.body || !!x.closest('.talk, .people, .mark') || (x === box.current && !box.current!.value)); };
+    const down = (e: KeyboardEvent) => { if (e.key === 'Escape') setPanel(null); if (talks(e)) { e.preventDefault(); if (!e.repeat) void voice.press(); } };
+    const up = (e: KeyboardEvent) => { if (e.code === 'Space' && voice.state === 'listening') { e.preventDefault(); voice.release(); } };
+    addEventListener('keydown', down); addEventListener('keyup', up); return () => { removeEventListener('keydown', down); removeEventListener('keyup', up); };
+  }, [voice]);
 
   const live = run.phase === 'live'; const ending = s.endings.find((e) => e.id === run.world.ending);
   const talk = run.talk[run.crew]; const mine = talk.findLast((l) => l.who === 'player'); const theirs = talk.at(-1)?.who === 'crew' ? talk.at(-1) : null;
@@ -74,13 +80,14 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
         {run.world.working.length > 0 && !run.waiting && !pending && <Button className="skip" aria-pressed={run.fast} onClick={() => run.skip()}>{run.fast ? 'Skipping ahead' : 'Skip ahead until it’s done'}</Button>}
         <div className="lines" aria-live="polite">
           {mine && <p className="mine">{mine.text}</p>}
-          {run.waiting === run.crew ? <p className="theirs wait"><b>{run.name.job}</b><span className="dots" aria-label="is answering"><i /><i /><i /></span></p> : theirs && <p className="theirs"><b>{run.name.job}</b>{theirs.text}</p>}
+          {voice.state === 'listening' ? <p className="theirs">Listening</p> : run.waiting === run.crew || voice.state === 'thinking' ? <p className="theirs wait"><b>{run.name.job}</b><span className="dots" aria-label="is answering"><i /><i /><i /></span></p> : theirs && <p className="theirs"><b>{run.name.job}</b>{theirs.text}</p>}
           {run.error && <p className="problem" role="alert">{run.error}</p>}
           {!talk.length && <div className="openers">{OPENERS.map((q) => <button type="button" key={q} className="button quiet" onClick={() => send(undefined, q)}>{q}</button>)}</div>}
         </div>
         <div className="people" role="group" aria-label="Who you’re talking to">{s.crew.map((c) => <button type="button" key={c.id} aria-pressed={c.id === run.crew} onClick={() => call(c.id)}><b>{c.job}</b><span>{c.place}</span></button>)}</div>
-        {pending ? <div className="confirm" role="alertdialog" aria-label="Confirm this order"><p>{pending.label}</p><Button look="primary" icon="check" autoFocus onClick={() => run.confirm()}>Confirm</Button><Button onClick={() => { run.cancel(); box.current?.focus(); }}>Cancel</Button></div>
+        {pending ? <div className="confirm" role="alertdialog" aria-label="Confirm this order"><p>{pending.label}</p><Talk voice={voice} quiet /><Button look="primary" icon="check" autoFocus={!run.spoken} onClick={() => run.confirm()}>Confirm</Button><Button onClick={() => { run.cancel(); box.current?.focus(); }}>Cancel</Button></div>
           : <form className="say" onSubmit={send}>
+            <Talk voice={voice} />
             <input ref={box} value={text} onChange={(e) => setText(e.target.value)} maxLength={400} placeholder={`Ask the ${run.name.job.toLowerCase()} something`} aria-label={`Message to the ${run.name.job.toLowerCase()}`} autoComplete="off" enterKeyHint="send" />
             <IconButton icon="send" label="Send" type="submit" disabled={!text.trim() || !!run.waiting} />
           </form>}
@@ -88,6 +95,15 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
       {run.phase === 'debrief' && <DebriefView run={run} again={again} />}
     </div>
   );
+}
+
+/** Hold it while you talk, or tap once to start and once to stop. */
+function Talk({ voice, quiet }: { voice: Voice; quiet?: boolean }) {
+  const since = useRef(0); const on = voice.state === 'listening';
+  return <button type="button" className={`button talk ${quiet ? 'quiet' : 'primary'} ${on ? 'on' : ''}`} aria-pressed={on}
+    onPointerDown={(e) => { if (e.button) return; e.preventDefault(); if (on) { voice.release(); since.current = 0; return; } since.current = Date.now(); e.currentTarget.setPointerCapture(e.pointerId); void voice.press(); }}
+    onPointerUp={() => { if (since.current && Date.now() - since.current > 350) voice.release(); since.current = 0; }} onPointerCancel={() => voice.release()} onContextMenu={(e) => e.preventDefault()}
+    onKeyDown={(e) => { if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); if (on) voice.release(); else void voice.press(); } }}><Icon name="mic" /><span>{on ? 'Listening' : 'Hold to talk'}</span></button>;
 }
 
 function Digits({ run }: { run: Run }) {
@@ -102,7 +118,7 @@ function Brief({ s, begin }: { s: Scenario; begin: (slow: boolean) => void }) {
       <Link to="/" className="backlink"><Icon name="back" size={18} />All simulations</Link>
       <h1>{s.hook}</h1>
       <p className="where">{s.place[0].toUpperCase() + s.place.slice(1)}, {s.date}, {clockLabel(s.clock.start, 0)}</p>
-      <div className="text">{s.seat.brief.map((b) => <p key={b}>{b}</p>)}<p>Ask your crew what they know. Each of them knows something the others don’t. Then give your orders.</p></div>
+      <div className="text">{s.seat.brief.map((b) => <p key={b}>{b}</p>)}<p>Ask your crew what they know. Each of them knows something the others don’t. Then give your orders.</p><p>Hold Space to talk on the radio, or type. What you say goes to Google’s Gemini, which plays the crew.</p></div>
       <div className="row"><Button look="primary" autoFocus onClick={() => begin(slow)}>Take charge</Button><label className="tick"><input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />Run the clock at half speed</label></div>
     </div></div>
   );

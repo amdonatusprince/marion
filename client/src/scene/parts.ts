@@ -252,6 +252,7 @@ export function person(m: Materials, look: { suit: THREE.Material; hat: THREE.Ma
   for (const x of [-0.27, 0.27]) limb(x < 0 ? 'armL' : 'armR', x, 1.38, 0.42, 0.055, look.suit, m.glove, [0.075, 0.13, 0.09], -0.54);
   const head = new THREE.Group(); head.name = 'head'; head.position.y = 1.6; head.add(mesh(new THREE.SphereGeometry(0.125, 20, 16), m.skin, [0, 0, 0]));
   const hat = mesh(new THREE.SphereGeometry(0.155, 22, 12, 0, Math.PI * 2, 0, HALF), look.hat, [0, 0.045, 0]); head.add(hat); head.add(mesh(rod(0.19, 0.02, 22), look.hat, [0, 0.05, 0.025]));
+  if (!look.mask) head.add(mesh(box(0.19, 0.05, 0.07), m.glass, [0, 0.01, 0.095]));
   if (look.mask) { head.add(mesh(new THREE.SphereGeometry(0.1, 16, 12), m.glass, [0, -0.015, 0.06])); head.add(mesh(rod(0.045, 0.08, 12), m.dark, [0, -0.08, 0.13], [HALF, 0, 0])); g.add(mesh(new THREE.CapsuleGeometry(0.075, 0.34, 5, 12), m.yellow, [0, 1.18, -0.24])); }
   g.add(mesh(rod(0.192, 0.05, 22), m.strip, [0, 1.1, 0])); g.add(mesh(rod(0.19, 0.06, 20), m.boot, [0, 0.93, 0]));
   g.add(head); return g;

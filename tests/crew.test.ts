@@ -6,7 +6,7 @@ import { act, begin, playOut, replay } from '../shared/engine.ts';
 import { factsKnownBy, type Scenario } from '../shared/scenario.ts';
 import { fixture } from './fixture.ts';
 
-const none = { told: [], talk: [], minute: 0 };
+const none = { told: [], talk: [], minute: 0, orders: [] };
 const files = readdirSync('scenarios').filter((f) => f.endsWith('.json'));
 const all: Scenario[] = [fixture(), ...files.map((f) => JSON.parse(readFileSync(`scenarios/${f}`, 'utf8')))];
 
@@ -29,6 +29,13 @@ describe('crew memory', () => {
     expect(roleCard(s, 'mechanic', none)).not.toContain('still running');
     expect(roleCard(s, 'mechanic', { ...none, told: ['pump_running'] })).toContain('The second pump is still running.');
     expect(roleCard(s, 'mechanic', { ...none, told: ['not_a_fact'] })).not.toContain('not_a_fact');
+  });
+
+  it('adds what someone saw while carrying out an order, once it is done', () => {
+    const s = all.find((x) => x.id === 'deer_park')!; const seen = s.facts.find((f) => f.id === 'tag_on_railing')!.statement;
+    const card = (state: 'under_way' | 'done') => roleCard(s, 'boilermakers', { ...none, orders: [{ id: 'point_out', state }] });
+    expect(card('under_way')).not.toContain(seen); expect(card('done')).toContain(seen);
+    expect(roleCard(s, 'foreman', { ...none, orders: [{ id: 'point_out', state: 'done' }] })).not.toContain(seen);
   });
 
   it('marks the facts that decide the outcome as answer only when asked', () => {

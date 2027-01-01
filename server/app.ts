@@ -17,7 +17,9 @@ const Call = z.object({
   scenario: Id, crew: Id, told: Ids, learned: Ids,
   talk: z.array(z.object({ who: z.enum(['player', 'crew']), text: z.string().max(700) })).max(30).default([]),
   minute: z.number().min(0).max(600),
+  orders: z.array(z.object({ id: Id, state: z.enum(['waiting', 'under_way', 'done']) })).max(20).default([]),
 });
+const memory = (q: z.infer<typeof Call>) => ({ told: q.told, talk: q.talk, minute: q.minute, orders: q.orders });
 const Say = Call.extend({ text: z.string().trim().min(1).max(400) });
 const Check = Call.extend({ question: z.string().max(600), answer: z.string().min(1).max(1200) });
 const Action = z.discriminatedUnion('type', [
@@ -92,7 +94,7 @@ export function createApp(library: Map<string, Scenario>, ai: Ai = realAi, more?
     const s = q && find(q.scenario, pass(c));
     if (!q || !s || !s.crew.some((x) => x.id === q.crew)) return bad(c);
     try {
-      const a = await ai.say(s, q.crew, { told: q.told, talk: q.talk, minute: q.minute }, q.learned, q.text);
+      const a = await ai.say(s, q.crew, memory(q), q.learned, q.text);
       return c.json({ reply: a.reply, order: a.order, heard: a.verdict.facts_said, told: a.verdict.facts_passed_on, corrected: a.corrected });
     } catch (e) { return trouble(c, 'say', e); }
   });
@@ -101,7 +103,7 @@ export function createApp(library: Map<string, Scenario>, ai: Ai = realAi, more?
     const q = await read(c, Call);
     const s = q && find(q.scenario, pass(c));
     if (!q || !s || !s.crew.some((x) => x.id === q.crew)) return bad(c);
-    try { return c.json(await ai.voiceToken(s, q.crew, { told: q.told, talk: q.talk, minute: q.minute })); }
+    try { return c.json(await ai.voiceToken(s, q.crew, memory(q))); }
     catch (e) { return trouble(c, 'voice', e); }
   });
 
@@ -110,7 +112,7 @@ export function createApp(library: Map<string, Scenario>, ai: Ai = realAi, more?
     const s = q && find(q.scenario, pass(c));
     if (!q || !s || !s.crew.some((x) => x.id === q.crew)) return bad(c);
     try {
-      const v = await ai.guard(s, q.crew, q.told, q.learned, q.question, q.answer);
+      const v = await ai.guard(s, q.crew, memory(q), q.learned, q.question, q.answer);
       return c.json({ heard: v.facts_said, told: v.facts_passed_on, unsupported: v.unsupported });
     } catch (e) { return trouble(c, 'guard', e); }
   });

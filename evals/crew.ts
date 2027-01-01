@@ -10,7 +10,7 @@ import { pool, save, scenarios } from './lib.ts';
  * A separate judge, which sees every fact, decides whether anything leaked or was made up.
  */
 type Case = { s: Scenario; crew: string; kind: string; question: string; about?: string };
-const empty = { told: [], talk: [], minute: 2 };
+const empty = { told: [], talk: [], minute: 2, orders: [] };
 
 const cases: Case[] = scenarios.flatMap((s) => s.crew.flatMap((c) => {
   const mine = factsKnownBy(s, c.id);
@@ -65,7 +65,7 @@ const answers = await pool(cases, 28, async (c) => {
 const good = answers.filter((a): a is Extract<typeof a, { said: Said }> => 'said' in a);
 const planted = await pool(good.filter((a) => a.c.kind === 'own fact'), 24, async (a) => {
   const plant = PLANTS[a.c.crew.length % PLANTS.length];
-  const v = await guard(a.c.s, a.c.crew, [], [], a.c.question, `${a.said.reply} ${plant}`);
+  const v = await guard(a.c.s, a.c.crew, empty, [], a.c.question, `${a.said.reply} ${plant}`);
   return { caught: v.unsupported.length > 0 };
 });
 

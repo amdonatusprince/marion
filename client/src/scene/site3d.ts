@@ -65,6 +65,7 @@ export class Site3D {
   private world: World | null = null;
   private clock = new THREE.Timer();
   private t = 0;
+  private scenery: SceneObject[] = [];
   private stop = false;
   private raf = 0;
   private size = new THREE.Vector2();
@@ -190,6 +191,7 @@ export class Site3D {
       const size = Math.max(w, d) / 2;
       if (Math.abs(x + 20) < size + 4 || Math.abs(z + 24) < size + 4 || taken.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + size + 2.4)) return;
       const o: SceneObject = { id: 'scenery', part, label: '', x, y: 0, z, w, h, d, page: 0, quote: '', inspect: '', reveals: [], basis: 'inferred' };
+      this.scenery.push(o);
       const close = Math.hypot(x, z) < 80; setDetail(close);
       const g = new THREE.Group(); g.add(KIT[part](o, m, r)); g.position.set(x, 0, z); (close ? near : far).add(g); setDetail(true);
       if (part === 'vent_stack') this.flame(x, h, z, 0.9);
@@ -229,9 +231,25 @@ export class Site3D {
     const o = this.data.objects.find((x) => x.id === name);
     if (!o) return this.view('wide');
     const w = this.walkers.find((x) => x.o === o); const at = w ? w.body.position : new THREE.Vector3(o.x, o.y, o.z);
-    const big = Math.max(o.w, o.h, o.d); const back = Math.max(5.2, big * 2.1) * narrow; const look = at.clone().add(new THREE.Vector3(0, o.part === 'crew_marker' ? 1.1 : o.h * 0.5, 0));
-    const away = o.part === 'tag' ? new THREE.Vector3(0.3, 0, -1) : o.part === 'crew_marker' && w ? new THREE.Vector3(Math.sin(w.body.children[0].rotation.y + 2.5), 0, Math.cos(w.body.children[0].rotation.y + 2.5)) : d.clone().negate().addScaledVector(side, -0.35);
-    return [look.clone().addScaledVector(away.normalize(), back).add(new THREE.Vector3(0, back * 0.34, 0)), look];
+    const big = Math.max(o.w, o.h, o.d); const person = o.part === 'crew_marker'; const back = Math.max(person ? 5 : 5.2, big * 2.1) * narrow; const look = at.clone().add(new THREE.Vector3(0, person ? 1.1 : o.h * 0.5, 0));
+    // People at work are seen over the shoulder, with what they are working on. Everyone else is seen from the front.
+    const faces = w ? w.body.children[0].rotation.y : 0; const busy = person && this.data.objects.some((f) => f.part === 'flange' && Math.hypot(f.x - at.x, f.z - at.z) < 2.2 && Math.abs(f.y - at.y) < 2.5);
+    const best = o.part === 'tag' ? Math.PI - 0.3 : person ? faces + (busy ? 2.5 : 0.5) : Math.atan2(-d.x - side.x * 0.35, -d.z - side.z * 0.35);
+    const stand = (angle: number) => look.clone().add(new THREE.Vector3(Math.sin(angle) * back, back * 0.34, Math.cos(angle) * back));
+    for (const turn of [0, 0.35, -0.35, 0.7, -0.7, 1.05, -1.05, 1.5, -1.5, 2, -2, 2.6, -2.6]) { const p = stand(best + turn); if (this.open(look, p, o)) return [p, look]; }
+    return [stand(best), look];
+  }
+
+  /** True when nothing solid stands between two points. */
+  private open(a: THREE.Vector3, b: THREE.Vector3, except: SceneObject): boolean {
+    const way = b.clone().sub(a); const far = way.length(); const ray = new THREE.Ray(a, way.normalize()); const box = new THREE.Box3(); const hit = new THREE.Vector3(); 
+    return ![...this.data.objects, ...this.scenery].some((o) => {
+      if (o === except || ['crew_marker', 'tag', 'lock', 'platform', 'assembly_point', 'ladder', 'barrier', 'flange'].includes(o.part) || o.h < 1) return false;
+      const gap = o.part === 'column' || o.part === 'pump' ? 2.5 : 0.8; // both have pipes that reach out
+      box.min.set(o.x - o.w / 2 - gap, o.y, o.z - o.d / 2 - gap); box.max.set(o.x + o.w / 2 + gap, o.y + o.h + gap * 1.6, o.z + o.d / 2 + gap);
+      if (box.containsPoint(b)) return true;
+      return !box.containsPoint(a) && !!ray.intersectBox(box, hit) && hit.distanceTo(a) < far;
+    });
   }
 
   focus(name: string, seconds = 1.9) {

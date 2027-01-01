@@ -58,7 +58,7 @@ export function Site({ s, run, looked, onLook, onCrew, focus, markers }: {
 /** Where the camera goes when a crew member is called. */
 export function spotForCrew(s: Scenario, crew: string): string {
   if (s.scene.view !== '3d_site') return 'wide';
-  return figureFor(s.crew.find((c) => c.id === crew)!, s.scene)?.id ?? s.scene.objects.find((o) => o.part === 'control_room')?.id ?? 'wide';
+  return figureFor(s.crew.find((c) => c.id === crew)!, s.scene)?.id ?? 'wide';
 }
 
 export function Stage(p: Omit<Parameters<typeof Site>[0], 's'> & { s: Scenario }) {

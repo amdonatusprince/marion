@@ -21,7 +21,7 @@ async function call<T>(path: string, init: RequestInit = {}, id?: string): Promi
 }
 const post = <T,>(path: string, body: unknown, id?: string) => call<T>(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }, id);
 
-export type CallInfo = { scenario: string; crew: string; told: string[]; learned: string[]; talk: { who: 'player' | 'crew'; text: string }[]; minute: number };
+export type CallInfo = { scenario: string; crew: string; told: string[]; learned: string[]; talk: { who: 'player' | 'crew'; text: string }[]; minute: number; orders: { id: string; state: 'waiting' | 'under_way' | 'done' }[] };
 export const api = {
   cards: () => call<Card[]>('/api/scenarios'),
   scenario: (id: string) => call<Scenario>(`/api/scenarios/${encodeURIComponent(id)}`, {}, id),

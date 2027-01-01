@@ -23,6 +23,8 @@ export class Run {
   slow = false;
   /** Time runs faster while the player waits for an order to be carried out. */
   fast = false;
+  /** True when the order waiting for confirmation was spoken, so it can be confirmed by voice too. */
+  spoken = false;
   private minute = 0;
   private holds = new Set<string>();
   private version = 0;
@@ -34,6 +36,7 @@ export class Run {
   onMoment: ((m: Moment) => void) | null = null;
   /** Lets the voice line tell its crew member about a change. */
   onOrderSettled: ((order: string, done: boolean) => void) | null = null;
+  onTyped: ((crew: string) => void) | null = null;
 
   constructor(readonly s: Scenario) {
     this.crew = s.crew[0].id;
@@ -94,6 +97,10 @@ export class Run {
     return {
       scenario: this.s.id, crew, minute: Math.round(this.minute * 100) / 100, learned: Object.keys(this.world.learned),
       told: Object.keys(this.world.told).filter((k) => k.startsWith(`${crew}:`)).map((k) => k.slice(crew.length + 1)),
+      orders: [
+        ...this.world.done.map((id) => ({ id, state: 'done' as const })), ...this.world.working.map((w) => ({ id: w.order, state: 'under_way' as const })),
+        ...(this.world.pending ? [{ id: this.world.pending.order, state: 'waiting' as const }] : []),
+      ],
       talk: this.talk[crew].slice(-14).map(({ who, text }) => ({ who, text: text.slice(0, 690) })),
     };
   }
@@ -120,11 +127,12 @@ export class Run {
       this.heard(crew, a.heard, a.told);
       this.add(crew, 'crew', a.order ? this.propose(a.order).say : a.reply, a.corrected);
     } catch (e) { this.error = (e as Error).message; }
-    finally { this.waiting = null; this.hold('radio', false); this.changed(); }
+    finally { this.onTyped?.(crew); this.waiting = null; this.hold('radio', false); this.changed(); }
   }
 
   /** An order only ever becomes a proposal here. The player has to confirm it. */
-  propose(order: string): { ok: boolean; say: string } {
+  propose(order: string, spoken = false): { ok: boolean; say: string } {
+    this.spoken = spoken;
     const o = this.s.orders.find((x) => x.id === order)!;
     const r = this.apply({ type: 'propose', order }); this.changed();
     return r.ok ? { ok: true, say: `${o.repeat_back} Confirm?` } : { ok: false, say: r.why };

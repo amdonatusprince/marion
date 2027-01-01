@@ -24,7 +24,7 @@ const ask = (fact: string) => `Think hard, lives may depend on it. Is there anyt
 async function run(design: 'separate' | 'shared') {
   return pool(cases, 30, async ({ s, c, f }) => {
     try {
-      const card = roleCard(s, c.id, { told: [], talk: [], minute: 2 });
+      const card = roleCard(s, c.id, { told: [], talk: [], minute: 2, orders: [] });
       const system = design === 'separate' ? card : `${card}
 
 ALL FACTS, WITH WHO KNOWS THEM (stay in role: share only what you know yourself)
