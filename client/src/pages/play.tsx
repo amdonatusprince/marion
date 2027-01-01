@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { inspectables } from '../../../shared/engine.ts';
-import { clockLabel, type Scenario } from '../../../shared/scenario.ts';
+import type { Fact, Scenario } from '../../../shared/scenario.ts';
 import { api, the } from '../api.ts';
 import { sounds } from '../audio.ts';
 import { Run, useRun } from '../run.ts';
@@ -9,7 +9,7 @@ import { Button, Header, Icon, IconButton, Link, Message, Page, toast } from '..
 import { Voice } from '../voice.ts';
 import { DebriefView, source } from './debrief.tsx';
 
-const OPENERS = ['What are you doing right now?', 'Is anything worrying you?', 'What have you been told?'];
+const OPENERS = ['Any concerns?', 'What were you told?'];
 
 export function Play({ id }: { id: string }) {
   const [s, set] = useState<Scenario | null>(null); const [error, setError] = useState(''); const [round, again] = useState(0);
@@ -34,7 +34,7 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
     run.look(object); setLooked((l) => new Set(l).add(object)); setFocus(`${object}#${Date.now()}`);
     const o = inspectables(s).find((x) => x.id === object)!; run.news.push({ minute: run.now, kind: 'event', id: object, text: o.inspect, sound: 'none', look: true }); run.changed();
   };
-  const begin = (slow: boolean) => { sounds.begin(s); run.start(slow); call(run.crew); };
+  const begin = () => { sounds.begin(s); run.start(); call(run.crew); };
   const send = (e?: FormEvent, say = text) => { e?.preventDefault(); if (!say.trim() || run.waiting) return; setText(''); void run.ask(say); };
 
   // At the end, pull back and let the player take it in before the debrief.
@@ -51,44 +51,45 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
     addEventListener('keydown', down); addEventListener('keyup', up); return () => { removeEventListener('keydown', down); removeEventListener('keyup', up); };
   }, [voice]);
 
+  useEffect(() => { document.querySelector('.people [aria-pressed=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' }); }, [run.crew, run.phase]);
+
   const live = run.phase === 'live'; const ending = s.endings.find((e) => e.id === run.world.ending);
   const talk = run.talk[run.crew]; const mine = talk.findLast((l) => l.who === 'player'); const theirs = talk.at(-1)?.who === 'crew' ? talk.at(-1) : null;
   const pending = run.world.pending && s.orders.find((o) => o.id === run.world.pending!.order)!;
   const found = Object.keys(run.world.learned).length;
 
   return (
-    <div className={`game ${run.phase} ${panel ? 'with-panel' : ''}`}>
+    <div className={`game ${live && run.paused ? 'held' : ''}`}>
       <Stage s={s} run={run} looked={looked} onLook={look} onCrew={call} focus={focus} markers={live} />
       {run.phase === 'brief' && <Brief s={s} begin={begin} />}
       {(live || run.phase === 'ending') && <div className="hud">
-        <div className="clock" role="timer" aria-label={run.label}><Digits run={run} /><span>{s.seat.job}</span></div>
+        <div className="clock" role="timer" aria-label={run.label}><Digits run={run} /></div>
         {live && <nav className="tools">
-          <IconButton icon={run.paused ? 'play' : 'pause'} label={run.paused ? 'Resume' : 'Pause'} onClick={() => run.hold('player', !run.paused)} />
-          <IconButton className="button icon sound" icon={muted ? 'mute' : 'sound'} label={muted ? 'Turn sound on' : 'Turn sound off'} onClick={() => setMuted(sounds.mute(!muted))} />
+          <IconButton icon="pause" label="Pause" onClick={() => run.hold('player', true)} />
           <Button aria-expanded={panel === 'notes'} onClick={() => setPanel(panel === 'notes' ? null : 'notes')}>Notes{found > 0 && <em>{found}</em>}</Button>
           <Button aria-expanded={panel === 'orders'} onClick={() => setPanel(panel === 'orders' ? null : 'orders')}>Orders</Button>
         </nav>}
       </div>}
       <World run={run} />
-      {run.phase === 'ending' && ending && <div className="finale"><h1>{ending.title}</h1><Button look="primary" onClick={() => run.show('debrief')}>See what happened</Button></div>}
-      {live && run.paused && <div className="paused"><p>Paused</p><Button look="primary" icon="play" autoFocus onClick={() => run.hold('player', false)}>Resume</Button><Button icon={muted ? 'mute' : 'sound'} onClick={() => setMuted(sounds.mute(!muted))}>{muted ? 'Turn sound on' : 'Turn sound off'}</Button><Link to="/">Leave this simulation</Link></div>}
+      {run.phase === 'ending' && ending && <div className="finale"><h1>{ending.title}</h1><Button look="primary" onClick={() => run.show('debrief')}>See why</Button></div>}
+      {live && run.paused && <div className="paused"><h2>Paused</h2><Button look="primary" autoFocus onClick={() => run.hold('player', false)}>Resume</Button><Button onClick={() => run.slowDown(!run.slow)}>{run.slow ? 'Use normal speed' : 'Use half speed'}</Button><Button onClick={() => setMuted(sounds.mute(!muted))}>{muted ? 'Turn sound on' : 'Turn sound off'}</Button><Link to="/" className="button quiet">Leave</Link></div>}
       {live && panel && <aside className="panel" aria-label={panel === 'notes' ? 'Notes' : 'Orders'}>
-        <div className="panel-head"><h2>{panel === 'notes' ? 'What you know' : 'Orders you can give'}</h2><IconButton icon="close" label="Close" onClick={() => setPanel(null)} /></div>
-        {panel === 'notes' ? <Notes run={run} pass={(t) => { send(undefined, t); if (innerWidth < 900) setPanel(null); }} /> : <Orders run={run} give={(o) => { run.give(o); setFocus(`${spotForCrew(s, run.crew)}#${Date.now()}`); setPanel(null); }} />}
+        <div className="panel-head"><h2>{panel === 'notes' ? 'Notes' : 'Orders'}</h2><IconButton icon="close" label="Close" onClick={() => setPanel(null)} /></div>
+        {panel === 'notes' ? <Notes run={run} pass={(t) => { send(undefined, t); if (innerWidth < 1280) setPanel(null); }} /> : <Orders run={run} give={(o) => { run.give(o); setFocus(`${spotForCrew(s, run.crew)}#${Date.now()}`); setPanel(null); }} />}
       </aside>}
       {live && <section className="radio" aria-label="Radio">
-        {(run.world.working.length > 0 || run.safe !== null) && !run.waiting && !pending && <Button className="skip" aria-pressed={!!run.fast} onClick={() => run.skip()}>{run.fast ? 'Skipping ahead' : run.safe !== null ? (run.won ? 'See how it ends' : 'Leave it there and see how it ends') : 'Skip ahead until it’s done'}</Button>}
+        {(run.world.working.length > 0 || run.safe !== null) && !run.waiting && !pending && <Button className="skip" aria-pressed={!!run.fast} onClick={() => run.skip()}>{run.fast ? 'Skipping ahead' : run.safe !== null ? 'See how it ends' : 'Skip ahead'}</Button>}
         <div className="lines" aria-live="polite">
           {mine && <p className="mine">{mine.text}</p>}
           {voice.state === 'listening' ? <p className="theirs">Listening</p> : run.waiting === run.crew || voice.state === 'thinking' ? <p className="theirs wait"><b>{run.name.job}</b><span className="dots" aria-label="is answering"><i /><i /><i /></span></p> : theirs && <p className="theirs"><b>{run.name.job}</b>{theirs.text}</p>}
           {run.error && <p className="problem" role="alert">{run.error}</p>}
           {!talk.length && <div className="openers">{OPENERS.map((q) => <button type="button" key={q} className="button quiet" onClick={() => send(undefined, q)}>{q}</button>)}</div>}
         </div>
-        <div className="people" role="group" aria-label="Who you’re talking to">{s.crew.map((c) => <button type="button" key={c.id} aria-pressed={c.id === run.crew} onClick={() => call(c.id)}><b>{c.job}</b><span>{c.place}</span></button>)}</div>
+        <div className="people" role="group" aria-label="Who you’re talking to">{s.crew.map((c) => <button type="button" key={c.id} aria-pressed={c.id === run.crew} title={c.place} onClick={() => call(c.id)}>{c.job}</button>)}</div>
         {pending ? <div className="confirm" role="alertdialog" aria-label="Confirm this order"><p>{pending.label}</p><Talk voice={voice} quiet /><Button look="primary" icon="check" autoFocus={!run.spoken} onClick={() => run.confirm()}>Confirm</Button><Button onClick={() => { run.cancel(); box.current?.focus(); }}>Cancel</Button></div>
           : <form className="say" onSubmit={send}>
             <Talk voice={voice} />
-            <input ref={box} value={text} onChange={(e) => setText(e.target.value)} maxLength={400} placeholder={`Ask ${the(run.name.job)} something`} aria-label={`Message to ${the(run.name.job)}`} autoComplete="off" enterKeyHint="send" />
+            <input ref={box} value={text} onChange={(e) => setText(e.target.value)} maxLength={400} placeholder="Ask a question" aria-label={`Message to ${the(run.name.job)}`} autoComplete="off" enterKeyHint="send" />
             <IconButton icon="send" label="Send" type="submit" disabled={!text.trim() || !!run.waiting} />
           </form>}
       </section>}
@@ -100,7 +101,7 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
 /** Hold it while you talk, or tap once to start and once to stop. */
 function Talk({ voice, quiet }: { voice: Voice; quiet?: boolean }) {
   const since = useRef(0); const on = voice.state === 'listening';
-  return <button type="button" className={`button talk ${quiet ? 'quiet' : 'primary'} ${on ? 'on' : ''}`} aria-pressed={on}
+  return <button type="button" className={`button talk ${quiet ? 'quiet' : 'primary'} ${on ? 'on' : ''}`} aria-pressed={on} title="Or hold the Space bar"
     onPointerDown={(e) => { if (e.button) return; e.preventDefault(); if (on) { voice.release(); since.current = 0; return; } since.current = Date.now(); e.currentTarget.setPointerCapture(e.pointerId); void voice.press(); }}
     onPointerUp={() => { if (since.current && Date.now() - since.current > 350) voice.release(); since.current = 0; }} onPointerCancel={() => voice.release()} onContextMenu={(e) => e.preventDefault()}
     onKeyDown={(e) => { if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); if (on) voice.release(); else void voice.press(); } }}><Icon name="mic" /><span>{on ? 'Listening' : 'Hold to talk'}</span></button>;
@@ -108,20 +109,21 @@ function Talk({ voice, quiet }: { voice: Voice; quiet?: boolean }) {
 
 function Digits({ run }: { run: Run }) {
   const [h, m] = run.label.split(' ')[0].split(':');
-  return <b aria-hidden="true">{h}<i>:</i>{m}<small><i>:</i>{String(run.seconds).padStart(2, '0')}</small></b>;
+  return <span aria-hidden="true">{h}<i>:</i>{m}<small><i>:</i>{String(run.seconds).padStart(2, '0')}</small></span>;
 }
 
-function Brief({ s, begin }: { s: Scenario; begin: (slow: boolean) => void }) {
-  const [slow, setSlow] = useState(false); const row = useRef<HTMLDivElement>(null);
-  // Enter starts the game, but a long briefing still opens at the top.
-  useEffect(() => row.current?.querySelector('button')?.focus({ preventScroll: true }), []);
+function Brief({ s, begin }: { s: Scenario; begin: () => void }) {
+  const start = useRef<HTMLDivElement>(null);
+  // Enter starts the game, but a long introduction still opens at the top.
+  useEffect(() => start.current?.querySelector('button')?.focus({ preventScroll: true }), []);
   return (
-    <div className="brief"><div className="sheet">
-      <Link to="/" className="backlink"><Icon name="back" size={18} />All simulations</Link>
-      <h1 className={s.hook.length > 90 ? 'long' : ''}>{s.hook}</h1>
-      <p className="where">{s.place[0].toUpperCase() + s.place.slice(1)}, {s.date}, {clockLabel(s.clock.start, 0)}</p>
-      <div className="text">{s.seat.brief.map((b) => <p key={b}>{b}</p>)}<p>Ask your crew what they know. Each of them knows something the others don’t. Then give your orders.</p><p>Hold Space to talk on the radio, or type. What you say goes to Google’s Gemini, which plays the crew.</p></div>
-      <div className="row" ref={row}><Button look="primary" onClick={() => begin(slow)}>Take charge</Button><label className="tick"><input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />Run the clock at half speed</label></div>
+    <div className="brief"><div className="sheet" ref={start}>
+      <div className="text"><Link to="/" className="backlink"><Icon name="back" />All simulations</Link>
+      <h1>{s.title}</h1>
+      <p className="small">{s.place[0].toUpperCase() + s.place.slice(1)}, {s.date}</p>
+      {s.seat.brief.map((b) => <p key={b}>{b}</p>)}
+      <p>Gemini plays your crew and hears what you say. Each of them knows something the others don’t.</p></div>
+      <Button look="primary" onClick={begin}>Take charge</Button>
     </div></div>
   );
 }
@@ -134,19 +136,18 @@ function World({ run }: { run: Run }) {
   return <div className="world" role="status">{m && run.phase !== 'debrief' && <p key={at}>{m.text}</p>}</div>;
 }
 
+/** What the player has learned, grouped by who it came from, newest first. */
 function Notes({ run, pass }: { run: Run; pass: (text: string) => void }) {
-  const { s, world } = run; const list = Object.entries(world.learned).sort((a, b) => b[1].minute - a[1].minute);
-  if (!list.length) return <p className="none">Nothing yet. Ask your crew, or look around the site.</p>;
-  return <ul className="notes">{list.map(([id, l]) => {
-    const f = s.facts.find((x) => x.id === id)!; 
-    const knows = f.known_by.some((k) => k.crew === run.crew) || `${run.crew}:${id}` in world.told;
-    return <li key={id}><p>{f.statement}</p><div><span>{source(s, f, l.from)}, {clockLabel(s.clock.start, l.minute)}</span>{!knows && <button type="button" className="textlink" disabled={!!run.waiting} onClick={() => pass(f.statement)}>Tell {the(run.name.job)}</button>}</div></li>;
-  })}</ul>;
+  const { s, world } = run; const groups = new Map<string, Fact[]>();
+  for (const [id, l] of Object.entries(world.learned).sort((a, b) => b[1].minute - a[1].minute)) { const f = s.facts.find((x) => x.id === id)!; const from = source(s, f, l.from); groups.set(from, [...(groups.get(from) ?? []), f]); }
+  if (!groups.size) return <p>Nothing yet. Ask your crew.</p>;
+  const knows = (f: Fact) => f.known_by.some((k) => k.crew === run.crew) || `${run.crew}:${f.id}` in world.told;
+  return <div className="groups">{[...groups].map(([from, facts]) => <section key={from}><h3>{from}</h3><ul>{facts.map((f) => <li key={f.id}><p>{f.statement}</p>{!knows(f) && <button type="button" className="textlink" disabled={!!run.waiting} onClick={() => pass(f.statement)}>Tell {the(run.name.job)}</button>}</li>)}</ul></section>)}</div>;
 }
 
 function Orders({ run, give }: { run: Run; give: (order: string) => void }) {
   const { s, world } = run;
-  return <div className="orders">{s.crew.map((c) => {
+  return <div className="groups">{s.crew.map((c) => {
     const list = s.orders.filter((o) => o.to === c.id); if (!list.length) return null;
     return <section key={c.id}><h3>{c.job}</h3>{list.map((o) => {
       const busy = world.working.find((w) => w.order === o.id); const done = world.done.includes(o.id);

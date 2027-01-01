@@ -125,11 +125,11 @@ export class Chart {
   }
 
   /** On a phone the controls fill the bottom from side to side. */
-  private get foot() { return this.opts.mode === 'play' && !this.bare && this.w < 720 ? 124 : 0; }
+  private get foot() { return this.opts.mode === 'play' && !this.bare && this.w <= 760 ? 116 : 0; }
   /** The part of the screen that no panel covers. */
   private get clear() {
-    if (this.opts.mode === 'home' || this.bare) return { x: 0, y: 8, w: this.w, h: this.h - 16 }; const low = this.h < 480; const phone = this.w < 720 || low; const rail = this.data.gauges.length > 0 || this.data.places.some((p) => !p.x && !p.y && p.inspect);
-    const x = !phone && rail ? 212 : 0; const y = low ? 76 : phone ? (rail ? 136 : 84) : this.top; const foot = Math.max(low ? 150 : this.base, this.covered); return { x, y, w: this.w - x, h: Math.max(120, this.h - y - foot) };
+    if (this.opts.mode === 'home' || this.bare) return { x: 0, y: 8, w: this.w, h: this.h - 16 }; const low = this.h < 480; const phone = this.w <= 900 || low; const rail = this.data.gauges.length > 0 || this.data.places.some((p) => !p.x && !p.y && p.inspect);
+    const x = !phone && rail ? 228 : 0; const y = low ? 76 : phone ? (rail ? 136 : 84) : this.top; const foot = Math.max(low ? 150 : this.base, this.covered); return { x, y, w: this.w - x, h: Math.max(120, this.h - y - foot) };
   }
   /** Fits the view between the panels, but never shows past the edge of a real map. */
   private get scale() { const a = this.clear; return Math.max(Math.min(a.w / this.cam.w, a.h / this.cam.h), this.data.backdrop ? Math.max(this.w / 171, (this.h - this.foot) / 111) : 0); }
@@ -189,7 +189,7 @@ export class Chart {
       c.strokeStyle = dead ? '#e5614f' : roomy ? '#7f9aa6' : '#a9cbd8'; c.lineWidth = px * (roomy ? 2 : 2.6); c.setLineDash(dead ? [px * 7, px * 8] : []); c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(mx, my, x2, y2); c.stroke(); c.setLineDash([]);
       if (!dead) for (let i = 0; i < 3; i++) { const k = this.opts.still ? (i + 0.5) / 3 : (this.t * 0.22 + i / 3 + x1) % 1; const u = 1 - k; c.fillStyle = '#f2f6f4'; c.beginPath(); c.arc(u * u * x1 + 2 * u * k * mx + k * k * x2, u * u * y1 + 2 * u * k * my + k * k * y2, px * 2.6, 0, TAU); c.fill(); }
       else { const d = px * 7; c.lineWidth = px * 3.4; c.beginPath(); c.moveTo(mx - d, my - d); c.lineTo(mx + d, my + d); c.moveTo(mx + d, my - d); c.lineTo(mx - d, my + d); c.stroke(); }
-      if (l.label && this.cam.w < 90 && Math.hypot(x2 - x1, y2 - y1) > px * 70) this.write(l.label, mx, my - px * 13, px, 13, dead ? '#ff9a8c' : '#c6d3d8', 'center', dead ? 3 : 1);
+      if (l.label && (dead || !data.backdrop) && this.cam.w < 90 && Math.hypot(x2 - x1, y2 - y1) > px * 70) this.write(l.label, mx, my - px * 13, px, 13, dead ? '#ff9a8c' : '#c6d3d8', 'center', dead ? 3 : 1);
     }
   }
   /** Names are collected first and then drawn in order of importance. A name that would cover another is left out. */
@@ -206,13 +206,15 @@ export class Chart {
 
   private things(px: number) {
     const { c, data } = this; const far = this.cam.w > 90 && data.theme !== 'room';
+    // On the power map a station is only named once one of its lines is down, so the names show where the trouble is.
+    const down = new Set(data.links.filter((l) => l.lost && this.world && met(this.world, l.lost)).flatMap((l) => [l.from, l.to])); const quiet = (p: Scene2D['places'][number]) => !!data.backdrop && data.theme === 'grid' && p.kind === 'instrument' && !p.inspect && !down.has(p.id);
     for (const p of data.places) {
       if (!p.x && !p.y) continue; const { x, y } = this.at.get(p.id)!; const off = this.lost(p.id); c.save(); c.translate(x, y);
       if (p.kind === 'launch_pad') { c.scale(p.size * 1.9, p.size * 1.9); shuttle(c, this.t, this.hit < 0 ? 0 : Math.min(4, (this.t - this.hit) ** 2 * 0.028), true); }
       else if (data.theme === 'room' && p.kind !== 'city' && p.kind !== 'instrument') { c.scale(p.size * 1.7, p.size * 1.7); room(c, p.kind, off < 0.5, this.t); }
       else if (p.kind !== 'city' && !(far && p.kind === 'instrument')) drawPlace(c, p.kind, px * (p.kind === 'instrument' ? 7 : 10), off > 0.5);
       c.restore();
-      if (p.label && !(far && (p.size < 6 || p.kind !== 'city'))) { const dy = data.theme === 'room' ? p.size * (p.kind === 'launch_pad' ? 0.99 : 0.66) + px * 12 : px * (p.kind === 'city' ? 4 : 20); this.write(p.label, x + (p.kind === 'city' ? px * (far ? 8 : 12) : 0), y + (p.kind === 'city' ? 0 : dy), px, p.kind === 'city' ? (far ? 12 : 15) : data.theme === 'room' ? 15 : 13, off > 0.5 ? '#7d878c' : p.kind === 'city' ? '#f0e6d4' : '#c6d3d8', p.kind === 'city' ? 'left' : 'center', p.kind === 'city' ? 4 + p.size / 10 : 2); }
+      if (p.label && !quiet(p) && !(far && (p.size < 6 || p.kind !== 'city'))) { const dy = data.theme === 'room' ? p.size * (p.kind === 'launch_pad' ? 0.99 : 0.66) + px * 12 : px * (p.kind === 'city' ? 4 : 20); this.write(p.label, x + (p.kind === 'city' ? px * (far ? 8 : 12) : 0), y + (p.kind === 'city' ? 0 : dy), px, p.kind === 'city' ? (far ? 12 : 15) : data.theme === 'room' ? 15 : 13, off > 0.5 ? '#7d878c' : p.kind === 'city' ? '#f0e6d4' : '#c6d3d8', p.kind === 'city' ? 'left' : 'center', p.kind === 'city' ? 4 + p.size / 10 : 2); }
     }
   }
   /** An early winter morning behind a launch pad, or a plain dark room. */
@@ -237,7 +239,8 @@ export class Chart {
       // Where it is heading, as a radar plot shows it.
       if (sea && !this.over) { c.strokeStyle = own ? 'rgba(240,120,44,.9)' : 'rgba(169,203,216,.5)'; c.lineWidth = px * 1.8; c.setLineDash([px * 6, px * 6]); c.beginPath(); c.moveTo(x + Math.sin(s.turn) * size * 0.56, y - Math.cos(s.turn) * size * 0.56); c.lineTo(x + Math.sin(s.turn) * size * (own ? 2.6 : 1.5), y - Math.cos(s.turn) * size * (own ? 2.6 : 1.5)); c.stroke(); c.setLineDash([]); }
       c.save(); c.translate(x, y); c.rotate(s.turn); c.scale(size, size); if (m.kind === 'aircraft') plane(c, !(own && this.over)); else ship(c, m.kind, own); c.restore();
-      this.write(m.label, x, y + (near > 0.3 ? -1 : 1) * (size * 0.5 + px * 14), px, own ? 15 : 13, own ? '#ffb07a' : '#c6d3d8', 'center', own ? 9 : 6);
+      // "Cargo ship" three times tells the player nothing.
+      if (own || data.movers.filter((o) => o.label === m.label).length === 1) this.write(m.label, x, y + (near > 0.3 ? -1 : 1) * (size * 0.5 + px * 14), px, own ? 15 : 13, own ? '#ffb07a' : '#c6d3d8', 'center', own ? 9 : 6);
     }
     if (this.hit >= 0 && data.hazard.kind === 'collision' && data.movers[0]) { const s = this.movers.get(data.movers[0].id)!; const k = (this.t - this.hit) / 2.6; if (k < 1) for (const d of [0, 0.18]) { const q = Math.max(0, k - d); c.strokeStyle = `rgba(236,234,228,${(1 - k) * 0.8})`; c.lineWidth = px * 4; c.beginPath(); c.arc(s.x * WX, s.y, q * this.cam.w * 0.34, 0, TAU); c.stroke(); } }
   }

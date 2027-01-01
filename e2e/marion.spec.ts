@@ -14,7 +14,7 @@ test('the home page lists five simulations and opens one', async ({ page }) => {
 
 for (const id of Object.keys(real)) test(`${id} ends the way it really did when nobody acts`, async ({ page }) => {
   await begin(page, id, 40); await expect(page.locator('.finale h1')).toHaveText('What really happened', { timeout: 30_000 });
-  await page.getByRole('button', { name: 'See what happened' }).click(); await expect(page.getByRole('heading', { name: 'They knew, and it never came up' })).toBeVisible();
+  await page.getByRole('button', { name: 'See why' }).click(); await expect(page.getByRole('heading', { name: 'They knew, and it never came up' })).toBeVisible();
 });
 
 const wins: [string, [string, string][], string[]][] = [
@@ -43,19 +43,19 @@ test('a report becomes a game only after a person approves it', async ({ page, b
   await page.getByRole('button', { name: 'Build from the Dow report' }).click(); await expect(page.getByRole('heading', { name: 'Building your simulation' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'A test plant' })).toBeVisible({ timeout: 15_000 }); await expect(page.getByRole('link', { name: 'Play it' })).toHaveCount(0);
   const id = page.url().split('/').at(-1)!; const stranger = await (await browser.newContext()).newPage(); await stranger.goto(`/play/${id}`); await expect(stranger.getByText('There’s no simulation at this address.')).toBeVisible();
-  await page.getByLabel('I compared').check(); await page.getByLabel('Who checked it?').fill('Test reviewer'); await page.getByRole('button', { name: 'Approve and make it playable' }).click(); await expect(page.getByRole('link', { name: 'Play it' })).toBeVisible();
+  await page.getByLabel('I compared').check(); await page.getByLabel('Who checked it?').fill('Test reviewer'); await page.getByRole('button', { name: 'Approve', exact: true }).click(); await expect(page.getByRole('link', { name: 'Play it' })).toBeVisible();
   const play = await page.evaluate(() => JSON.parse(localStorage.getItem('marion.reports')!)[0].play as string); await stranger.goto('/'); await stranger.goto(`/play/${id}#k=${play}`); await expect(stranger.getByRole('button', { name: 'Take charge' })).toBeVisible(); expect(stranger.url()).not.toContain(play);
-  await page.getByRole('button', { name: 'Delete this simulation' }).click(); await page.getByRole('button', { name: 'Delete it' }).click(); await expect(page).toHaveURL('/report'); await stranger.reload(); await expect(stranger.getByText('There’s no simulation at this address.')).toBeVisible();
+  await page.getByRole('button', { name: 'Delete', exact: true }).click(); await page.getByRole('button', { name: 'Delete it' }).click(); await expect(page).toHaveURL('/report'); await stranger.reload(); await expect(stranger.getByText('There’s no simulation at this address.')).toBeVisible();
 });
 
 test('the whole game works from the keyboard', async ({ page }) => {
   await page.goto('/play/challenger'); await expect(page.getByRole('button', { name: 'Take charge' })).toBeFocused({ timeout: 20_000 }); await page.keyboard.press('Enter');
-  await page.getByRole('textbox').focus(); await page.keyboard.type('Anything?'); await page.keyboard.press('Enter'); await expect(page.locator('.theirs:not(.wait)')).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.getByText('Paused')).toBeVisible(); await page.keyboard.press('Enter'); await expect(page.getByText('Paused')).toHaveCount(0);
+  await page.getByRole('textbox').focus(); await page.keyboard.type('Anything?'); await page.keyboard.press('Enter'); await expect(page.locator('.theirs:not(.wait)')).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.getByText('Paused')).toBeVisible(); await expect(page.getByRole('textbox')).toBeHidden(); await page.keyboard.press('Enter'); await expect(page.getByText('Paused')).toHaveCount(0);
 });
 
 for (const width of [320, 375, 768, 1440]) test(`nothing spills over or is too small to press at ${width} pixels`, async ({ browser }) => {
   const page = await (await browser.newContext({ viewport: { width, height: width < 500 ? 720 : 900 }, hasTouch: width < 800 })).newPage();
-  const look = async (where: string) => { const r = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, unnamed: [...document.querySelectorAll('button, a, input')].filter((e) => !(e as HTMLElement).hidden && !e.textContent?.trim() && !e.getAttribute('aria-label') && !(e as HTMLInputElement).labels?.length).length, small: [...document.querySelectorAll('button')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && !e.closest('.toast') && (b.height < 43.5 || b.width < 43.5); }).map((e) => e.textContent?.slice(0, 30) || e.getAttribute('aria-label')) })); expect({ where, ...r, small: width < 800 ? r.small : [] }).toEqual({ where, over: 0, unnamed: 0, small: [] }); };
+  const look = async (where: string) => { const r = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, cut: [...document.querySelectorAll('button, a, input')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && (b.right > innerWidth + 0.5 || b.left < -0.5) && !e.closest('.people, .rail, .openers, .marks'); }).map((e) => e.textContent?.slice(0, 30)), unnamed: [...document.querySelectorAll('button, a, input')].filter((e) => !(e as HTMLElement).hidden && !e.textContent?.trim() && !e.getAttribute('aria-label') && !(e as HTMLInputElement).labels?.length).length, small: [...document.querySelectorAll('button')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && !e.closest('.toast') && (b.height < 43.5 || b.width < 43.5); }).map((e) => e.textContent?.slice(0, 30) || e.getAttribute('aria-label')) })); expect({ where, ...r, small: width < 800 ? r.small : [] }).toEqual({ where, over: 0, cut: [], unnamed: 0, small: [] }); };
   await page.goto('/'); await expect(page.getByRole('link', { name: 'Flight 173' })).toBeVisible(); await look('home'); await page.goto('/report'); await look('report');
   for (const id of ['deer_park', 'blackout_2003', 'challenger']) { await begin(page, id); await page.waitForTimeout(700); await look(id); await page.getByRole('button', { name: 'Orders', exact: true }).click(); await look(`${id} orders`); }
 });

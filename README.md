@@ -309,7 +309,7 @@ To pass, every fact's quote must be on its page, the real outcome must happen if
 - **The Gemini key stays on the server.** For voice, the browser gets a pass that works for one call to one crew member.
 - **Uploads are treated as untrusted.** PDFs open in a separate worker with time and memory limits. Only people with the private link can open the result.
 - **Real people died in these events.** Marion uses job titles instead of names, shows no gore and keeps no score.
-- **Simplified on purpose.** Hazards and layouts are for learning, not engineering. Every debrief lists what we changed.
+- **Simplified on purpose.** Hazards and layouts are for learning, not engineering. Every debrief lists what Marion changed.
 
 ## Who it's for
 

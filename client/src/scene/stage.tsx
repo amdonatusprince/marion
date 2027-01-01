@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { met, type World } from '../../../shared/engine.ts';
 import type { Scenario, Scene2D } from '../../../shared/scenario.ts';
 import type { Run } from '../run.ts';
-import { calm } from '../ui.tsx';
+import { calm, Icon } from '../ui.tsx';
 import { Chart, reading } from './chart.ts';
 import { figureFor, Site3D } from './site3d.ts';
 
@@ -62,7 +62,7 @@ export function Stage({ s, run, looked, onLook, onCrew, focus, markers }: Props)
       ))}</div>}
       {run && run.phase !== 'brief' && run.phase !== 'debrief' && scene.view === '2d' && (scene.gauges.length > 0 || inHand.length > 0) && <div className="rail">
         {scene.gauges.map((g) => <Gauge key={g.id} g={g} run={run} seen={looked.has(g.id)} onLook={markers && g.inspect ? () => onLook(g.id) : undefined} />)}
-        {markers && inHand.length > 0 && <div className="inhand">{inHand.map((p) => <button key={p.id} type="button" className={looked.has(p.id) ? 'done' : ''} onClick={() => onLook(p.id)}>{p.label}</button>)}</div>}
+        {markers && inHand.length > 0 && <div className="inhand">{inHand.map((p) => <button key={p.id} type="button" className={looked.has(p.id) ? 'done' : ''} onClick={() => onLook(p.id)}><Icon name="eye" />{p.label}</button>)}</div>}
       </div>}
     </div>
   );
@@ -81,9 +81,8 @@ function Gauge({ g, run, seen, onLook }: { g: Scene2D['gauges'][number]; run: Ru
     <Tag className={`gauge ${bad ? 'bad' : ''} ${seen ? 'done' : ''}`} {...(onLook ? { type: 'button' as const, onClick: onLook } : {})}>
       <svg viewBox="0 0 100 58" aria-hidden="true"><path d={arc(g.min, g.max, 42)} className="face" />
         {g.danger.below !== null && g.danger.below > g.min && <path d={arc(g.min, Math.min(g.danger.below, g.max), 42)} className="danger" />}{g.danger.above !== null && g.danger.above < g.max && <path d={arc(Math.max(g.danger.above, g.min), g.max, 42)} className="danger" />}
-        {Array.from({ length: 9 }, (_, i) => Math.PI * (i / 8)).map((a) => <path key={a} d={`M${on(a, 35)}L${on(a, 31)}`} className="tick-mark" />)}
         {!none && <path d={`M${on(at(v) + Math.PI / 2, 2.4)}L${on(at(v), 36)}L${on(at(v) - Math.PI / 2, 2.4)}Z`} className="needle" />}<circle cx="50" cy="50" r="4" className="pin" /></svg>
-      <b>{text}</b><span>{g.label}</span>{left !== null && <strong>{left} {left === 1 ? 'minute' : 'minutes'} left</strong>}
+      <b>{text}</b><span>{g.label}</span>{left !== null && <strong>{left} min left</strong>}
     </Tag>
   );
 }

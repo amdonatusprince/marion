@@ -12,8 +12,8 @@ const list = (names: string[]) => names.join(', ').replace(/, ([^,]*)$/, ' and $
 export const ReportPage = ({ id }: { id?: string }) => (id ? <Build id={id} /> : <Upload />);
 
 function Upload() {
-  const [busy, setBusy] = useState(''); const [over, setOver] = useState(false); const [error, setError] = useState(''); const input = useRef<HTMLInputElement>(null); const old = mine.all();
-  useEffect(() => { document.title = 'Play your own report – Marion'; }, []);
+  const [busy, setBusy] = useState(''); const [over, setOver] = useState(false); const [error, setError] = useState(''); const [shown, more] = useState(5); const input = useRef<HTMLInputElement>(null); const old = mine.all();
+  useEffect(() => { document.title = 'Upload a report, Marion'; }, []);
   const start = async (what: string, title: string, run: () => Promise<{ id: string; pass: string }>) => {
     setError(''); setBusy(what);
     try { const r = await run(); passes.add(r.id, r.pass); mine.put({ id: r.id, title }); go(`/report/${r.id}`); } catch (e) { setError(say(e)); setBusy(''); }
@@ -25,22 +25,29 @@ function Upload() {
   };
   const drop = (e: DragEvent) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files[0]); };
   return (
-    <><Header /><Page><div className="report">
-      <h1>Play your own incident report</h1>
-      <p className="lead">Upload an investigation report. In a few minutes you’ll have a draft simulation with its own scene, crew and endings. You check it, then your team can play it.</p>
-      <div className={`drop ${over ? 'over' : ''}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop} aria-busy={!!busy}>
-        <input ref={input} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => { take(e.target.files?.[0]); e.target.value = ''; }} />
-        {busy ? <p role="status">{busy}</p> : <><Button look="primary" icon="upload" onClick={() => input.current?.click()}>Choose a PDF</Button><p>Or drop it here. Up to 25 MB and 320 pages, with text you can select.</p></>}
+    <><Header /><Page>
+      <div className="upload">
+        <div>
+          <h1>Upload a report</h1>
+          <p>Get a simulation your team can play, in three to six minutes.</p>
+          <div className={`drop ${over ? 'over' : ''}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop} aria-busy={!!busy}>
+            <input ref={input} type="file" accept="application/pdf,.pdf" aria-label="Report" hidden onChange={(e) => { take(e.target.files?.[0]); e.target.value = ''; }} />
+            {busy ? <p role="status">{busy}</p> : <><Button look="primary" icon="upload" onClick={() => input.current?.click()}>Choose a PDF</Button><p>Up to 25 MB and 320 pages</p></>}
+          </div>
+          {error && <p className="problem" role="alert">{error}</p>}
+          <p className="small">Gemini reads the PDF. Marion never saves it, and keeps the simulation for 30 days. Don’t upload anything confidential or personal.</p>
+        </div>
+        <figure className="sample">
+          <img src="/pictures/dow.jpg" alt="" width={1400} height={875} />
+          <figcaption><p>Marion built this plant from the report on the 2023 explosions at Dow in Louisiana.</p><Button disabled={!!busy} onClick={() => start('Opening the Dow report', 'Dow Louisiana, 2023', api.sample)}>Build from the Dow report</Button></figcaption>
+        </figure>
       </div>
-      {error && <p className="problem" role="alert">{error}</p>}
-      <p className="small">Google’s Gemini reads the report. Marion keeps the simulation for 30 days and never saves the PDF. Don’t upload anything secret, restricted or personal.</p>
-      <section><h2>No report to hand?</h2><p>Use the U.S. Chemical Safety Board’s report on the 2023 explosions at Dow in Plaquemine, Louisiana.</p><Button disabled={!!busy} onClick={() => start('Opening the Dow report', 'Dow Louisiana, 2023', api.sample)}>Build from the Dow report</Button></section>
-      {old.length > 0 && <section><h2>Your reports</h2><ul className="mine-list">{old.map((m) => <li key={m.id}><Link to={`/report/${m.id}`}>{m.title}<Icon name="right" /></Link></li>)}</ul></section>}
-    </div></Page></>
+      {old.length > 0 && <section className="reports"><h2>Your reports</h2><ul>{old.slice(0, shown).map((m) => <li key={m.id}><Link to={`/report/${m.id}`}>{m.title}<Icon name="right" /></Link></li>)}</ul>{old.length > shown && <Button onClick={() => more(shown + 5)}>Show more</Button>}</section>}
+    </Page></>
   );
 }
 
-const STEPS = [['reading', 'Read the report and copy out the facts'], ['auditing', 'Check who knew what'], ['writing', 'Write the orders and endings'], ['building', 'Build the scene'], ['testing', 'Play it through and look for giveaways']] as const;
+const STEPS = [['reading', 'Read the report'], ['auditing', 'Check who knew what'], ['writing', 'Write the orders and endings'], ['building', 'Build the scene'], ['testing', 'Test it']] as const;
 
 function Build({ id }: { id: string }) {
   const [r, set] = useState<Report | null>(null); const [lost, setLost] = useState('');
@@ -52,7 +59,7 @@ function Build({ id }: { id: string }) {
     };
     void look(); return () => { stop = true; clearTimeout(timer); };
   }, [id]);
-  useEffect(() => { document.title = `${r?.scenario?.title ?? 'Your report'} – Marion`; }, [r]);
+  useEffect(() => { document.title = `${r?.scenario?.title ?? 'Your report'}, Marion`; }, [r]);
   const forget = () => { mine.drop(id); passes.drop(id); go('/report'); };
   if (lost) return <><Header /><Page><Message title="Nothing to show" text={lost}><Button look="primary" onClick={forget}>Upload a report</Button></Message></Page></>;
   if (!r) return <><Header /><Page>{null}</Page></>;
@@ -63,14 +70,13 @@ function Build({ id }: { id: string }) {
 }
 
 function Progress({ r }: { r: Report }) {
-  const at = STEPS.findIndex(([k]) => k === r.step); const [, tick] = useState(0); useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 1000); return () => clearInterval(t); }, []);
-  const s = Math.max(0, Math.floor((Date.now() - r.created) / 1000));
+  const at = STEPS.findIndex(([k]) => k === r.step);
   return (
-    <><Header /><Page><div className="report">
+    <><Header /><Page><div className="progress">
       <h1>Building your simulation</h1>
-      <p className="lead">{r.status === 'queued' ? 'Two other reports are being built. Yours is next.' : 'This takes two to five minutes. You can leave this page and come back.'}</p>
-      <ol className="steps">{STEPS.map(([k, label], i) => <li key={k} className={i < at ? 'done' : i === at ? 'now' : ''} aria-current={i === at ? 'step' : undefined}><span>{i < at ? <Icon name="check" /> : i + 1}</span><div><b>{label}</b>{i === at && <p role="status">{r.note}</p>}</div></li>)}</ol>
-      <p className="small">{Math.floor(s / 60)}:{String(s % 60).padStart(2, '0')} so far</p>
+      <p>{r.status === 'queued' ? 'Two other reports are being built. Yours is next.' : 'This takes three to six minutes. You can leave and come back.'}</p>
+      <ol className="steps">{STEPS.map(([k, label], i) => <li key={k} className={i === at ? 'now' : ''} aria-current={i === at ? 'step' : undefined}>{i < at ? <Icon name="check" /> : <i />}<div>{label}{i === at && <p role="status">{r.note}</p>}</div></li>)}</ol>
+      <Link to="/" className="button quiet">Play one while you wait</Link>
     </div></Page></>
   );
 }
@@ -92,32 +98,32 @@ function Review({ r, s, set, forget }: { r: Report; s: Scenario; set: (r: Report
   return (
     <>
       <div className="preview"><Stage s={s} run={null} looked={none} onLook={nothing} onCrew={nothing} focus="wide" markers={false} /><Header /></div>
-      <Page><div className="report">
-        <h1>{s.title}</h1><p className="lead">{s.hook}</p>
-        {ready ? <><div className="row"><Link to={`/play/${r.id}`} className="button primary">Play it</Link>{play && <Button onClick={copy}>Copy a link for your team</Button>}</div><p className="small">{s.review.note} It will be deleted {r.days} days after it was made.</p></>
-          : <p className="small">This is a draft. Nobody can play it until you’ve checked it against your report.</p>}
+      <Page><div className="split">
+        <section className="lead">
+          <h1>{s.title}</h1><p>{s.hook}</p>
+          {ready ? <><div className="row"><Link to={`/play/${r.id}`} className="button primary">Play it</Link>{play && <Button onClick={copy}>Copy a link for your team</Button>}<Button onClick={() => ask.current?.showModal()}>Delete</Button></div><p className="small">{s.review.note} Deleted {r.days} days after it was made.</p></>
+            : <p className="small">Draft. Nobody can play it until you approve it below.</p>}
+        </section>
 
-        <section><h2>The facts</h2><p>Code found every quote word for word on its page. Check that each sentence says what the quote says.</p>
-          <ul className="facts-list">{s.facts.slice(0, shown).map((f) => <Fact key={f.id} r={r} s={s} f={f} known={known(f)} set={set} locked={ready} />)}</ul>
-          {shown < s.facts.length && <Button onClick={() => more(shown + 5)}>Show more facts</Button>}</section>
+        <section><h2>Facts</h2><p>Check that each sentence says what its quote says.</p>
+          <ul className="proof">{s.facts.slice(0, shown).map((f) => <Proof key={f.id} r={r} s={s} f={f} known={known(f)} set={set} locked={ready} />)}</ul>
+          {shown < s.facts.length && <Button onClick={() => more(shown + 5)}>Show more</Button>}</section>
+        <section><h2>Orders</h2><ul className="plain">{s.orders.map((o) => <li key={o.id}><b>{o.label}</b><p>{o.result}</p></li>)}</ul></section>
+        <section><h2>Endings</h2><ul className="plain">{s.endings.map((e) => <li key={e.id}><b>{e.title}</b><p>{e.text}</p></li>)}</ul></section>
+        {r.notes.length > 0 && <section><h2>What Marion changed</h2><ul className="plain">{r.notes.slice(0, 12).map((n) => <li key={n}><p>{n}</p></li>)}</ul></section>}
 
-        <section><h2>The orders a player can give</h2><ul className="plain">{s.orders.map((o) => <li key={o.id}><b>{o.label}</b><p>{o.result}</p></li>)}</ul></section>
-        <section><h2>How it can end</h2><ul className="plain">{s.endings.map((e) => <li key={e.id}><b>{e.title}</b><p>{e.text}</p></li>)}</ul></section>
-        {r.notes.length > 0 && <section><h2>What Marion left out or changed</h2><ul className="plain">{r.notes.slice(0, 12).map((n) => <li key={n}><p>{n}</p></li>)}</ul></section>}
-
-        {!ready && <form className="approve" onSubmit={approve}><h2>Approve it</h2>
+        {!ready && <form onSubmit={approve}><h2>Approve it</h2>
           <label className="tick"><input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} />I compared the facts, orders and endings with the report</label>
-          <label className="field">Who checked it?<input value={by} maxLength={80} placeholder="Name and job" autoComplete="name" onChange={(e) => setBy(e.target.value)} /></label><p className="small">Players will see this.</p>
+          <label className="field">Who checked it? Players will see this.<input value={by} maxLength={80} placeholder="Name and job" autoComplete="name" onChange={(e) => setBy(e.target.value)} /></label>
           {error && <p className="problem" role="alert">{error}</p>}
-          <div className="row"><Button look="primary" type="submit" disabled={busy}>Approve and make it playable</Button><Button onClick={() => ask.current?.showModal()}>Delete it</Button></div></form>}
-        {ready && <div className="row"><Button onClick={() => ask.current?.showModal()}>Delete this simulation</Button></div>}
+          <div className="row"><Button look="primary" type="submit" disabled={busy}>Approve</Button><Button onClick={() => ask.current?.showModal()}>Delete</Button></div></form>}
       </div></Page>
-      <dialog ref={ask} aria-labelledby="ask"><h2 id="ask">Delete this simulation?</h2><p>It can’t be brought back, and shared links will stop working.</p><div className="row"><Button look="primary" onClick={remove}>Delete it</Button><Button onClick={() => ask.current?.close()}>Keep it</Button></div></dialog>
+      <dialog ref={ask} aria-labelledby="ask"><h2 id="ask">Delete this simulation?</h2><p>You can’t get it back, and shared links will stop working.</p><div className="row"><Button look="primary" onClick={remove}>Delete it</Button><Button onClick={() => ask.current?.close()}>Cancel</Button></div></dialog>
     </>
   );
 }
 
-function Fact({ r, s, f, known, set, locked }: { r: Report; s: Scenario; f: Scenario['facts'][number]; known: string; set: (r: Report) => void; locked: boolean }) {
+function Proof({ r, s, f, known, set, locked }: { r: Report; s: Scenario; f: Scenario['facts'][number]; known: string; set: (r: Report) => void; locked: boolean }) {
   const [text, edit] = useState<string | null>(null); const [error, setError] = useState('');
   const save = async (e: FormEvent) => { e.preventDefault(); try { set(await api.reword(r.id, f.id, text!.trim())); edit(null); setError(''); } catch (x) { setError(say(x)); } };
   return (

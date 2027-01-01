@@ -20,6 +20,7 @@ export class Run {
   waiting: string | null = null;
   news: (Moment & { look?: boolean })[] = [];
   error = '';
+  /** Runs the clock at half speed, for anyone who wants more time. */
   slow = false;
   /** How many times faster time runs while the player skips ahead. Zero when they don't. */
   fast = 0;
@@ -56,12 +57,13 @@ export class Run {
   get paused() { return this.holds.has('player'); }
   get name() { return this.s.crew.find((c) => c.id === this.crew)!; }
 
-  start(slow: boolean) {
-    this.slow = slow; this.phase = 'live'; this.last = performance.now();
+  start() {
+    this.phase = 'live'; this.last = performance.now();
     this.timer = window.setInterval(() => this.tick(), 120);
     document.addEventListener('visibilitychange', this.hidden);
     this.changed();
   }
+  slowDown(on: boolean) { this.slow = on; this.changed(); }
   stop() { clearInterval(this.timer); document.removeEventListener('visibilitychange', this.hidden); }
   private hidden = () => { if (document.hidden && this.phase === 'live') this.hold('player', true); };
 
