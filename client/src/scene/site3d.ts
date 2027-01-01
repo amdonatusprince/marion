@@ -264,10 +264,14 @@ export class Site3D {
 
   private has(flag: string) { return !!this.world && flag in this.world.flags; }
 
+  private covered = 0;
   private resize() {
     const w = this.holder.clientWidth || 1; const h = this.holder.clientHeight || 1;
-    this.size.set(w, h); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.fov = w < h ? 54 : 42; this.camera.updateProjectionMatrix();
+    this.size.set(w, h); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.fov = w < h ? 54 : 42;
+    // When a panel covers the bottom from side to side, the picture moves up into what is left.
+    if (this.covered) this.camera.setViewOffset(w, h, 0, this.covered / 2, w, h); else this.camera.clearViewOffset(); this.camera.updateProjectionMatrix();
   }
+  cover(px: number) { if (px !== this.covered) { this.covered = px; this.resize(); } }
 
   private people(dt: number) {
     for (const w of this.walkers) {

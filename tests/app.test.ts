@@ -43,6 +43,11 @@ describe('the server', () => {
     const r = await post('/api/crew/say', { ...call, text: 'hi' });
     expect(r.status).toBe(502); expect(await r.text()).not.toMatch(/AIza|quota/);
   });
+  it('says the crew is offline when Gemini refuses the key or the balance is gone', async () => {
+    vi.mocked(ai.say).mockRejectedValueOnce(new Error('402 Your prepayment credits are depleted. AIzaSecret'));
+    const r = await post('/api/crew/say', { ...call, text: 'hi' }); const text = await r.text();
+    expect(r.status).toBe(503); expect(text).toContain('offline right now'); expect(text).not.toMatch(/AIza|credits/);
+  });
   it('plays the log back before it writes a debrief', async () => {
     expect((await post('/api/debrief', { scenario: 'deer_park', log: [] })).status).toBe(400);
     const r = await post('/api/debrief', { scenario: 'deer_park', log: [{ minute: 1, action: { type: 'heard', crew: 'foreman', facts: ['live_gas'] } }, { minute: 17.5, action: { type: 'wait' } }] });

@@ -19,7 +19,7 @@ function spread(list: { x: number; y: number }[]) {
 }
 
 /** What both kinds of scene can do, so the game treats them alike. */
-type View = { bare?: boolean; update(world: World): void; focus(name: string): void; dispose(): void; onFrame: ((place: (id: string) => { x: number; y: number; seen: boolean } | null) => void) | null };
+type View = { bare?: boolean; cover: (px: number) => void; update(world: World): void; focus(name: string): void; dispose(): void; onFrame: ((place: (id: string) => { x: number; y: number; seen: boolean } | null) => void) | null };
 type Props = { s: Scenario; run: Run | null; looked: Set<string>; onLook: (id: string) => void; onCrew: (id: string) => void; focus: string; markers: boolean };
 
 /** The scene, with a real button over everything worth looking at. */
@@ -48,6 +48,10 @@ export function Stage({ s, run, looked, onLook, onCrew, focus, markers }: Props)
     return () => { off?.(); x.dispose(); view.current = null; };
   }, [s, run]);
   useEffect(() => { view.current?.focus(focus.split('#')[0]); }, [focus]);
+  useEffect(() => {
+    const sheet = run?.phase === 'brief' ? document.querySelector<HTMLElement>('.sheet') : null; const fit = () => { const box = holder.current; if (box) view.current?.cover(sheet && sheet.offsetWidth > box.clientWidth * 0.7 ? Math.min(sheet.offsetHeight, box.clientHeight - 140) : 0); };
+    fit(); if (!sheet) return; const w = new ResizeObserver(fit); w.observe(sheet); w.observe(holder.current!); return () => w.disconnect();
+  }, [run?.phase, s]);
   const over = run?.phase === 'debrief'; useEffect(() => { if (view.current) view.current.bare = over; }, [over]);
 
   return (

@@ -42,6 +42,9 @@ export class Chart {
   private turned = new Map<string, P & { minute: number }>();
   /** True when the scene is a picture at the top of a page, with no panels over it. */
   bare = false;
+  private covered = 0;
+  /** How much of the bottom a full-width panel hides. */
+  cover(px: number) { const was = this.covered; this.covered = px; if (!was !== !px) this.focus(this.spot, px ? 0 : 1.6); }
   onFrame: ((place: (id: string) => { x: number; y: number; seen: boolean } | null) => void) | null = null;
 
   constructor(private holder: HTMLElement, private data: Scene2D, private opts: { mode: 'home' | 'play'; still: boolean }) {
@@ -78,7 +81,7 @@ export class Chart {
 
   private view(name: string): Cam {
     const f = this.data.focus; const box = (x0: number, y0: number, x1: number, y1: number): Cam => ({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 });
-    if (this.data.theme === 'room') { const all = this.data.places.filter((p) => p.x || p.y).map((p) => ({ ...this.at.get(p.id)!, r: p.size * (p.kind === 'launch_pad' ? 0.72 : p.kind === 'city' || p.kind === 'instrument' ? 0.5 : 0.9), up: p.size * (p.kind === 'launch_pad' ? 1.08 : 0.6) })); if (all.length) return box(Math.min(...all.map((p) => p.x - p.r)) - 3, Math.min(...all.map((p) => p.y - p.up)) - 3, Math.max(...all.map((p) => p.x + p.r)) + 3, Math.max(...all.map((p) => p.y + p.up * 0.92)) + 7); }
+    if (this.data.theme === 'room') { const all = this.data.places.filter((p) => p.x || p.y).slice(0, this.covered ? 1 : undefined).map((p) => ({ ...this.at.get(p.id)!, r: p.size * (p.kind === 'launch_pad' ? 0.72 : p.kind === 'city' || p.kind === 'instrument' ? 0.5 : 0.9), up: p.size * (p.kind === 'launch_pad' ? 1.08 : 0.6) })); if (all.length) return box(Math.min(...all.map((p) => p.x - p.r)) - 3, Math.min(...all.map((p) => p.y - p.up)) - 3, Math.max(...all.map((p) => p.x + p.r)) + 3, Math.max(...all.map((p) => p.y + p.up * 0.92)) + 7); }
     const wide = f ? box(f.x * WX, f.y, (f.x + f.w) * WX, f.y + f.w) : box(0, 0, 160, 100); const own = this.data.movers[0]; const m = own && this.movers.get(own.id);
     if (name === 'above' && m && this.data.theme === 'sea') return { x: m.x * WX, y: m.y, w: 7, h: 4.2 };
     if ((name === 'above' || this.world?.ending) && m && this.data.theme === 'air') { const port = this.data.places.find((p) => p.kind === 'airport') ?? m; return box(Math.min(m.x, port.x) * WX - 20, Math.min(m.y, port.y) - 10, Math.max(m.x, port.x) * WX + 20, Math.max(m.y, port.y) + 10); }
@@ -126,7 +129,7 @@ export class Chart {
   /** The part of the screen that no panel covers. */
   private get clear() {
     if (this.opts.mode === 'home' || this.bare) return { x: 0, y: 8, w: this.w, h: this.h - 16 }; const low = this.h < 480; const phone = this.w < 720 || low; const rail = this.data.gauges.length > 0 || this.data.places.some((p) => !p.x && !p.y && p.inspect);
-    const x = !phone && rail ? 212 : 0; const y = low ? 76 : phone ? (rail ? 136 : 84) : this.top; const foot = low ? 150 : this.base; return { x, y, w: this.w - x, h: Math.max(120, this.h - y - foot) };
+    const x = !phone && rail ? 212 : 0; const y = low ? 76 : phone ? (rail ? 136 : 84) : this.top; const foot = Math.max(low ? 150 : this.base, this.covered); return { x, y, w: this.w - x, h: Math.max(120, this.h - y - foot) };
   }
   /** Fits the view between the panels, but never shows past the edge of a real map. */
   private get scale() { const a = this.clear; return Math.max(Math.min(a.w / this.cam.w, a.h / this.cam.h), this.data.backdrop ? Math.max(this.w / 171, (this.h - this.foot) / 111) : 0); }
@@ -214,7 +217,7 @@ export class Chart {
   }
   /** An early winter morning behind a launch pad, or a plain dark room. */
   private stageSet(px: number) {
-    const { c } = this; const found = this.data.places.find((p) => p.kind === 'launch_pad'); if (!found) return; const pad = { ...this.at.get(found.id)!, size: found.size }; const floor = pad.y + pad.size * 0.95; const [x0, w] = [this.cam.x - this.cam.w * 3, this.cam.w * 6];
+    const { c } = this; const found = this.data.places.find((p) => p.kind === 'launch_pad'); if (!found) return; const pad = { ...this.at.get(found.id)!, size: found.size }; const floor = pad.y + pad.size * 0.95; const w = Math.max(this.cam.w * 6, (this.w / this.scale) * 3); const x0 = this.cam.x - w / 2;
     const g = c.createLinearGradient(0, floor - 90, 0, floor); g.addColorStop(0, '#16222b'); g.addColorStop(0.62, '#3c5666'); g.addColorStop(0.9, '#b58f74'); g.addColorStop(1, '#e0b184'); c.fillStyle = g; c.fillRect(x0, floor - 200, w, 200); c.fillStyle = '#16222b'; c.fillRect(x0, floor - 260, w, 171);
     c.fillStyle = '#2c3d47'; c.fillRect(x0, floor - 3.4, w, 3.4); c.fillStyle = '#12181c'; c.fillRect(x0, floor, w, 200);
     if (this.hit >= 0) { const k = this.t - this.hit; const top = pad.y + pad.size * 0.8; const up = Math.min(190, k * k * 0.028 * pad.size * 1.9); c.fillStyle = 'rgba(236,232,222,.9)'; for (let i = 0; i < 46; i++) { const f = i / 46; const y = top - up * f; if (up * f > up) continue; c.globalAlpha = 0.5; c.beginPath(); c.arc(pad.x + Math.sin(i * 2.4 + this.t * 0.4) * (1 + (1 - f) * 2), y, (1.2 + (1 - f) * 3.4) * Math.min(1, k / 3), 0, TAU); c.fill(); } for (let i = 0; i < 18; i++) { const d = Math.min(26, k * 7) * (i / 18); c.globalAlpha = 0.42; for (const q of [-1, 1]) { c.beginPath(); c.arc(pad.x + q * d, floor - 1.5 - Math.sin(i) * 1.2, 2.2 + Math.min(4, k * 0.8), 0, TAU); c.fill(); } } c.globalAlpha = 1; }

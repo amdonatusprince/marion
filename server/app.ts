@@ -7,7 +7,7 @@ import { card, type Scenario } from '../shared/scenario.ts';
 import { guard, say } from './crew.ts';
 import { env } from './env.ts';
 import { explain } from './explain.ts';
-import { safeError } from './gemini.ts';
+import { isClosed, safeError } from './gemini.ts';
 import { DailyCap, Limiter, limited } from './limits.ts';
 import { voiceToken } from './voice.ts';
 
@@ -78,6 +78,7 @@ export function createApp(library: Map<string, Scenario>, ai: Ai = realAi, more?
   const bad = (c: any) => c.json({ error: 'That request wasn’t understood.' }, 400);
   const trouble = (c: any, where: string, e: unknown) => {
     console.error(`[${where}]`, safeError(e));
+    if (isClosed(e)) return c.json({ error: 'The AI crew is offline right now. You can still look around and give orders.' }, 503);
     return c.json({ error: 'The radio cut out. Try that again.' }, 502);
   };
   const pass = (c: any) => c.req.header('x-marion-pass') as string | undefined;

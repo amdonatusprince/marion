@@ -15,7 +15,9 @@ export function gemini(): GoogleGenAI {
 export const safeError = (e: unknown) => String((e as Error)?.message ?? e).replaceAll(env.key || '\0', '[key]').slice(0, 300);
 
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
-export class GeminiError extends Error {}
+/** closed means Gemini is refusing this key or its balance has run out. Trying again won't help. */
+export class GeminiError extends Error { closed = false; }
+export const isClosed = (e: unknown) => (e instanceof GeminiError ? e.closed : /\b(401|402|403)\b/.test(safeError(e)));
 
 /** Gemini accepts a subset of JSON Schema, so drop the parts it doesn't use. */
 function forGemini(node: any): any {
@@ -36,7 +38,7 @@ export type Ask<T extends z.ZodType> = {
 /** Asks Gemini for data in a fixed format. Broken data is sent back with the exact error. */
 export async function askJson<T extends z.ZodType>({ schema, system, input, level = 'low', timeoutMs = 120_000, tries = 3 }: Ask<T>): Promise<z.infer<T>> {
   let note = '';
-  let last = '';
+  let last = ''; let closed = false;
   for (let attempt = 1; attempt <= tries; attempt++) {
     try {
       const call = gemini().interactions.create({
@@ -55,9 +57,9 @@ export async function askJson<T extends z.ZodType>({ schema, system, input, leve
     } catch (e) {
       last = safeError(e);
       // A bad key or an empty balance will not fix itself.
-      if (/\b(400|401|402|403)\b/.test(last)) break;
+      closed = /\b(401|402|403)\b/.test(last); if (closed || /\b400\b/.test(last)) break;
       if (attempt < tries) await pause(900 * 2 ** (attempt - 1) + Math.random() * 400);
     }
   }
-  throw new GeminiError(last);
+  throw Object.assign(new GeminiError(last), { closed });
 }

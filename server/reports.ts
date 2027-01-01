@@ -9,7 +9,7 @@ import { Scenario } from '../shared/scenario.ts';
 import { env } from './env.ts';
 import type { Forged, Progress, Step } from './forge/forge.ts';
 import { MAX_BYTES, ReportError } from './forge/pages.ts';
-import { safeError } from './gemini.ts';
+import { isClosed, safeError } from './gemini.ts';
 import { DailyCap, Limiter, visitor } from './limits.ts';
 import type { Lookup } from './app.ts';
 
@@ -93,7 +93,7 @@ export class Reports {
       this.save(r);
     } catch (e) {
       console.error('[forge]', safeError(e));
-      Object.assign(r, { status: 'failed', why: 'Marion couldn’t finish this one. Nothing is wrong with your report. Try again in a few minutes.' });
+      Object.assign(r, { status: 'failed', why: isClosed(e) ? 'Marion can’t build new simulations right now. Nothing is wrong with your report. The five built-in disasters are still here to explore.' : 'Marion couldn’t finish this one. Nothing is wrong with your report. Try again in a few minutes.' });
     } finally {
       clearTimeout(timer);
       const next = this.waiting.shift(); if (next) next(); else this.busy--;
