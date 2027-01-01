@@ -43,11 +43,11 @@ type Drafted = { theme: string; places: (Spot & { id: string; kind: string; size
 export function frame(d: Drafted): { x: number; y: number; w: number } | null {
   const room = d.theme === 'room';
   // Panels and papers in front of the player become buttons. They aren't places on a map.
-  const held = (p: Drafted['places'][number]) => p.in_hand && !room; d.places = d.places.filter((p) => !held(p) || p.inspect);
+  const held = (p: Drafted['places'][number]) => p.in_hand || (room && !['control', 'office', 'launch_pad'].includes(p.kind)); d.places = d.places.filter((p) => !held(p) || p.inspect);
   const out = d.places.filter((p) => !held(p)); for (const p of d.places) if (held(p)) { p.x = 0; p.y = 0; }
   const shown = new Set(out.map((p) => p.id)); d.links = d.theme === 'grid' || room ? d.links.filter((l) => l.from !== l.to && shown.has(l.from) && shown.has(l.to)) : [];
   if (!out.length) return null;
-  if (room) { for (const p of out) { p.size = Math.min(20, Math.max(11, p.size)); p.x = Math.max(1, p.x); } return null; }
+  if (room) { for (const p of out) { p.size = p.kind === 'launch_pad' ? 34 : Math.min(20, Math.max(11, p.size)); p.x = Math.max(1, p.x); } return null; }
   const all: Spot[] = [...out, ...d.movers.flatMap((m) => [...m.path, ...m.path_if_averted])]; const range = (k: 'x' | 'y') => { const v = all.map((p) => p[k]); return [Math.min(...v), Math.max(...v)]; };
   const [x0, x1] = range('x'); const [y0, y1] = range('y'); const k = 44 / Math.max(x1 - x0, y1 - y0, 1); const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
   for (const p of all) { p.x = 50 + (p.x - cx) * k; p.y = 50 + (p.y - cy) * k; }

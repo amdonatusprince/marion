@@ -56,7 +56,7 @@ export class Chart {
     else if (this.data.theme !== 'sea') this.land.rect(-400, -400, 1000, 1000);
     const cities = this.data.places.filter((p) => p.kind === 'city'); if (!cities.length || this.data.theme === 'room') return;
     const r = seeded(31); const out: number[] = []; const normal = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(TAU * r());
-    const on = (x: number, y: number) => this.c.isPointInPath(this.land, x, y) && !this.c.isPointInPath(this.water, x, y);
+    const on = (x: number, y: number) => !g || this.c.isPointInPath(this.land, x, y) && !this.c.isPointInPath(this.water, x, y);
     const add = (x: number, y: number, s: number, city: string) => { if (on(x, y)) { out.push(x, y, s, r()); this.lightCity.push(city); } };
     // Lights cluster on each city, then thin out into towns that share their nearest city's power.
     const scale = this.data.theme === 'grid' ? 0.3 : 0.62;
@@ -195,7 +195,7 @@ export class Chart {
     const { c } = this; const s = this.scale; const m = this.middle; const used: number[][] = []; c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = 'rgba(12,16,19,.85)';
     for (const q of this.words.sort((a, b) => b.rank - a.rank)) {
       c.font = `${q.size}px B612, sans-serif`; const w = c.measureText(q.text).width; const x = m.x + (q.x - this.cam.x) * s; const y = m.y + (q.y - this.cam.y) * s; const left = q.align === 'left' ? x : x - w / 2; const r = [left - 4, y - q.size * 0.7, left + w + 4, y + q.size * 0.7];
-      if (r[2] < 0 || r[0] > this.w || r[3] < 0 || r[1] > this.h || used.some((u) => r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1])) continue;
+      if (r[0] < 0 || r[2] > this.w || r[3] < 0 || r[1] > this.h || used.some((u) => r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1])) continue;
       used.push(r); c.textAlign = q.align; c.strokeText(q.text, x, y); c.fillStyle = q.color; c.fillText(q.text, x, y);
     }
     this.words = [];

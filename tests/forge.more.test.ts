@@ -18,5 +18,6 @@ it('a drafted map is centred and spaced, and things in hand become buttons', () 
   expect(d.places.map((p) => p.id)).toEqual(['town', 'light', 'panel']); expect([panel.x, panel.y]).toEqual([0, 0]); expect(d.links).toEqual([]); expect(town.size).toBe(4);
   expect(Math.hypot((light.x - town.x) * 1.6, light.y - town.y)).toBeGreaterThan(5.5);
   for (const p of [town, light, ...d.movers[0].path]) { expect(p.x).toBeGreaterThan(f.x); expect(p.x).toBeLessThan(f.x + f.w); expect(p.y).toBeGreaterThan(f.y); expect(p.y).toBeLessThan(f.y + f.w); }
+  const r = { theme: 'room', places: [at('office', 'office', 20, 20), at('papers', 'instrument', 50, 50, false, 'A form.')], links: [], movers: [] }; expect(frame(r)).toBeNull(); expect([r.places[1].x, r.places[1].y]).toEqual([0, 0]); expect(r.places[0].size).toBeGreaterThan(10);
   expect([unit('percent'), unit('Pounds'), unit('kt')]).toEqual(['%', 'lb', 'kt']);
 });
