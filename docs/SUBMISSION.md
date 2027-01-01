@@ -28,25 +28,23 @@ Marion turns critical industry disasters into simulations you can play, powered 
 
 A refinery. A space launch. A warship. A power grid. A passenger jet. Five real disasters, and this time, you're in charge.
 
-Let me show you.
-
 Texas, 2024. Two workers, two identical pipes. One is safe to open. The other is full of toxic gas. Minutes from now, they'll open the wrong one.
 
-I can talk to anyone here. So I ask the workers how they know which pipe is right. They tell me they look for an unlocked red lock.
+I ask the workers how they know which pipe is right. They look for an unlocked red lock.
 
-Then I ask the day shift operator, who tells me locks don't mean anything on this unit.
+Then I ask the day shift operator. On this unit, the locks mean nothing.
 
-That's it. That's the disaster. Two people, each holding half the truth, and neither has told the other. In real life, nobody caught it, and two workers died.
+That's the disaster. Two people, each holding half the truth, and neither has told the other. In real life, nobody caught it, and two workers died.
 
 This time, I tell them to wait, and I point out the right pipe. Everyone goes home.
 
-It works because every crew member is a separate Gemini agent that knows only what that person knew. Gemini gives them a voice. Plain code decides what happens.
+Every crew member is a separate Gemini agent that knows only what that person knew. Gemini gives them a voice. Plain code decides what happens.
 
 Afterward, Marion shows me who knew, what nobody said, and the page of the report behind it.
 
 But every industry has its own disasters. So I give Marion a new report, fifty-two pages long, and it builds the simulation itself.
 
-One Gemini agent finds the facts. A second challenges who knew what. A third writes the rules. A fourth builds the world. Then code plays it fifteen hundred times, and sends the mistakes back to be fixed.
+One Gemini agent finds the facts. A second challenges who knew what. A third writes the rules. A fourth builds the world. Then code plays it fifteen hundred times and sends back the mistakes.
 
 I check it against the report, sign my name, and send it to my team.
 
