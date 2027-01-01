@@ -82,6 +82,7 @@ export class Chart {
     const wide = f ? box(f.x * WX, f.y, (f.x + f.w) * WX, f.y + f.w) : box(0, 0, 160, 100); const own = this.data.movers[0]; const m = own && this.movers.get(own.id);
     if (name === 'above' && m && this.data.theme === 'sea') return { x: m.x * WX, y: m.y, w: 7, h: 4.2 };
     if ((name === 'above' || this.world?.ending) && m && this.data.theme === 'air') { const port = this.data.places.find((p) => p.kind === 'airport') ?? m; return box(Math.min(m.x, port.x) * WX - 20, Math.min(m.y, port.y) - 10, Math.max(m.x, port.x) * WX + 20, Math.max(m.y, port.y) + 10); }
+    if (!this.data.backdrop) return wide;
     if (name === 'above') { const gone = this.data.places.filter((p) => p.kind === 'city' && p.lost).map((p) => p.x * WX); return { x: this.w < this.h && gone.length ? (wide.x + Math.max(...gone)) / 2 - 2.5 : 80, y: 50, w: 160, h: 100 }; }
     return wide;
   }
@@ -143,10 +144,16 @@ export class Chart {
     if (data.theme !== 'room') {
       c.fillStyle = look.land; c.fill(this.land); c.strokeStyle = look.edge; c.lineWidth = px * 1.2; if (data.backdrop) c.stroke(this.land); c.fillStyle = look.water; c.fill(this.water); if (data.theme === 'grid') c.stroke(this.water);
       c.strokeStyle = look.water; c.lineWidth = data.theme === 'air' ? Math.max(px * 3, 0.55) : px * 1.2; c.lineCap = 'round'; c.stroke(this.rivers); c.strokeStyle = look.border; c.lineWidth = data.theme === 'air' ? Math.max(px * 4, 0.9) : px; c.stroke(this.borders);
+      if (!data.backdrop) this.chartLines(px);
     } else this.stageSet(px);
     this.power(px); this.glow(px); this.links(px); this.things(px); this.ships(px); if (data.hazard.kind === 'flood' && this.hit >= 0) this.flood(); this.names();
   }
 
+  /** An uploaded report comes without a coastline, so the map gets plain chart lines instead. */
+  private chartLines(px: number) {
+    const { c } = this; const [w, h] = [this.w / this.scale, this.h / this.scale]; const step = 10; const [x0, y0] = [Math.floor((this.cam.x - w) / step) * step, Math.floor((this.cam.y - h) / step) * step]; c.strokeStyle = 'rgba(150,180,190,.1)'; c.lineWidth = px; c.beginPath();
+    for (let x = x0; x < this.cam.x + w; x += step) { c.moveTo(x, y0); c.lineTo(x, this.cam.y + h); } for (let y = y0; y < this.cam.y + h; y += step) { c.moveTo(x0, y); c.lineTo(this.cam.x + w, y); } c.stroke();
+  }
   private waves(px: number) {
     const { c } = this; const s = this.scale; const m = this.middle; const [w, h] = [this.w / s, this.h / s]; const step = Math.max(0.16, w / 84); c.strokeStyle = 'rgba(150,190,200,.13)'; c.lineWidth = px * 1.3; c.lineCap = 'round'; c.beginPath();
     const x0 = Math.floor((this.cam.x - m.x / s) / step) - 2; const y0 = Math.floor((this.cam.y - m.y / s) / step) - 1;

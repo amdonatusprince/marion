@@ -34,6 +34,30 @@ export function settle(objects: Pick<SceneObject, 'part' | 'x' | 'y' | 'z' | 'w'
   }
 }
 
+const UNITS: Record<string, string> = { percent: '%', 'per cent': '%', degrees: '°', 'degrees fahrenheit': '°F', 'degrees celsius': '°C', pounds: 'lb', miles: 'mi', feet: 'ft', minutes: 'min', kilovolts: 'kV', megawatts: 'MW' };
+export const unit = (u: string) => cut(UNITS[u.trim().toLowerCase()] ?? u.trim(), 16);
+
+type Spot = { x: number; y: number };
+type Drafted = { theme: string; places: (Spot & { id: string; kind: string; size: number; in_hand: boolean; inspect: string })[]; links: { from: string; to: string }[]; movers: { path: Spot[]; path_if_averted: Spot[] }[] };
+/** Puts a drafted 2D view in order. Gemini says what is where, and code frames it, so every uploaded map reads the same way. */
+export function frame(d: Drafted): { x: number; y: number; w: number } | null {
+  const room = d.theme === 'room';
+  // Panels and papers in front of the player become buttons. They aren't places on a map.
+  const held = (p: Drafted['places'][number]) => p.in_hand && !room; d.places = d.places.filter((p) => !held(p) || p.inspect);
+  const out = d.places.filter((p) => !held(p)); for (const p of d.places) if (held(p)) { p.x = 0; p.y = 0; }
+  const shown = new Set(out.map((p) => p.id)); d.links = d.theme === 'grid' || room ? d.links.filter((l) => l.from !== l.to && shown.has(l.from) && shown.has(l.to)) : [];
+  if (!out.length) return null;
+  if (room) { for (const p of out) { p.size = Math.min(20, Math.max(11, p.size)); p.x = Math.max(1, p.x); } return null; }
+  const all: Spot[] = [...out, ...d.movers.flatMap((m) => [...m.path, ...m.path_if_averted])]; const range = (k: 'x' | 'y') => { const v = all.map((p) => p[k]); return [Math.min(...v), Math.max(...v)]; };
+  const [x0, x1] = range('x'); const [y0, y1] = range('y'); const k = 44 / Math.max(x1 - x0, y1 - y0, 1); const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
+  for (const p of all) { p.x = 50 + (p.x - cx) * k; p.y = 50 + (p.y - cy) * k; }
+  for (const p of out) p.size = p.kind === 'city' ? Math.min(10, Math.max(4, p.size)) : 4;
+  // Names need room, so nothing sits on top of its neighbor.
+  for (let pass = 0; pass < 40; pass++) out.forEach((a, i) => { for (const b of out.slice(i + 1)) { const dx = (b.x - a.x) * 1.6 || 0.01; const dy = b.y - a.y || 0.01; const far = Math.hypot(dx, dy); if (far >= 6) continue; const push = (6.1 - far) / 2 / far; a.x -= (dx * push) / 1.6; b.x += (dx * push) / 1.6; a.y -= dy * push; b.y += dy * push; } });
+  const now = { x: all.map((p) => p.x), y: all.map((p) => p.y) }; const [left, right, top, low] = [Math.min(...now.x), Math.max(...now.x), Math.min(...now.y), Math.max(...now.y)]; const w = Math.max(right - left, low - top) + 8;
+  return { x: (left + right - w) / 2, y: (top + low - w) / 2, w };
+}
+
 /** Turns an accident report into a scenario. Gemini drafts, code checks, and a person approves. */
 export async function forge(pages: string[], source: { url: string; id: string }, progress: Progress = () => {}): Promise<Forged> {
   const notes: string[] = [];
@@ -197,13 +221,15 @@ async function buildScene(view: '3d_site' | '2d', pages: string[], report: strin
       scene = { view, ...d, connections: d.connections.map((c) => ({ ...c, from: slug(c.from), to: slug(c.to) })), hazard: { ...d.hazard, source: slug(d.hazard.source), flag } };
     } else {
       const d = await askJson({ schema: Scene2DDraft, system: PROMPTS.scene2d, input, level: 'medium', timeoutMs: 200_000 });
+      for (const p of d.places) p.id = slug(p.id); for (const l of d.links) { l.from = slug(l.from); l.to = slug(l.to); }
+      const focus = frame(d);
       const lost = (b: boolean) => (b ? { all: [`flag:${flag}`], any: [], none: [] } : null);
       scene = {
-        view, theme: d.theme,
-        places: d.places.map(({ lost_in_disaster, ...p }) => ({ ...p, id: slug(p.id), label: cut(p.label, 60), inspect: cut(p.inspect, 320), reveals: p.inspect ? real(p.reveals) : [], lost: lost(lost_in_disaster) })),
-        links: d.links.map(({ lost_in_disaster, ...l }) => ({ ...l, id: slug(l.id), from: slug(l.from), to: slug(l.to), lost: lost(lost_in_disaster) })),
+        view, theme: d.theme, focus,
+        places: d.places.map(({ lost_in_disaster, in_hand, ...p }) => ({ ...p, label: cut(p.label, 60), inspect: cut(p.inspect, 320), reveals: p.inspect ? real(p.reveals) : [], lost: lost(lost_in_disaster) })),
+        links: d.links.map(({ lost_in_disaster, ...l }) => ({ ...l, id: slug(l.id), label: cut(l.label, 60), lost: lost(lost_in_disaster) })),
         movers: d.movers.map(({ path_if_averted, ...m }) => ({ ...m, id: slug(m.id), alternatives: path_if_averted.length > 1 ? [{ when: calm, path: path_if_averted }] : [] })),
-        gauges: d.gauges.map(({ danger_below, danger_above, ...g }) => ({ ...g, rate: null, id: slug(g.id), inspect: cut(g.inspect, 320), reveals: g.inspect ? real(g.reveals) : [], danger: { below: danger_below, above: danger_above } })),
+        gauges: d.gauges.map(({ danger_below, danger_above, ...g }) => ({ ...g, rate: null, id: slug(g.id), label: cut(g.label, 40), unit: unit(g.unit), inspect: cut(g.inspect, 320), reveals: g.inspect ? real(g.reveals) : [], danger: { below: danger_below, above: danger_above } })),
         hazard: { kind: d.hazard_kind, flag },
       };
     }

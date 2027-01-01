@@ -71,7 +71,7 @@ export const Scene2DDraft = z.object({
   places: z.array(z.object({
     id: z.string(), label: z.string(),
     kind: z.enum(['city', 'plant', 'control', 'ship', 'aircraft', 'airport', 'launch_pad', 'office', 'instrument', 'land']),
-    x: z.number(), y: z.number(), size: z.number(), lost_in_disaster: z.boolean(),
+    x: z.number(), y: z.number(), size: z.number(), in_hand: z.boolean(), lost_in_disaster: z.boolean(),
     basis: Basis, inspect: z.string(), reveals: list,
   })),
   links: z.array(z.object({ id: z.string(), from: z.string(), to: z.string(), label: z.string(), lost_in_disaster: z.boolean() })),
@@ -143,7 +143,10 @@ ${STYLE}`,
 
   scene2d: `Lay out a 2D view for a training simulation. ${UNTRUSTED}
 All positions run from 0 to 100, left to right and top to bottom. theme: grid for power networks, sea for ships, air for aircraft, room for control rooms and meetings.
-places: 6 to 20 points. links: lines between places, such as power lines or phone lines. movers: ships or aircraft with a path over the minutes of the simulation, and the path they would take if the disaster is averted. gauges: 1 to 3 key readings over time, only where the report gives the numbers.
+places: 6 to 16. On a map, use real locations in roughly their real positions: towns, plants, substations (kind instrument), airports, landmarks (kind land). Include 3 to 6 nearby cities so people recognize the area, with size from 4 for a town to 10 for a major city. Keep places at least 8 apart. In a room theme, use 2 to 5 rooms (kind control or office), each at least 30 apart, and nothing smaller than a room.
+in_hand is true for anything on the player's own desk, ship or aircraft, such as a panel, a display, a binder or a checklist. It is shown as a button, so its position doesn't matter. Don't list the player's own ship or aircraft as a place.
+links: power lines between plants, substations and cities in the grid theme, or phone lines between rooms in the room theme. None for sea or air.
+movers: ships or aircraft with a path over the minutes of the simulation, and the path they would take if the disaster is averted. The player's own ship or aircraft comes first. gauges: 1 to 3 key readings over time, only where the report gives the numbers. unit is a short symbol such as %, °F, kt, lb or ft.
 lost_in_disaster marks what goes dark or dead. basis is confirmed only when the report states it. Labels are neutral and never hint at the outcome.
 4 to 7 places or gauges can be inspected: give each a short inspect text saying only what the player would see there, and in reveals the id of at most one fact that is visible there. What people know, believe or decided must come from asking them, never from a place. Everything else has inspect "" and reveals [].
 ${STYLE}`,
