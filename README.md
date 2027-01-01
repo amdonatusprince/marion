@@ -363,6 +363,10 @@ A [`Dockerfile`](Dockerfile) is included. When you host Marion, mount a disk at 
 - **Libraries:** Google Gen AI SDK, Three.js, React, Vite, Hono, Zod and unpdf.
 - **Made during the hackathon** with help from AI coding tools. Every 3D part, drawing and sound is made in code.
 
+## License
+
+[MIT](LICENSE)
+
 ---
 
 **One day, another crew will stand in front of a pipe they believe is empty. Marion is how they learn to ask first.**

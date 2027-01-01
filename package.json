@@ -1,6 +1,7 @@
 {
   "name": "marion",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Playable simulations of real disasters, built from the official reports. Powered by Gemini.",

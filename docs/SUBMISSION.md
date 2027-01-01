@@ -57,4 +57,4 @@ Marion. Play the disaster. Stop the next one.
 - [ ] Put the live link and the video link at the top of the README
 - [ ] Play one disaster by voice on the live site, with a real microphone
 - [ ] Open the live link in a private window, signed out of everything
-- [ ] Choose a license
+- [x] Choose a license
