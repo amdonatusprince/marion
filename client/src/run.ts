@@ -4,7 +4,8 @@ import { clockLabel, type Scenario } from '../../shared/scenario.ts';
 import { api, type CallInfo } from './api.ts';
 
 export type Line = { id: number; who: 'player' | 'crew'; text: string; minute: number; corrected?: boolean };
-export type Phase = 'brief' | 'live' | 'ending' | 'debrief';
+/** 'show' is the home page, where the disaster runs by itself. */
+export type Phase = 'brief' | 'live' | 'ending' | 'debrief' | 'show';
 
 /** Adding ?pace=10 to the address runs the clock ten times faster. It helps when testing or recording. */
 const PACE = Math.min(60, Math.max(0.25, Number(new URLSearchParams(location.search).get('pace')) || 1));
@@ -53,7 +54,6 @@ export class Run {
 
   get now() { return this.minute; }
   get label() { return clockLabel(this.s.clock.start, this.minute); }
-  get seconds() { return Math.floor((this.minute % 1) * 60 + 1e-6); }
   get paused() { return this.holds.has('player'); }
   get name() { return this.s.crew.find((c) => c.id === this.crew)!; }
 

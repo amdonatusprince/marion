@@ -67,6 +67,8 @@ export class Site3D {
   private t = 0;
   private scenery: SceneObject[] = [];
   private stop = false;
+  /** A resting scene keeps its last picture and uses no power. */
+  resting = false; private fresh = true;
   private raf = 0;
   private size = new THREE.Vector2();
   private watch: ResizeObserver;
@@ -267,7 +269,7 @@ export class Site3D {
   private covered = 0;
   private resize() {
     const w = this.holder.clientWidth || 1; const h = this.holder.clientHeight || 1;
-    this.size.set(w, h); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.fov = w < h ? 54 : 42;
+    this.fresh = true; this.size.set(w, h); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.fov = w < h ? 54 : 42;
     // When a panel covers the bottom from side to side, the picture moves up into what is left.
     if (this.covered) this.camera.setViewOffset(w, h, 0, this.covered / 2, w, h); else this.camera.clearViewOffset(); this.camera.updateProjectionMatrix();
   }
@@ -300,7 +302,7 @@ export class Site3D {
   private frame = (now: number) => {
     if (this.stop) return;
     this.raf = requestAnimationFrame(this.frame);
-    this.clock.update(now);
+    this.clock.update(now); if (this.resting && !this.fresh) return; this.fresh = false;
     const dt = Math.min(0.1, this.clock.getDelta()); this.t += dt;
     const on = this.has(this.data.hazard.flag);
     this.gas.update(this.t, on);

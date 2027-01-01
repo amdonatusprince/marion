@@ -342,7 +342,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm test` | 104 fast tests. No key needed |
-| `npm run test:browser` | 17 browser tests of the production build, with a stand-in for Gemini. No key needed |
+| `npm run test:browser` | 19 browser tests of the production build, with a stand-in for Gemini. No key needed |
 | `npm run evals` | The crew, memory and debrief tests above. Uses your key |
 | `npm run build && npm start` | The production server |
 

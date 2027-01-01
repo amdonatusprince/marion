@@ -42,6 +42,10 @@ export class Chart {
   private turned = new Map<string, P & { minute: number }>();
   /** True when the scene is a picture at the top of a page, with no panels over it. */
   bare = false;
+  /** A resting scene keeps its last picture and uses no power. */
+  resting = false; private fresh = true; private aside = 0; private under = 0;
+  /** On the home page the headline covers this much of the left side, or of the bottom. */
+  beside(left: number, below: number) { this.aside = left && left + 28; this.under = below; this.fresh = true; this.cam = this.view(this.spot); }
   private covered = 0;
   /** How much of the bottom a full-width panel hides. */
   cover(px: number) { const was = this.covered; this.covered = px; if (!was !== !px) this.focus(this.spot, px ? 0 : 1.6); }
@@ -69,7 +73,7 @@ export class Chart {
     if (this.data.theme === 'grid') for (const a of cities) for (const b of cities.filter((q) => q !== a).sort((p, q) => Math.hypot(p.x * WX - a.x * WX, p.y - a.y) - Math.hypot(q.x * WX - a.x * WX, q.y - a.y)).slice(0, 3)) if (!this.webs.some(([, , k]) => k === `${b.id}|${a.id}`)) this.webs.push([{ x: a.x * WX, y: a.y }, { x: b.x * WX, y: b.y }, `${a.id}|${b.id}`]);
   }
 
-  private resize() { this.w = this.holder.clientWidth || 1; this.h = this.holder.clientHeight || 1; this.dpr = Math.min(devicePixelRatio, 2); this.el.width = this.w * this.dpr; this.el.height = this.h * this.dpr; this.arrange(); if (!this.fly) this.cam = this.view(this.spot); }
+  private resize() { this.w = this.holder.clientWidth || 1; this.h = this.holder.clientHeight || 1; this.dpr = Math.min(devicePixelRatio, 2); this.el.width = this.w * this.dpr; this.el.height = this.h * this.dpr; this.fresh = true; this.arrange(); if (!this.fly) this.cam = this.view(this.spot); }
   /** Rooms sit side by side on a wide screen. On a phone the biggest goes on top and the rest go below it. */
   private arrange() {
     const { places, theme } = this.data; for (const p of places) this.at.set(p.id, { x: p.x * WX, y: p.y }); if (theme !== 'room' || this.w > this.h * 0.9) return;
@@ -86,6 +90,7 @@ export class Chart {
     if (name === 'above' && m && this.data.theme === 'sea') return { x: m.x * WX, y: m.y, w: 7, h: 4.2 };
     if ((name === 'above' || this.world?.ending) && m && this.data.theme === 'air') { const port = this.data.places.find((p) => p.kind === 'airport') ?? m; return box(Math.min(m.x, port.x) * WX - 20, Math.min(m.y, port.y) - 10, Math.max(m.x, port.x) * WX + 20, Math.max(m.y, port.y) + 10); }
     if (!this.data.backdrop) return wide;
+    if (name === 'above' && this.aside) { const gone = this.data.places.filter((p) => p.kind === 'city' && p.lost); if (gone.length) { const [x, y] = [gone.map((p) => p.x * WX), gone.map((p) => p.y)]; return box(Math.min(...x) - 2, Math.min(...y) - 2, Math.max(...x) + 7, Math.max(...y) + 2); } }
     if (name === 'above') { const gone = this.data.places.filter((p) => p.kind === 'city' && p.lost).map((p) => p.x * WX); return { x: this.w < this.h && gone.length ? (wide.x + Math.max(...gone)) / 2 - 2.5 : 80, y: 50, w: 160, h: 100 }; }
     return wide;
   }
@@ -95,7 +100,7 @@ export class Chart {
   private heading(p: { minute: number; x: number; y: number }[], minute: number) { minute = Math.max(p[0].minute, Math.min(p.at(-1)!.minute - 0.25, minute)); const a = along(p, minute); const b = along(p, minute + 0.25); const c = along(p, minute - 0.25); const q = Math.hypot(b.x - a.x, b.y - a.y) > 1e-5 ? [a, b] : [c, a]; return Math.atan2((q[1].x - q[0].x) * WX, -(q[1].y - q[0].y)); }
 
   private frame = (now: number) => {
-    if (this.stop) return; this.raf = requestAnimationFrame(this.frame);
+    if (this.stop) return; this.raf = requestAnimationFrame(this.frame); if (this.resting && !this.fresh) { this.last = now; return; } this.fresh = false;
     const dt = Math.min(0.1, (now - (this.last || now)) / 1000); this.last = now; this.t += dt;
     const goal = this.world?.minute ?? 0; this.minute += (goal - this.minute) * Math.min(1, dt * 7); if (Math.abs(goal - this.minute) > 2) this.minute = goal;
     for (const m of this.data.movers) {
@@ -128,7 +133,7 @@ export class Chart {
   private get foot() { return this.opts.mode === 'play' && !this.bare && this.w <= 760 ? 116 : 0; }
   /** The part of the screen that no panel covers. */
   private get clear() {
-    if (this.opts.mode === 'home' || this.bare) return { x: 0, y: 8, w: this.w, h: this.h - 16 }; const low = this.h < 480; const phone = this.w <= 900 || low; const rail = this.data.gauges.length > 0 || this.data.places.some((p) => !p.x && !p.y && p.inspect);
+    if (this.opts.mode === 'home') { const y = this.w > 1000 ? 84 : 136; return { x: this.aside, y, w: this.w - this.aside, h: Math.max(100, this.h - y - 16 - this.under) }; } if (this.bare) return { x: 0, y: 8, w: this.w, h: this.h - 16 }; const low = this.h < 480; const phone = this.w <= 900 || low; const rail = this.data.gauges.length > 0 || this.data.places.some((p) => !p.x && !p.y && p.inspect);
     const x = !phone && rail ? 228 : 0; const y = low ? 76 : phone ? (rail ? 136 : 84) : this.top; const foot = Math.max(low ? 150 : this.base, this.covered); return { x, y, w: this.w - x, h: Math.max(120, this.h - y - foot) };
   }
   /** Fits the view between the panels, but never shows past the edge of a real map. */

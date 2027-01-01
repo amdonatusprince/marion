@@ -5,7 +5,7 @@ import { api, the } from '../api.ts';
 import { sounds } from '../audio.ts';
 import { Run, useRun } from '../run.ts';
 import { spotForCrew, Stage } from '../scene/stage.tsx';
-import { Button, Header, Icon, IconButton, Link, Message, Page, toast } from '../ui.tsx';
+import { Button, Digits, Header, Icon, IconButton, Link, Message, Page, toast } from '../ui.tsx';
 import { Voice } from '../voice.ts';
 import { DebriefView, source } from './debrief.tsx';
 
@@ -63,7 +63,7 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
       <Stage s={s} run={run} looked={looked} onLook={look} onCrew={call} focus={focus} markers={live} />
       {run.phase === 'brief' && <Brief s={s} begin={begin} />}
       {(live || run.phase === 'ending') && <div className="hud">
-        <div className="clock" role="timer" aria-label={run.label}><Digits run={run} /></div>
+        <div className="clock" role="timer" aria-label={run.label}><Digits start={run.s.clock.start} minute={run.now} /></div>
         {live && <nav className="tools">
           <IconButton icon="pause" label="Pause" onClick={() => run.hold('player', true)} />
           <Button aria-expanded={panel === 'notes'} onClick={() => setPanel(panel === 'notes' ? null : 'notes')}>Notes{found > 0 && <em>{found}</em>}</Button>
@@ -105,11 +105,6 @@ function Talk({ voice, quiet }: { voice: Voice; quiet?: boolean }) {
     onPointerDown={(e) => { if (e.button) return; e.preventDefault(); if (on) { voice.release(); since.current = 0; return; } since.current = Date.now(); e.currentTarget.setPointerCapture(e.pointerId); void voice.press(); }}
     onPointerUp={() => { if (since.current && Date.now() - since.current > 350) voice.release(); since.current = 0; }} onPointerCancel={() => voice.release()} onContextMenu={(e) => e.preventDefault()}
     onKeyDown={(e) => { if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); if (on) voice.release(); else void voice.press(); } }}><Icon name="mic" /><span>{on ? 'Listening' : 'Hold to talk'}</span></button>;
-}
-
-function Digits({ run }: { run: Run }) {
-  const [h, m] = run.label.split(' ')[0].split(':');
-  return <span aria-hidden="true">{h}<i>:</i>{m}<small><i>:</i>{String(run.seconds).padStart(2, '0')}</small></span>;
 }
 
 function Brief({ s, begin }: { s: Scenario; begin: () => void }) {

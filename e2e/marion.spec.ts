@@ -7,9 +7,13 @@ const ask = async (page: Page, crew: string, text: string) => { await page.locat
 
 const real = { deer_park: 'Deer Park refinery', challenger: 'Challenger', john_s_mccain: 'USS John S. McCain', blackout_2003: 'Northeast blackout', flight_173: 'Flight 173' };
 
-test('the home page lists five simulations and opens one', async ({ page }) => {
-  await page.goto('/'); for (const title of Object.values(real)) await expect(page.getByRole('link', { name: title })).toBeVisible();
-  await page.getByRole('link', { name: 'Flight 173' }).click(); await expect(page).toHaveURL('/play/flight_173'); await expect(page.getByRole('button', { name: 'Take charge' })).toBeVisible();
+test('the home page runs through all five simulations by itself', async ({ page }) => {
+  await page.goto('/'); for (const title of Object.values(real)) await expect(page.getByRole('link', { name: `Play ${title}` })).toBeVisible({ timeout: 20_000 });
+});
+
+test('a visitor picks a simulation, which stays up, and opens it', async ({ page }) => {
+  await page.goto('/'); for (const title of Object.values(real)) await page.getByRole('button', { name: title }).click(); await expect(page.locator('.scene.on canvas')).toBeVisible(); await page.waitForTimeout(10_000);
+  await page.getByRole('link', { name: 'Play Flight 173' }).click(); await expect(page).toHaveURL('/play/flight_173'); await expect(page.getByRole('button', { name: 'Take charge' })).toBeVisible();
 });
 
 for (const id of Object.keys(real)) test(`${id} ends the way it really did when nobody acts`, async ({ page }) => {
@@ -53,9 +57,14 @@ test('the whole game works from the keyboard', async ({ page }) => {
   await page.getByRole('textbox').focus(); await page.keyboard.type('Anything?'); await page.keyboard.press('Enter'); await expect(page.locator('.theirs:not(.wait)')).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.getByText('Paused')).toBeVisible(); await expect(page.getByRole('textbox')).toBeHidden(); await page.keyboard.press('Enter'); await expect(page.getByText('Paused')).toHaveCount(0);
 });
 
+test('two recorded answers on the home page lead into the game', async ({ page }) => {
+  await page.goto('/'); await expect(page.getByRole('link', { name: 'Play the refinery' })).toHaveCount(0); await page.getByRole('button', { name: 'Ask the boilermakers' }).click(); await page.getByRole('button', { name: 'Ask the day shift operator' }).click();
+  await page.getByRole('link', { name: 'Play the refinery' }).click(); await expect(page).toHaveURL('/play/deer_park');
+});
+
 for (const width of [320, 375, 768, 1440]) test(`nothing spills over or is too small to press at ${width} pixels`, async ({ browser }) => {
   const page = await (await browser.newContext({ viewport: { width, height: width < 500 ? 720 : 900 }, hasTouch: width < 800 })).newPage();
   const look = async (where: string) => { const r = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, cut: [...document.querySelectorAll('button, a, input')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && (b.right > innerWidth + 0.5 || b.left < -0.5) && !e.closest('.people, .rail, .openers, .marks'); }).map((e) => e.textContent?.slice(0, 30)), unnamed: [...document.querySelectorAll('button, a, input')].filter((e) => !(e as HTMLElement).hidden && !e.textContent?.trim() && !e.getAttribute('aria-label') && !(e as HTMLInputElement).labels?.length).length, small: [...document.querySelectorAll('button')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && !e.closest('.toast') && (b.height < 43.5 || b.width < 43.5); }).map((e) => e.textContent?.slice(0, 30) || e.getAttribute('aria-label')) })); expect({ where, ...r, small: width < 800 ? r.small : [] }).toEqual({ where, over: 0, cut: [], unnamed: 0, small: [] }); };
-  await page.goto('/'); await expect(page.getByRole('link', { name: 'Flight 173' })).toBeVisible(); await look('home'); await page.goto('/report'); await look('report');
+  await page.goto('/'); await page.getByRole('button', { name: 'Challenger' }).click(); await expect(page.locator('.scene.on .clock')).toBeVisible(); await look('home'); await page.goto('/report'); await look('report');
   for (const id of ['deer_park', 'blackout_2003', 'challenger']) { await begin(page, id); await page.waitForTimeout(700); await look(id); await page.getByRole('button', { name: 'Orders', exact: true }).click(); await look(`${id} orders`); }
 });

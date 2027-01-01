@@ -1,3 +1,4 @@
+import { clockLabel } from '../../shared/scenario.ts';
 import { useEffect, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from 'react';
 
 const PATHS = {
@@ -32,7 +33,13 @@ export function Toasts() {
   return <div className="toasts" role="status">{list.map((t) => <div key={t.id} className="toast"><span>{t.text}</span><IconButton icon="close" label="Dismiss" onClick={() => set((l) => l.filter((x) => x.id !== t.id))} /></div>)}</div>;
 }
 
-export const Header = ({ children }: { children?: ReactNode }) => <header className="top"><Link to="/" className="brand">Marion</Link>{children}</header>;
+export const Header = ({ children }: { children?: ReactNode }) => <header className="top"><Link to="/" className="brand"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 21V4l9 9 9-9v17" /></svg>Marion</Link>{children}</header>;
+
+/** The simulation's own clock. */
+export function Digits({ start, minute }: { start: number; minute: number }) {
+  const [h, m] = clockLabel(start, minute).split(' ')[0].split(':');
+  return <span aria-hidden="true">{h}<i>:</i>{m}<small><i>:</i>{String(Math.floor((minute % 1) * 60 + 1e-6)).padStart(2, '0')}</small></span>;
+}
 
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const Page = ({ children }: { children: ReactNode }) => <main className="page">{children}</main>;

@@ -29,7 +29,7 @@ Record the real app. Speak the lines in quotes.
 | 0:00 | Refinery, two workers at two identical pipes, clock running | "In ten minutes, this crew will open the wrong pipe. Two people will die. This really happened, in Texas, in 2024." |
 | 0:10 | Hold to talk to the boilermakers: "How do you know which pipe is the right one?" Let the answer play | Say nothing. Let the crew speak. |
 | 0:22 | Keep playing and don't act. The hiss starts, then the gas | "The report explaining why is 72 pages long. It came out 16 months too late." |
-| 0:34 | Landing page, then scroll to the five disasters | "Marion turns real disaster reports into simulations you can play. Five disasters, five industries." |
+| 0:34 | Landing page. Let the slider run through the disasters | "Marion turns real disaster reports into simulations you can play. Five disasters, five industries." |
 | 0:44 | Play again. Ask the day shift operator, give the order, hear it repeated, say "Confirm" | "Every crew member is a separate Gemini agent that knows only what that person knew. Ask the right one, and the ending changes." |
 | 1:04 | Debrief. Open a page link | "Afterward, you see who knew, what nobody said, and the page it came from." |
 | 1:14 | Upload a report. Speed up the build, and say so on screen | "Any company can upload its own report. Gemini reads it, writes the rules and builds the site. Code checks every quote, and a person signs it off." |
