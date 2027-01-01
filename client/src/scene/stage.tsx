@@ -19,7 +19,7 @@ function spread(list: { x: number; y: number }[]) {
 }
 
 /** What both kinds of scene can do, so the game treats them alike. */
-type View = { update(world: World): void; focus(name: string): void; dispose(): void; onFrame: ((place: (id: string) => { x: number; y: number; seen: boolean } | null) => void) | null };
+type View = { bare?: boolean; update(world: World): void; focus(name: string): void; dispose(): void; onFrame: ((place: (id: string) => { x: number; y: number; seen: boolean } | null) => void) | null };
 type Props = { s: Scenario; run: Run | null; looked: Set<string>; onLook: (id: string) => void; onCrew: (id: string) => void; focus: string; markers: boolean };
 
 /** The scene, with a real button over everything worth looking at. */
@@ -48,6 +48,7 @@ export function Stage({ s, run, looked, onLook, onCrew, focus, markers }: Props)
     return () => { off?.(); x.dispose(); view.current = null; };
   }, [s, run]);
   useEffect(() => { view.current?.focus(focus.split('#')[0]); }, [focus]);
+  const over = run?.phase === 'debrief'; useEffect(() => { if (view.current) view.current.bare = over; }, [over]);
 
   return (
     <div className={`stage ${scene.view === '2d' ? scene.theme : 'site'}`} ref={holder}>

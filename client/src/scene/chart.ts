@@ -40,6 +40,8 @@ export class Chart {
   private hit = -1; private closeUp = true; private spot = 'wide'; private top = 76; private base = 200; private at = new Map<string, P>(); private words: { text: string; x: number; y: number; size: number; color: string; align: CanvasTextAlign; rank: number }[] = [];
   /** Where and when an aircraft turned for the runway. */
   private turned = new Map<string, P & { minute: number }>();
+  /** True when the scene is a picture at the top of a page, with no panels over it. */
+  bare = false;
   onFrame: ((place: (id: string) => { x: number; y: number; seen: boolean } | null) => void) | null = null;
 
   constructor(private holder: HTMLElement, private data: Scene2D, private opts: { mode: 'home' | 'play'; still: boolean }) {
@@ -119,11 +121,11 @@ export class Chart {
   }
 
   /** On a phone the controls fill the bottom from side to side. */
-  private get foot() { return this.opts.mode === 'play' && this.w < 720 ? 124 : 0; }
+  private get foot() { return this.opts.mode === 'play' && !this.bare && this.w < 720 ? 124 : 0; }
   /** The part of the screen that no panel covers. */
   private get clear() {
-    if (this.opts.mode === 'home') return { x: 0, y: 0, w: this.w, h: this.h }; const phone = this.w < 720; const rail = this.data.gauges.length > 0 || this.data.places.some((p) => !p.x && !p.y && p.inspect);
-    const x = !phone && rail ? 212 : 0; const y = phone ? (rail ? 136 : 84) : this.top; const foot = this.h < 480 ? 130 : this.base; return { x, y, w: this.w - x, h: Math.max(120, this.h - y - foot) };
+    if (this.opts.mode === 'home' || this.bare) return { x: 0, y: 8, w: this.w, h: this.h - 16 }; const low = this.h < 480; const phone = this.w < 720 || low; const rail = this.data.gauges.length > 0 || this.data.places.some((p) => !p.x && !p.y && p.inspect);
+    const x = !phone && rail ? 212 : 0; const y = low ? 76 : phone ? (rail ? 136 : 84) : this.top; const foot = low ? 150 : this.base; return { x, y, w: this.w - x, h: Math.max(120, this.h - y - foot) };
   }
   /** Fits the view between the panels, but never shows past the edge of a real map. */
   private get scale() { const a = this.clear; return Math.max(Math.min(a.w / this.cam.w, a.h / this.cam.h), this.data.backdrop ? Math.max(this.w / 171, (this.h - this.foot) / 111) : 0); }
@@ -146,10 +148,10 @@ export class Chart {
   }
 
   private waves(px: number) {
-    const { c } = this; const r = seeded(5); const w = this.cam.w * 1.3; const step = Math.max(0.16, this.cam.w / 70); c.strokeStyle = 'rgba(150,190,200,.13)'; c.lineWidth = px * 1.3; c.lineCap = 'round'; c.beginPath();
-    const x0 = Math.floor((this.cam.x - w / 2) / step); const y0 = Math.floor((this.cam.y - w / 2) / step);
-    for (let i = 0; i < 90; i++) for (let j = 0; j < 62; j++) { const q = Math.abs(Math.sin((x0 + i) * 12.99 + (y0 + j) * 78.23) * 43758.5) % 1; if (q > 0.3) continue; const x = (x0 + i + q * 2) * step + Math.sin(this.t * 0.5 + q * 30) * step * 0.25; const y = (y0 + j + q) * step; const l = step * (0.3 + q * 1.6); c.moveTo(x, y); c.quadraticCurveTo(x + l / 2, y - step * 0.16, x + l, y); }
-    c.stroke(); void r;
+    const { c } = this; const s = this.scale; const m = this.middle; const [w, h] = [this.w / s, this.h / s]; const step = Math.max(0.16, w / 84); c.strokeStyle = 'rgba(150,190,200,.13)'; c.lineWidth = px * 1.3; c.lineCap = 'round'; c.beginPath();
+    const x0 = Math.floor((this.cam.x - m.x / s) / step) - 2; const y0 = Math.floor((this.cam.y - m.y / s) / step) - 1;
+    for (let i = 0; i < w / step + 4; i++) for (let j = 0; j < h / step + 3; j++) { const q = Math.abs(Math.sin((x0 + i) * 12.99 + (y0 + j) * 78.23) * 43758.5) % 1; if (q > 0.3) continue; const x = (x0 + i + q * 2) * step + Math.sin(this.t * 0.5 + q * 30) * step * 0.25; const y = (y0 + j + q) * step; const l = step * (0.3 + q * 1.6); c.moveTo(x, y); c.quadraticCurveTo(x + l / 2, y - step * 0.16, x + l, y); }
+    c.stroke();
   }
 
   /** When each city went dark, so the lights go out one after another and not all at once. */
@@ -213,7 +215,7 @@ export class Chart {
   }
   private ships(px: number) {
     const { c, data } = this; const sea = data.theme === 'sea';
-    const big = (own: boolean) => (sea ? Math.max(px * (own ? 70 : 62) * (this.w < 720 ? 0.72 : 1), own ? 0.55 : 0.6) : Math.max(px * 46, 1)); const first = data.movers[0] && this.movers.get(data.movers[0].id)!;
+    const big = (own: boolean) => (sea ? Math.max(px * (own ? 70 : 62) * (this.w < 720 || this.h < 480 ? 0.72 : 1), own ? 0.55 : 0.6) : Math.max(px * 46, 1)); const first = data.movers[0] && this.movers.get(data.movers[0].id)!;
     for (const m of data.movers) {
       const s = this.movers.get(m.id)!; const own = m === data.movers[0]; const size = big(own); let [x, y] = [s.x * WX, s.y]; let near = 0;
       if (sea && !own) {
