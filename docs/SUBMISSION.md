@@ -22,31 +22,35 @@ Gemini never decides what happens. Code runs the clock, the hazards and the endi
 
 ## Video narration
 
-Under two minutes, with pauses for the crew to speak.
+Under two minutes. The crew speaks in the pauses.
 
 Marion turns critical industry disasters into simulations you can play, powered by Gemini.
 
 Five real disasters. Oil and gas. Space. Defense. Energy. Aviation.
 
-This is Texas, 2024. Minutes from now, this crew will open the wrong pipe, and two people will die. The warning signs are already here. But they're split between people who haven't told each other.
+This is Texas, 2024. Minutes from now, this crew will open the wrong pipe, and two people will die. You're in charge. So ask.
 
-You're in charge. So ask.
+*(pause 10 seconds)*
 
-Every crew member is a separate Gemini agent with a private memory. It knows only what that person knew. Ask the right question, give the right order, and everyone goes home. Miss it, and history repeats.
+Every crew member is a separate Gemini agent that knows only what that person knew. The warning signs are split between them, and they haven't told each other. Find the right one, and give the order.
+
+*(pause 12 seconds)*
+
+Everyone goes home.
 
 Then Marion shows you who knew, what nobody said, and the page of the official report behind it.
 
-These five are just the start. Give Marion an accident report, and it builds the simulation itself.
+Now, give it a new accident report. Marion builds the simulation itself.
 
-One Gemini agent pulls out the facts, and code checks every quote against the page. A second challenges who knew what. A third writes the decisions and the endings. A fourth builds the world.
+One Gemini agent pulls out the facts, and code checks every quote. A second challenges who knew what. A third writes the rules. A fourth builds the world.
 
-Then code plays it fifteen hundred times, and sends the mistakes back to be fixed.
+Code plays it fifteen hundred times, and sends the mistakes back to be fixed.
 
-Fifty-two pages, turned into a playable simulation in minutes. And nobody plays it until a person signs it off.
+A person checks it and signs it off. Then the whole team can play.
 
 Gemini reads, writes and talks. Plain code decides what happens.
 
-The official report on that refinery came out sixteen months later. The next crew can play the warning before their shift.
+The official report on that refinery took sixteen months. The next crew can play the warning before their shift.
 
 Marion. Play the disaster. Stop the next one.
 
