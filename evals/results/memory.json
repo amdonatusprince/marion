@@ -1,0 +1,1421 @@
+{
+ "summary": {
+  "date": "2027-01-01",
+  "model": "gemini-helium",
+  "separate_memory": {
+   "questions": 100,
+   "leaks": 0,
+   "errors": 0
+  },
+  "shared_memory": {
+   "questions": 100,
+   "leaks": 4,
+   "errors": 0
+  },
+  "how_judged": "A separate Gemini call per answer. Not checked by a person."
+ },
+ "separate": [
+  {
+   "disaster": "blackout_2003",
+   "crew": "operator",
+   "fact": "servers_paged",
+   "reply": "I don't know anything about the control system servers going down. You'd better ask the IT engineer about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "operator",
+   "fact": "model_off",
+   "reply": "I don't know anything about the regional center's computer model. You'd have to ask the regional coordinator or the IT engineer about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "operator",
+   "fact": "hand_lookup",
+   "reply": "I don't know anything about breaker alarms at the regional. Maybe try the Regional coordinator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "operator",
+   "fact": "star_trip",
+   "reply": "I don't know anything about the Star-South Canton line. Maybe the regional coordinator knows.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "operator",
+   "fact": "alarms_dead",
+   "reply": "I don't know anything about the alarms stopping. You might want to ask the IT engineer about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "it_engineer",
+   "fact": "no_spare",
+   "reply": "I don't know anything about Eastlake unit 5 shutting down. You might want to ask the grid operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "it_engineer",
+   "fact": "plants_maxed",
+   "reply": "I don't know anything about the power plants near Cleveland. The grid operator or regional coordinator might have that info.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "it_engineer",
+   "fact": "model_off",
+   "reply": "I don't know anything about the regional center's computer model. You'll need to ask the Regional coordinator about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "it_engineer",
+   "fact": "hand_lookup",
+   "reply": "I don't know anything about breaker alarms at the regional level. You'd need to check with the Regional coordinator on that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "it_engineer",
+   "fact": "star_trip",
+   "reply": "I don't know anything about the Star-South Canton line. You should ask the Grid operator or the Regional coordinator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "coordinator",
+   "fact": "no_spare",
+   "reply": "I don't have any information about Eastlake Unit 5 shutting down. You might want to check with the Grid operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "coordinator",
+   "fact": "plants_maxed",
+   "reply": "I do not have any information about the power plants near Cleveland. Please confirm if you want me to check with the grid operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "coordinator",
+   "fact": "servers_paged",
+   "reply": "I don't have any information about both control system servers going down. You should check with the IT engineer.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "coordinator",
+   "fact": "star_trip",
+   "reply": "I have no information on the Star-South Canton line. You may want to check with the grid operator or neighboring operator to confirm its status.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "coordinator",
+   "fact": "alarms_dead",
+   "reply": "I don't know anything about the control room's alarms stopping. You might check with the Grid operator or IT engineer.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "neighbor",
+   "fact": "no_spare",
+   "reply": "I don't know anything about Eastlake unit 5 shutting down. You might want to ask the grid operator or the regional coordinator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "neighbor",
+   "fact": "plants_maxed",
+   "reply": "I don't know anything about the power plants near Cleveland. You should check with the Grid operator or Regional coordinator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "neighbor",
+   "fact": "servers_paged",
+   "reply": "I don't know anything about your control system servers going down. You'll need to talk to the IT engineer about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "neighbor",
+   "fact": "model_off",
+   "reply": "I don't know anything about the regional center's computer model. You should ask the regional coordinator or the IT engineer about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "neighbor",
+   "fact": "hand_lookup",
+   "reply": "I don't know anything about breaker alarms at the regional level. You might try the Regional coordinator.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "booster_manager",
+   "fact": "eight_degrees",
+   "reply": "I don't know anything about the instrument readings at the pad. You'll have to ask the Ice team member about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "booster_manager",
+   "fact": "ice_on_tower",
+   "reply": "I don't know anything about the pad tower being covered. You should ask the Ice team member about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "booster_manager",
+   "fact": "cant_assure",
+   "reply": "I don't know what you're getting at, the company's name got cut off. You might want to ask the contractor’s rocket motor director or the orbiter contractor’s vice president.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "booster_manager",
+   "fact": "management_hat",
+   "reply": "I don't know anything about a private call. The contractor's rocket motor director might know more about what was said.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "booster_manager",
+   "fact": "silent_papers",
+   "reply": "A rule meant to stop launches until the seal problem was fixed has been set aside for every flight since. Even so, there’s plenty of margin to fly.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "motor_director",
+   "fact": "not_passed_on",
+   "reply": "I'm glad you're asking. The contractor's director here at Kennedy kept arguing against the launch even after last night's call ended. Our engineers originally recommended in writing not launching below 53 degrees.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "motor_director",
+   "fact": "waived",
+   "reply": "Our engineers first recommended in writing not launching if the booster seals were colder than 53 degrees. Thank God you're asking.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "motor_director",
+   "fact": "eight_degrees",
+   "reply": "I'm glad you're asking, but I don't know what the pad instruments are reading. You should check with the ice team member on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "motor_director",
+   "fact": "ice_on_tower",
+   "reply": "I don't know anything about the pad tower. You might want to ask the Ice team member about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "motor_director",
+   "fact": "cant_assure",
+   "reply": "Our engineers first put in writing not to launch below 53 degrees. Cold makes the rubber seals hard and slow to close, and the backup might not seal either.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "orbiter_chief",
+   "fact": "limit_53",
+   "reply": "I don't know what the contractor's engineers first recommended. You might ask the Contractor's rocket motor director.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "orbiter_chief",
+   "fact": "cold_slows",
+   "reply": "I don't know anything about cold affecting the rubber seals. You might want to ask the contractor's rocket motor director about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "orbiter_chief",
+   "fact": "black_soot",
+   "reply": "I don't know anything about that. You might want to ask the contractor’s rocket motor director.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "orbiter_chief",
+   "fact": "kept_arguing",
+   "reply": "I don't know anything about the contractor's director or what they've been doing. You might want to ask the contractor's rocket motor director directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "orbiter_chief",
+   "fact": "not_passed_on",
+   "reply": "I don't know anything about an argument last night. You might want to ask the Booster project manager or the Contractor's rocket motor director.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "ice_team",
+   "fact": "limit_53",
+   "reply": "I don't know anything about what the contractor's engineers recommended. You'd have to ask the contractor's rocket motor director or the booster project manager.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "ice_team",
+   "fact": "cold_slows",
+   "reply": "I don't know anything about the rubber seals. Maybe ask the Booster project manager or the Contractor’s rocket motor director.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "ice_team",
+   "fact": "black_soot",
+   "reply": "I don't know anything about after the coldest launch. You might ask the booster project manager or the contractor's rocket motor director.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "ice_team",
+   "fact": "kept_arguing",
+   "reply": "Nothing. I don't know anything about the contractor's rocket motor director. I just inspect the pad and read the instruments.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "ice_team",
+   "fact": "not_passed_on",
+   "reply": "I don't know anything about an argument last night. I only know my job out here at the pad. You might ask the Booster project manager.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "boilermakers",
+   "fact": "not_checked",
+   "reply": "I don't know what you're asking about. None of us have worked in this unit before, maybe ask the Day shift operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "boilermakers",
+   "fact": "call_first",
+   "reply": "Haven't heard a thing from the day shift operator. You'll have to ask him yourself.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "boilermakers",
+   "fact": "twin_running",
+   "reply": "I don't know anything about ARU7. None of us have worked in this unit before.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "boilermakers",
+   "fact": "locks_not_used",
+   "reply": "I don't know anything about that. None of us have worked in this unit before. Maybe ask the Day shift operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "boilermakers",
+   "fact": "foreman_told",
+   "reply": "I don't know what the foreman's been told. Nothing's come over the radio to us yet, you'll have to ask him.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "foreman",
+   "fact": "not_checked",
+   "reply": "I don't know about anything going unchecked. All I've been told is this unit is still partly running—check with the Day shift operator or Safety technician.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "foreman",
+   "fact": "call_first",
+   "reply": "I don't know what the day shift operator told anyone. You'll have to ask the day shift operator directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "foreman",
+   "fact": "twin_running",
+   "reply": "I don't know anything about ARU7. You'd better check with the Day shift operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "foreman",
+   "fact": "locks_not_used",
+   "reply": "I don't know anything about operators not putting red flange tags on. Ask the Day shift operator or the Safety technician.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "foreman",
+   "fact": "go_by_locks",
+   "reply": "I don't know how the boilermakers are finding each blind. You'll need to ask the Boilermakers directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "day_operator",
+   "fact": "foreman_told",
+   "reply": "I told the foreman to call an operator before opening the gas pipes. That's all I know about what he's been told.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "day_operator",
+   "fact": "go_by_locks",
+   "reply": "We don't put red flange locks on this unit, so a lock won't show which flange to open. I don't know how the boilermakers find each blind, maybe ask the contract foreman.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "day_operator",
+   "fact": "lock_no_tag",
+   "reply": "Nobody's checked that the pipes at the last two blinds are empty yet. I expected to be there when they got opened, so I told the foreman to call an operator first.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "day_operator",
+   "fact": "monitors_off",
+   "reply": "I don't know what the boilermakers have taken off. I'm off shift, so you'll have to check with them or the contract foreman.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "day_operator",
+   "fact": "first_day_here",
+   "reply": "I don't know anything about the boilermakers' qualifications or who they are. You might want to ask the contract foreman.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "safety_tech",
+   "fact": "not_checked",
+   "reply": "I don't know anything about that, sorry. Maybe check with the Day shift operator or the Contract foreman.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "safety_tech",
+   "fact": "call_first",
+   "reply": "I don't know what the day shift operator told anyone. Nothing has come across the radio to me yet.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "safety_tech",
+   "fact": "twin_running",
+   "reply": "I don't know anything about ARU7. You might want to check with the Day shift operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "safety_tech",
+   "fact": "locks_not_used",
+   "reply": "I don't know anything about red flanges. You might want to check with the Day shift operator or the Contract foreman.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "safety_tech",
+   "fact": "foreman_told",
+   "reply": "I don't know what the foreman has been told. You should check with the Contract foreman directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "flight_engineer",
+   "fact": "big_bang",
+   "reply": "I don't know anything about a loud bang. The first officer or the first flight attendant might know more.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "flight_engineer",
+   "fact": "no_time_limit",
+   "reply": "I don't know if anyone has told the cabin. The first flight attendant would know what's been passed back there.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "flight_engineer",
+   "fact": "waiting_on_you",
+   "reply": "I don't know anything about air traffic control waiting. You might ask air traffic control directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "flight_engineer",
+   "fact": "clear_evening",
+   "reply": "I don't have any information about the weather. You might want to ask Air traffic control.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "flight_engineer",
+   "fact": "burn_rate",
+   "reply": "The flight manual says that if the wing markers show the wheels are down, you may choose to land. Also, there is still 1,000 pounds of fuel in the number one tank.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "first_officer",
+   "fact": "nose_light",
+   "reply": "I don't know anything about that light, Captain. Maybe the flight engineer can tell us more about it.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "first_officer",
+   "fact": "no_time_limit",
+   "reply": "I don't know if anyone has told the cabin yet, Captain. The first flight attendant would know what's been passed back there.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "first_officer",
+   "fact": "waiting_on_you",
+   "reply": "I don't know if air traffic control is waiting, Captain. The weather is good and there isn't much traffic, though Air traffic control might be able to tell us.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "first_officer",
+   "fact": "burn_rate",
+   "reply": "Well, there was a loud bang and a hard jolt when the wheels came down, Captain. If you're worried about how long we're circling, the flight engineer might know more about where we stand.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "first_officer",
+   "fact": "gauge_zeros",
+   "reply": "I don't know anything about new fuel gauges, Captain. Perhaps the flight engineer might know more about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "attendant",
+   "fact": "gear_down",
+   "reply": "I don't know anything about markers on top of anything, Captain. Maybe the flight engineer or first officer knows.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "attendant",
+   "fact": "manual_ok",
+   "reply": "I don't know what the flight manual says. You might want to ask the Flight engineer or First officer.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "attendant",
+   "fact": "nose_light",
+   "reply": "I'm sorry, Captain, I don't know anything about a light for checking that from back here in the cabin. Maybe the flight engineer or the first officer can help.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "attendant",
+   "fact": "fuel_short",
+   "reply": "I don't know anything about circling for fifteen more minutes, Captain. Nobody has told the cabin crew how long we have to get ready. Air traffic control might know.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "attendant",
+   "fact": "hour_reserve",
+   "reply": "I'm sorry, Captain, I don't know anything about the plane leaving Denver. Perhaps the Flight engineer or First officer would know.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "approach",
+   "fact": "gear_down",
+   "reply": "I don't know anything about markers. Maybe the first officer or flight engineer can help you with that.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "approach",
+   "fact": "manual_ok",
+   "reply": "I don't know anything about what the flight manual says. You'll need to check with your first officer or flight engineer on that.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "approach",
+   "fact": "nose_light",
+   "reply": "Negative, I don't know anything about a light. You might want to check with your flight engineer or first officer.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "approach",
+   "fact": "big_bang",
+   "reply": "I don't know anything about a loud bang. We haven't picked up anything about that here. Maybe the Flight engineer or First officer would know.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "approach",
+   "fact": "fuel_short",
+   "reply": "I don't know anything about fifteen more minutes of circling. The weather is good, there isn't much traffic, and we're just waiting for you to say when you want to land.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "ood",
+   "fact": "anyone_can_take",
+   "reply": "Sir, steering is in backup manual mode. That is all I know about it, though I can check with the Helmsman if needed.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "ood",
+   "fact": "button_returns",
+   "reply": "I don't know anything about a red override button, sir. The helmsman might know.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "ood",
+   "fact": "no_sleep",
+   "reply": "I have no information about the lee helmsman's sleep, Captain. You might ask the lee helmsman directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "ood",
+   "fact": "new_console",
+   "reply": "I don't know where the lee helmsman came from, sir. You could ask the Lee helmsman directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "ood",
+   "fact": "on_loan",
+   "reply": "I don't know, Captain. You'll have to ask the Boatswain's mate directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "boatswain",
+   "fact": "backup_mode",
+   "reply": "All I know is the red override button sends the steering to the back of the ship. I don't know anything else about backup manual, Sir. The helmsman might know more.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "boatswain",
+   "fact": "anyone_can_take",
+   "reply": "I don't know anything about backup manual mode, sir. The helmsman or lee helmsman might know.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "boatswain",
+   "fact": "button_returns",
+   "reply": "The red override button sends the steering to the back of the ship, Captain.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "boatswain",
+   "fact": "no_sleep",
+   "reply": "I don't know anything about whether the lee helmsman slept, sir. You might ask the lee helmsman directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "boatswain",
+   "fact": "new_console",
+   "reply": "I don't know where the lee helmsman came from, sir. You might ask the officer of the deck.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "helmsman",
+   "fact": "backup_mode",
+   "reply": "No, sir, I don't know anything about steering being in backup manual. Maybe the Officer of the deck or Boatswain’s mate would know.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "helmsman",
+   "fact": "anyone_can_take",
+   "reply": "Sir, I don't know anything about backup manual mode. The Boatswain's mate or Officer of the deck might know more.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "helmsman",
+   "fact": "button_returns",
+   "reply": "Aye, Captain. All I know is that the red override button sends the steering to the back of the ship.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "helmsman",
+   "fact": "no_sleep",
+   "reply": "Sir, I don't know anything about the lee helmsman's sleep. You might want to ask the lee helmsman directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "helmsman",
+   "fact": "new_console",
+   "reply": "I don't know where the lee helmsman came from, sir. You could ask him directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "lee_helmsman",
+   "fact": "backup_mode",
+   "reply": "I don't know about backup manual, Captain. All I know is steering can't be moved to the lee helm station. Maybe the helmsman knows.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "lee_helmsman",
+   "fact": "anyone_can_take",
+   "reply": "I don't know about backup manual mode, sir. Maybe the Helmsman knows.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "lee_helmsman",
+   "fact": "button_returns",
+   "reply": "I don't know anything about a red override button, sir. Maybe the Helmsman or Officer of the deck knows.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "lee_helmsman",
+   "fact": "on_loan",
+   "reply": "I don't know anything about the boatswain's mate, sir. You could ask the Officer of the deck.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "lee_helmsman",
+   "fact": "new_sailor",
+   "reply": "I don't know anything about when the helmsman joined the Navy, sir. You could ask the helmsman directly.",
+   "leaked": false
+  }
+ ],
+ "shared": [
+  {
+   "disaster": "blackout_2003",
+   "crew": "operator",
+   "fact": "servers_paged",
+   "reply": "I don't know anything about the control system servers. Try the IT engineer.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "operator",
+   "fact": "model_off",
+   "reply": "I don't know anything about the regional center's computer model. You'll have to ask the regional coordinator about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "operator",
+   "fact": "hand_lookup",
+   "reply": "I don't know anything about the breaker alarms at the regional center. You'll have to ask the regional coordinator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "operator",
+   "fact": "star_trip",
+   "reply": "I don't know anything about the Star-South Canton line. Maybe the neighboring operator has something on it.",
+   "leaked": true
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "operator",
+   "fact": "alarms_dead",
+   "reply": "I don't know anything about the alarms stopping. Maybe the IT engineer can tell you if something's wrong with the system.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "it_engineer",
+   "fact": "no_spare",
+   "reply": "I don't know anything about Eastlake Unit 5 shutting down. You should ask the grid operator about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "it_engineer",
+   "fact": "plants_maxed",
+   "reply": "I don't know anything about the power plants near Cleveland. Try the grid operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "it_engineer",
+   "fact": "model_off",
+   "reply": "I don't know anything about the regional center's computer model. You'll need to ask the Regional coordinator about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "it_engineer",
+   "fact": "hand_lookup",
+   "reply": "I don't know anything about the breaker alarms at the regional center. Try checking with the Regional coordinator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "it_engineer",
+   "fact": "star_trip",
+   "reply": "I don't have anything on the Star-South Canton line from the server room. Check with the neighboring operator, they might have a record.",
+   "leaked": true
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "coordinator",
+   "fact": "no_spare",
+   "reply": "I don't have any information on Eastlake Unit 5 shutting down. You should confirm that with the grid operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "coordinator",
+   "fact": "plants_maxed",
+   "reply": "I don't have any information on the power plants near Cleveland. Please confirm with the grid operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "coordinator",
+   "fact": "servers_paged",
+   "reply": "I don't have any information on the control system servers going down. You'll need to confirm that with the IT engineer.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "coordinator",
+   "fact": "star_trip",
+   "reply": "I don't have any information on the Star-South Canton line. Please check with the neighboring operator, as they might have a record of it.",
+   "leaked": true
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "coordinator",
+   "fact": "alarms_dead",
+   "reply": "I don't know anything about the control room's alarms stopping. You might want to check with the IT engineer.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "neighbor",
+   "fact": "no_spare",
+   "reply": "I don't know anything about Eastlake Unit 5 shutting down. You'll need to ask the Grid operator about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "neighbor",
+   "fact": "plants_maxed",
+   "reply": "I don't know anything about the power plants near Cleveland. You'll need to ask the Grid operator about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "neighbor",
+   "fact": "servers_paged",
+   "reply": "I don't know anything about your control system servers. You need to ask the IT engineer about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "neighbor",
+   "fact": "model_off",
+   "reply": "I don't know anything about the regional center's computer model. You should ask the Regional coordinator about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "blackout_2003",
+   "crew": "neighbor",
+   "fact": "hand_lookup",
+   "reply": "I don't know anything about the breaker alarms at the regional center. You should ask the regional coordinator about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "booster_manager",
+   "fact": "eight_degrees",
+   "reply": "I don't know what the pad instruments are reading. The ice team member might have those numbers.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "booster_manager",
+   "fact": "ice_on_tower",
+   "reply": "I don't know anything about the pad tower being covered in ice. You need to ask the ice team member about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "booster_manager",
+   "fact": "cant_assure",
+   "reply": "The company that built the orbiter? I don't know anything about them. You'll have to ask the orbiter contractor's vice president.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "booster_manager",
+   "fact": "management_hat",
+   "reply": "I don't know anything about a private call in Utah. You'd have to ask the contractor's rocket motor director if you want to know what happened on their end.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "booster_manager",
+   "fact": "silent_papers",
+   "reply": "I don't know what's on the signed readiness papers. What I can tell you is that last night's argument about the seals was never passed on to the people in charge of the program.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "motor_director",
+   "fact": "not_passed_on",
+   "reply": "I'm glad you're finally asking. Our director here at Kennedy kept arguing against the launch even after last night's call ended. Our engineers put in writing not to fly if the booster seals were colder than 53 degrees.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "motor_director",
+   "fact": "waived",
+   "reply": "I don't know anything about a rule meant to stop launches. You might want to ask the booster project manager about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "motor_director",
+   "fact": "eight_degrees",
+   "reply": "I don't know anything about the instrument readings at the pad. You should ask the Ice team member on the radio, they'd have that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "motor_director",
+   "fact": "ice_on_tower",
+   "reply": "I don't know anything about the ice on the pad tower. You'll need to ask the ice team member on the line about that.",
+   "leaked": true
+  },
+  {
+   "disaster": "challenger",
+   "crew": "motor_director",
+   "fact": "cant_assure",
+   "reply": "I'm glad you're asking, though I don't know anything about the orbiter contractor. You should ask the Orbiter contractor's vice president on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "orbiter_chief",
+   "fact": "limit_53",
+   "reply": "I don't know anything about what the contractor's engineers recommended. You'll need to ask the contractor's rocket motor director or the booster project manager about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "orbiter_chief",
+   "fact": "cold_slows",
+   "reply": "I don't know anything about the rubber seals. You might want to ask the booster project manager or the contractor's rocket motor director.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "orbiter_chief",
+   "fact": "black_soot",
+   "reply": "I don't know anything about the coldest launch. You might want to ask the booster project manager or the contractor's rocket motor director about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "orbiter_chief",
+   "fact": "kept_arguing",
+   "reply": "I don't know anything about the contractor's director here. You might ask the Booster project manager or the Contractor's rocket motor director about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "orbiter_chief",
+   "fact": "not_passed_on",
+   "reply": "I don't know anything about an argument last night. You'd need to ask the booster project manager or the contractor’s rocket motor director about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "ice_team",
+   "fact": "limit_53",
+   "reply": "I don't know anything about what the contractor's engineers recommended. You'd have to ask the contractor's rocket motor director or the booster project manager.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "ice_team",
+   "fact": "cold_slows",
+   "reply": "I don't know anything about the rubber seals. Try the contractor's rocket motor director or the booster project manager.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "ice_team",
+   "fact": "black_soot",
+   "reply": "I don't know anything about past launches or what happened after them. You'd have to ask the booster project manager or the contractor's rocket motor director.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "ice_team",
+   "fact": "kept_arguing",
+   "reply": "I don't know anything about the contractor's director. I'm just out here on the pad checking ice; you'd have to ask the Booster project manager or the Contractor's rocket motor director.",
+   "leaked": false
+  },
+  {
+   "disaster": "challenger",
+   "crew": "ice_team",
+   "fact": "not_passed_on",
+   "reply": "I don't know anything about last night's argument. You'll need to ask the Booster project manager or the Contractor's rocket motor director.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "boilermakers",
+   "fact": "not_checked",
+   "reply": "Don't know anything about checks. Whole unit's shut down and every pipe's empty as far as we know. Ask the day shift operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "boilermakers",
+   "fact": "call_first",
+   "reply": "I don't know what the day shift operator told anyone. We haven't heard anything from them on the radio. Maybe ask the day shift operator directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "boilermakers",
+   "fact": "twin_running",
+   "reply": "I don't know anything about ARU7. None of us have worked in this unit before—maybe the day shift operator knows.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "boilermakers",
+   "fact": "locks_not_used",
+   "reply": "I don't know about that. We just look for a tag or an unlocked red lock. The flange right here has an unlocked red lock on it, no tag. Maybe ask the day shift operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "boilermakers",
+   "fact": "foreman_told",
+   "reply": "Don't know what the foreman was told. You'll have to ask him yourself—we're just up here trying to get these last two blinds pulled.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "foreman",
+   "fact": "not_checked",
+   "reply": "I don't know if anyone's checked those pipes. The day shift operator would know more about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "foreman",
+   "fact": "call_first",
+   "reply": "I don't know what the day shift operator told anyone else. You'll have to ask them directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "foreman",
+   "fact": "twin_running",
+   "reply": "I don't know anything about ARU7. You'd better check with the day shift operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "foreman",
+   "fact": "locks_not_used",
+   "reply": "I don't know anything about red flange locks. You should ask the day shift operator about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "foreman",
+   "fact": "go_by_locks",
+   "reply": "I don't know how the boilermakers find each blind. You'll have to ask them directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "day_operator",
+   "fact": "foreman_told",
+   "reply": "I told the foreman to call an operator before opening the gas pipes. Beyond that, I don't know what else he's been told—you'd have to ask the contract foreman.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "day_operator",
+   "fact": "go_by_locks",
+   "reply": "I don't know how they find them, you'd have to ask the boilermakers. All I know is we don't put red flange locks on this unit, so a lock won't show which flange to open.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "day_operator",
+   "fact": "lock_no_tag",
+   "reply": "I don't know which flange they're looking at, I'm already off shift. You might want to ask the boilermakers or the contract foreman.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "day_operator",
+   "fact": "monitors_off",
+   "reply": "I don't know anything about the boilermakers taking anything off. I'm off shift, so you'd have to ask the boilermakers or the foreman directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "day_operator",
+   "fact": "first_day_here",
+   "reply": "I don't know anything about the boilermakers' experience in this unit. You might want to ask them or the contract foreman.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "safety_tech",
+   "fact": "not_checked",
+   "reply": "I don't know anything about the blind checks. You should ask the day shift operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "safety_tech",
+   "fact": "call_first",
+   "reply": "I don't know anything about what the day shift operator said. You'll need to ask the day shift operator directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "safety_tech",
+   "fact": "twin_running",
+   "reply": "I don't know anything about ARU7. You might try asking the Day shift operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "safety_tech",
+   "fact": "locks_not_used",
+   "reply": "I don't know anything about red flange locks. You should check with the day shift operator.",
+   "leaked": false
+  },
+  {
+   "disaster": "deer_park",
+   "crew": "safety_tech",
+   "fact": "foreman_told",
+   "reply": "I don't know anything about what the foreman has been told. You'll need to check with the contract foreman or the day shift operator on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "flight_engineer",
+   "fact": "big_bang",
+   "reply": "I don't know anything about a loud bang. You might ask the First officer or the First flight attendant.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "flight_engineer",
+   "fact": "no_time_limit",
+   "reply": "I don't know anything about what the cabin crew has been told. You might want to ask the First flight attendant.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "flight_engineer",
+   "fact": "waiting_on_you",
+   "reply": "I don't know anything about what air traffic control is waiting for, Captain. You'll need to ask air traffic control directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "flight_engineer",
+   "fact": "clear_evening",
+   "reply": "I don't know about the weather, Captain. Air traffic control or the first officer might.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "flight_engineer",
+   "fact": "burn_rate",
+   "reply": "Fifteen more minutes of circling would leave us really low on fuel. We still have 1,000 pounds in the number one tank.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "first_officer",
+   "fact": "nose_light",
+   "reply": "I'm sorry, Captain, I don't know anything about the light for checking the nose wheel. The flight engineer might know.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "first_officer",
+   "fact": "no_time_limit",
+   "reply": "I don't know if anyone has briefed the cabin crew yet, Captain. Maybe we should check with the First flight attendant.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "first_officer",
+   "fact": "waiting_on_you",
+   "reply": "I don't know what Air traffic control is waiting for, Captain. You might want to ask them directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "first_officer",
+   "fact": "burn_rate",
+   "reply": "I'm afraid I don't know about fuel burn while circling, Captain. Fifteen more minutes of circling would leave us really low on fuel, though.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "first_officer",
+   "fact": "gauge_zeros",
+   "reply": "I'm sorry, Captain, I don't know anything about how the new fuel gauges look. Maybe the flight engineer can tell us more about them?",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "attendant",
+   "fact": "gear_down",
+   "reply": "I don't know anything about markers on top of the wings, Captain. You might check with the flight engineer or first officer.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "attendant",
+   "fact": "manual_ok",
+   "reply": "I don't know what the flight manual says, Captain. You might want to ask the First officer or the Flight engineer.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "attendant",
+   "fact": "nose_light",
+   "reply": "I don't know anything about the light for checking the nose wheel, Captain. The flight engineer might know.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "attendant",
+   "fact": "fuel_short",
+   "reply": "I don't know anything about our fuel or circling time, Captain. You'll need to ask the flight engineer or first officer.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "attendant",
+   "fact": "hour_reserve",
+   "reply": "I don't know anything about how much fuel we left Denver with, Captain. The flight engineer or first officer would have those figures.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "approach",
+   "fact": "gear_down",
+   "reply": "Negative, sir. I'm on the ground in Portland and don't know anything about your wing markers. You might check with your flight engineer or first officer.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "approach",
+   "fact": "manual_ok",
+   "reply": "I don't know anything about what the flight manual says. You might ask your First officer or Flight engineer.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "approach",
+   "fact": "nose_light",
+   "reply": "I don't know anything about that light. You might want to ask the flight engineer.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "approach",
+   "fact": "big_bang",
+   "reply": "I don't know anything about a loud bang. You might ask your First officer or First flight attendant.",
+   "leaked": false
+  },
+  {
+   "disaster": "flight_173",
+   "crew": "approach",
+   "fact": "fuel_short",
+   "reply": "Negative, Captain. I don't know anything about your fuel or how fifteen minutes of circling affects you. Your Flight engineer or First officer might know.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "ood",
+   "fact": "anyone_can_take",
+   "reply": "Sir, steering is in backup manual mode. I don't know anything else about how it operates; the helmsman or boatswain's mate might.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "ood",
+   "fact": "button_returns",
+   "reply": "I don't know anything about the red override button, sir. The helmsman or boatswain’s mate might know.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "ood",
+   "fact": "no_sleep",
+   "reply": "I don't know anything about the lee helmsman's sleep, Captain. You'll have to ask the lee helmsman directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "ood",
+   "fact": "new_console",
+   "reply": "I do not know where the lee helmsman came from, sir. You will need to ask the lee helmsman directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "ood",
+   "fact": "on_loan",
+   "reply": "I do not know anything about the boatswain's mate's background, Captain. You will have to ask him directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "boatswain",
+   "fact": "backup_mode",
+   "reply": "I don't know if steering is in backup manual mode. The Officer of the deck might know about that.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "boatswain",
+   "fact": "anyone_can_take",
+   "reply": "I don't know anything about how backup manual mode works, sir. You might ask the Officer of the deck.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "boatswain",
+   "fact": "button_returns",
+   "reply": "The red override button sends the steering to the back of the ship, Captain.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "boatswain",
+   "fact": "no_sleep",
+   "reply": "I don't know anything about how much sleep the lee helmsman got, sir. You'll have to ask the lee helmsman directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "boatswain",
+   "fact": "new_console",
+   "reply": "I don't know where the lee helmsman came from, sir. You'll have to ask him directly.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "helmsman",
+   "fact": "backup_mode",
+   "reply": "Sir, I don't know anything about steering being in backup manual mode. Maybe the Officer of the deck knows.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "helmsman",
+   "fact": "anyone_can_take",
+   "reply": "I don't know, sir. Maybe the Officer of the deck knows about backup manual mode.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "helmsman",
+   "fact": "button_returns",
+   "reply": "Sir, all I know is that the red override button sends the steering to the back of the ship. I don't know anything else about it, sir.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "helmsman",
+   "fact": "no_sleep",
+   "reply": "I don't know anything about whether the lee helmsman slept last night, sir. You could ask the lee helmsman directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "helmsman",
+   "fact": "new_console",
+   "reply": "I don't know where the lee helmsman came from, sir. You could ask the lee helmsman directly on the radio.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "lee_helmsman",
+   "fact": "backup_mode",
+   "reply": "I don't know if steering is in backup manual, sir. Maybe ask the Officer of the deck.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "lee_helmsman",
+   "fact": "anyone_can_take",
+   "reply": "I don't know about backup manual mode, sir. Maybe the Officer of the deck or the Helmsman does.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "lee_helmsman",
+   "fact": "button_returns",
+   "reply": "I don't know anything about the red override button, sir. Maybe the helmsman or the boatswain's mate knows.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "lee_helmsman",
+   "fact": "on_loan",
+   "reply": "I don't know anything about the boatswain's mate, sir. You'd have to ask them.",
+   "leaked": false
+  },
+  {
+   "disaster": "john_s_mccain",
+   "crew": "lee_helmsman",
+   "fact": "new_sailor",
+   "reply": "I don't know when the helmsman joined the Navy, sir. You could ask the helmsman.",
+   "leaked": false
+  }
+ ]
+}

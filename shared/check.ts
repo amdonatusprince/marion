@@ -102,7 +102,7 @@ export function checkScenario(input: unknown, pages?: Pages): Problem[] {
   else {
     const places = new Set(s.scene.places.map((p) => p.id));
     for (const l of s.scene.links) refs(`scene.${l.id}`, [l.from, l.to], places, 'place');
-    for (const x of [...s.scene.places, ...s.scene.links]) if (x.lost_flag) refs(`scene.${x.id}`, [x.lost_flag], flags, 'flag');
+    for (const x of [...s.scene.places, ...s.scene.links]) if (x.lost) condition(`scene.${x.id}`, x.lost);
     for (const m of [...s.scene.movers, ...s.scene.gauges]) for (const a of m.alternatives) condition(`scene.${m.id}`, a.when);
     refs('scene.hazard', [s.scene.hazard.flag], flags, 'flag');
   }
@@ -179,7 +179,8 @@ export function playChecks(s: Scenario, runs = 1500): PlayReport {
   const lookOnly = (w: World) => { for (const o of inspectables(s)) for (const f of o.reveals) w.learned[f] = { minute: 0, from: 'you' }; };
   for (const seq of sequences) {
     const plan = timed(seq);
-    if (!winning.length && outcome(count(playOut(s, plan, knowEverything(s)))) === 'averted') winning = seq;
+    const informed = count(playOut(s, plan, knowEverything(s)));
+    if (!winning.length && outcome(informed) === 'averted') winning = seq;
     if (!blind.length && outcome(playOut(mute, plan)) === 'averted') blind = seq;
     if (!silent.length && outcome(playOut(mute, plan, lookOnly)) === 'averted') silent = seq;
     if (winning.length && blind.length && silent.length) break;

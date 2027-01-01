@@ -1,0 +1,166 @@
+{
+ "date": "2027-01-01",
+ "rows": [
+  {
+   "disaster": "blackout_2003",
+   "sentences": [
+    {
+     "text": "You did not find out about the dead alarms, the frozen charts, or the lost lines during the simulation.",
+     "facts": [
+      "alarms_dead",
+      "charts_frozen",
+      "harding_out",
+      "hanna_out"
+     ]
+    },
+    {
+     "text": "The grid operator never told you that Eastlake Unit 5 was down and the plants near Cleveland were maxed out, while the IT engineer did not report that both control system servers had gone down before 3 p.m.",
+     "facts": [
+      "no_spare",
+      "plants_maxed",
+      "servers_paged"
+     ]
+    },
+    {
+     "text": "The regional coordinator kept quiet about the stalled computer model and the unlabeled breaker alarms, and the neighboring operator never mentioned that the Star-South Canton line had tripped earlier.",
+     "facts": [
+      "model_off",
+      "hand_lookup",
+      "star_trip"
+     ]
+    },
+    {
+     "text": "Without those warnings, and with staff wrongly believing that low voltage was normal, the restart had worked, Hanna-Juniper was still working, and a 350-megawatt cut would help, the control room flew blind until the last big line shut off.",
+     "facts": [
+      "normal_voltage",
+      "restart_worked",
+      "hanna_fine",
+      "trade_cut"
+     ]
+    }
+   ]
+  },
+  {
+   "disaster": "challenger",
+   "sentences": [
+    {
+     "text": "You found out that the pad tower was covered in ice, even on the way to the crew’s escape baskets.",
+     "facts": [
+      "ice_on_tower"
+     ]
+    },
+    {
+     "text": "You were never told that engineers had first recommended against launching if the booster seals were colder than 53°F, or that cold makes those seals hard and slow to close.",
+     "facts": [
+      "limit_53",
+      "cold_slows"
+     ]
+    },
+    {
+     "text": "The booster project manager also wrongly believed there was plenty of margin to fly and never passed on the previous night’s argument about the seals to the people in charge of the program.",
+     "facts": [
+      "plenty_of_margin",
+      "not_passed_on"
+     ]
+    },
+    {
+     "text": "Because the people deciding didn’t know all of this, they launched, and Challenger broke apart 73 seconds after liftoff.",
+     "facts": [
+      "had_they_known"
+     ]
+    }
+   ]
+  },
+  {
+   "disaster": "deer_park",
+   "sentences": [
+    {
+     "text": "The day shift operator knew nobody had checked that the last two pipes were empty and that the twin unit was still running, and never said so.",
+     "facts": [
+      "not_checked",
+      "twin_running"
+     ]
+    },
+    {
+     "text": "The foreman wrongly believed the crew could carry on without an operator, and the boilermakers wrongly believed every pipe in the unit was empty.",
+     "facts": [
+      "first_time_only",
+      "all_empty"
+     ]
+    },
+    {
+     "text": "Relying on an unlocked red lock instead of a tag, the crew opened the live pipe full of toxic gas under pressure.",
+     "facts": [
+      "go_by_locks",
+      "lock_no_tag",
+      "live_gas"
+     ]
+    }
+   ]
+  },
+  {
+   "disaster": "flight_173",
+   "sentences": [
+    {
+     "text": "You found out from the flight engineer that circling for fifteen more minutes would leave the plane really low on fuel.",
+     "facts": [
+      "fuel_short"
+     ]
+    },
+    {
+     "text": "The flight engineer and first officer knew that markers showed both main wheels were down and locked, and that the manual allowed you to land.",
+     "facts": [
+      "gear_down",
+      "manual_ok"
+     ]
+    },
+    {
+     "text": "They never told you this, and the flight engineer also wrongly believed there was still 1,000 pounds of fuel in the number one tank.",
+     "facts": [
+      "gear_down",
+      "manual_ok",
+      "tank_one"
+     ]
+    },
+    {
+     "text": "With nobody calculating how long the fuel would last, the plane kept circling until it ran out of fuel and crashed.",
+     "facts": [
+      "nobody_timed"
+     ]
+    }
+   ]
+  },
+  {
+   "disaster": "john_s_mccain",
+   "sentences": [
+    {
+     "text": "You found out that moving the throttles one at a time unlinks them, so slowing one doesn’t slow the other.",
+     "facts": [
+      "unlinked"
+     ]
+    },
+    {
+     "text": "The officer of the deck knew that steering was in backup manual mode and that your standing orders required a radio warning if steering was lost, but never said either.",
+     "facts": [
+      "backup_mode",
+      "warn_rule"
+     ]
+    },
+    {
+     "text": "Several crew members wrongly believed that steering couldn’t be moved to the lee helm station and that the red override button sends steering to the back of the ship.",
+     "facts": [
+      "cant_steer_here",
+      "button_sends_aft"
+     ]
+    },
+    {
+     "text": "Because nobody knew the steering was working at another station or that the red button returns steering to where it is pressed, the tanker struck the destroyer at 5:24 a.m.",
+     "facts": [
+      "anyone_can_take",
+      "button_returns"
+     ]
+    }
+   ]
+  }
+ ]
+}

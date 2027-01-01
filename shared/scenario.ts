@@ -141,19 +141,24 @@ const Waypoint = z.object({ minute: z.number().min(0), x: z.number(), y: z.numbe
 export const Scene2D = z.object({
   view: z.literal('2d'),
   theme: z.enum(['grid', 'sea', 'air', 'room']),
+  /** Real coastlines and borders, for the built-in scenes that have them. */
+  backdrop: z.enum(['northeast', 'singapore', 'portland']).nullable().default(null),
+  /** The part of the map shown during play. The view pulls back to the whole map at the end. */
+  focus: z.object({ x: z.number(), y: z.number(), w: z.number().positive() }).nullable().default(null),
   /** All positions run from 0 to 100, left to right and top to bottom. */
   places: z.array(z.object({
     id, label: z.string().max(60),
     kind: z.enum(['city', 'plant', 'control', 'ship', 'aircraft', 'airport', 'launch_pad', 'office', 'instrument', 'land']),
     x: z.number().min(0).max(100), y: z.number().min(0).max(100),
     size: z.number().min(1).max(40).default(4),
-    /** The place goes dark or dead when this flag turns on. */
-    lost_flag: id.nullable().default(null),
+    /** When this holds, the player can see that the place is dark or dead. */
+    lost: Condition.nullable().default(null),
     ...inspectable,
   })).max(60),
   links: z.array(z.object({
     id, from: id, to: id, label: z.string().max(60).default(''),
-    lost_flag: id.nullable().default(null),
+    /** The map shows what people believe, so a dead line can look fine until the player learns about it. */
+    lost: Condition.nullable().default(null),
   })).max(80),
   movers: z.array(z.object({
     id, label: z.string().max(60),
@@ -209,6 +214,8 @@ export const Scenario = z.object({
   endings: z.array(Ending).min(2).max(8),
   /** What was really ordered, and when. Playing it must end the way it really ended. */
   history: z.array(z.object({ minute: z.number().min(0), order: id })),
+  /** What was changed or simplified to make this playable. Shown in the debrief. */
+  liberties: z.array(z.string().max(240)).max(8).default([]),
   warning_signs: z.array(z.object({ text: z.string().max(200), fact: id })).min(1).max(6),
   scene: Scene,
   review: z.object({

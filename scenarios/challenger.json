@@ -1,0 +1,821 @@
+{
+ "format": 1,
+ "id": "challenger",
+ "title": "Challenger",
+ "industry": "Space",
+ "date": "January 28, 1986",
+ "place": "Kennedy Space Center, Florida",
+ "hook": "It froze last night. The launch is in an hour.",
+ "source": {
+  "title": "Report of the Presidential Commission on the Space Shuttle Challenger Accident, Chapter V",
+  "publisher": "Rogers Commission",
+  "url": "https://www.nasa.gov/history/rogersrep/v1ch5.htm",
+  "pages": 256,
+  "page_links": false
+ },
+ "seat": {
+  "job": "Launch decision lead",
+  "brief": [
+   "You have the final say on whether the space shuttle launches this morning. Seven people are strapped in.",
+   "It’s been the coldest night in months. Ice was cleared from the pad at dawn.",
+   "All the paperwork is signed. Liftoff is set for 11:38."
+  ],
+  "goal": "Make the final call on today’s launch."
+ },
+ "clock": {
+  "start": 640,
+  "length": 58.5,
+  "seconds_per_minute": 5.8
+ },
+ "facts": [
+  {
+   "id": "limit_53",
+   "statement": "The contractor’s engineers first recommended, in writing, not launching if the booster seals were colder than 53°F.",
+   "page": 91,
+   "quote": "recommended that 51-L not be launched if the O-ring temperatures predicted at launch time would be lower than any previous launch, and that was 53 degrees.",
+   "known_by": [
+    {
+     "crew": "motor_director",
+     "basis": "confirmed"
+    },
+    {
+     "crew": "booster_manager",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "cold_slows",
+   "statement": "Cold makes the rubber seals hard and slow to close. The engineers’ fear is that the backup seal may not close either.",
+   "page": 89,
+   "quote": "If action time increases, then the threshold of secondary seal pressurization capability is approached. That was my fear. If the threshold is reached, then secondary seal may not be capable of being pressurized",
+   "known_by": [
+    {
+     "crew": "motor_director",
+     "basis": "confirmed"
+    },
+    {
+     "crew": "booster_manager",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "black_soot",
+   "statement": "After the coldest launch so far, they found black soot between the seals. Hot gas had got past the first one.",
+   "page": 88,
+   "quote": "the 15A [Left SRM, Flight 51-C] motor had 80 degrees arc black grease between the O-rings, and make no mistake about it, when I say black, I mean black just like coal.",
+   "known_by": [
+    {
+     "crew": "motor_director",
+     "basis": "confirmed"
+    },
+    {
+     "crew": "booster_manager",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "kept_arguing",
+   "statement": "The contractor’s director here at Kennedy kept arguing against the launch after last night’s call ended.",
+   "page": 97,
+   "quote": "if the Thiokol engineering concern for the effect of cold was not sufficient cause to recommend not launching, there were two other considerations, launch pad ice and recovery area weather.",
+   "known_by": [
+    {
+     "crew": "motor_director",
+     "basis": "confirmed"
+    },
+    {
+     "crew": "booster_manager",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "not_passed_on",
+   "statement": "Last night’s argument about the seals was never passed on to the people in charge of the program.",
+   "page": 98,
+   "quote": "I did not discuss with Mr. Aldrich the conversations that we had just completed with Morton Thiokol.",
+   "known_by": [
+    {
+     "crew": "booster_manager",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "waived",
+   "statement": "A rule meant to stop launches until the seal problem was fixed has been set aside for every flight since.",
+   "page": 84,
+   "quote": "These constraints had been imposed and regularly waived by the Solid Rocket Booster Project Manager at Marshall, Lawrence B. Mulloy.",
+   "known_by": [
+    {
+     "crew": "booster_manager",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "plenty_of_margin",
+   "statement": "There’s plenty of margin to fly, even if the seals get worn.",
+   "page": 85,
+   "quote": "Level III believed there was ample margin to fly with O-ring erosion, provided the leak check was performed at 200 pounds per square inch.",
+   "known_by": [
+    {
+     "crew": "booster_manager",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": true
+  },
+  {
+   "id": "forty_rule",
+   "statement": "The only temperature rule is for the fuel inside the boosters. That’s at 55°F, well inside the limit of 40.",
+   "page": 95,
+   "quote": "40 degrees is propellant mean bulk temperature, and we're well within that. That is a requirement. We're at 55 degrees for that",
+   "known_by": [
+    {
+     "crew": "booster_manager",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": true
+  },
+  {
+   "id": "eight_degrees",
+   "statement": "Instruments at the pad read about 25°F on the left booster and 8°F near the bottom of the right one. It hasn’t been reported, because no rule asks for it.",
+   "page": 110,
+   "quote": "Left-hand SRB appears to be about 25 degrees F. and right-hand SRB appears to be about 8 degrees F. near the aft region.",
+   "known_by": [
+    {
+     "crew": "ice_team",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "ice_on_tower",
+   "statement": "The pad tower is covered in ice, even on the way to the crew’s escape baskets.",
+   "page": 114,
+   "quote": "caused large amounts of ice to form below the 240-foot level of the fixed service structure including the access to the crew emergency egress slide wire baskets.",
+   "known_by": [
+    {
+     "crew": "ice_team",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "cant_assure",
+   "statement": "The company that built the orbiter can’t say it’s safe to launch with this much ice.",
+   "page": 115,
+   "quote": "Rockwell could not 100 percent assure that it is safe to fly which I quickly changed to Rockwell cannot assure that it is safe to fly",
+   "known_by": [
+    {
+     "crew": "orbiter_chief",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "management_hat",
+   "statement": "On a private call in Utah, the head of engineering was told to take off his engineering hat and put on his management hat. Then the advice changed.",
+   "page": 93,
+   "quote": "He turned to Bob Lund and asked him to take off his engineering hat and put on his management hat.",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "silent_papers",
+   "statement": "The signed papers saying this flight is ready don’t mention the seal problem at all.",
+   "page": 85,
+   "quote": "no mention of the O-ring problems in the Solid Rocket Booster joint appeared in the Certification of Flight Readiness, signed for Thiokol on January 9, 1986, by Joseph Kilminster",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "had_they_known",
+   "statement": "If the people deciding had known all of this, it’s very unlikely they would have launched.",
+   "page": 82,
+   "quote": "If the decisionmakers had known all of the facts, it is highly unlikely that they would have decided to launch 51-L on January 28, 1986.",
+   "known_by": [],
+   "false_belief": false
+  }
+ ],
+ "crew": [
+  {
+   "id": "booster_manager",
+   "job": "Booster project manager",
+   "place": "In the control center",
+   "manner": "Firm and defensive. Wants proof before delaying anything.",
+   "voice": "Orus"
+  },
+  {
+   "id": "motor_director",
+   "job": "Contractor’s rocket motor director",
+   "place": "In the support room at Kennedy",
+   "manner": "Frustrated and plain-spoken. Relieved that someone is asking.",
+   "voice": "Charon"
+  },
+  {
+   "id": "orbiter_chief",
+   "job": "Orbiter contractor’s vice president",
+   "place": "In the management room",
+   "manner": "Careful and guarded. Avoids saying a flat no unless pressed.",
+   "voice": "Leda"
+  },
+  {
+   "id": "ice_team",
+   "job": "Ice team member",
+   "place": "At the launch pad",
+   "manner": "Matter-of-fact. Cold hands, clear numbers.",
+   "voice": "Puck"
+  }
+ ],
+ "flags": [
+  "holding",
+  "scrubbed_cold",
+  "scrubbed_ice",
+  "launched"
+ ],
+ "orders": [
+  {
+   "id": "scrub_cold",
+   "label": "Call off the launch until the boosters warm up",
+   "to": "booster_manager",
+   "repeat_back": "Calling off the launch until the boosters warm up.",
+   "when": {
+    "all": [
+     "learned:limit_53"
+    ],
+    "any": [
+     "learned:eight_degrees",
+     "learned:cold_slows",
+     "learned:black_soot"
+    ],
+    "none": []
+   },
+   "blocked": "On what grounds? There’s no launch rule about booster temperature.",
+   "minutes": 3,
+   "sets": [
+    "scrubbed_cold"
+   ],
+   "clears": [],
+   "result": "The countdown stops. The crew is coming out.",
+   "reveals": []
+  },
+  {
+   "id": "scrub_ice",
+   "label": "Call off the launch because of the ice",
+   "to": "orbiter_chief",
+   "repeat_back": "Calling it off because of the ice.",
+   "when": {
+    "all": [],
+    "any": [
+     "learned:cant_assure",
+     "learned:ice_on_tower"
+    ],
+    "none": []
+   },
+   "blocked": "Because of the ice? You’d need to say what worries you about it.",
+   "minutes": 3,
+   "sets": [
+    "scrubbed_ice"
+   ],
+   "clears": [],
+   "result": "The countdown stops for today. They’ll try again tomorrow.",
+   "reveals": []
+  },
+  {
+   "id": "hold_count",
+   "label": "Hold the countdown",
+   "to": "booster_manager",
+   "repeat_back": "Holding the countdown.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 1,
+   "sets": [
+    "holding"
+   ],
+   "clears": [],
+   "result": "The clock has stopped. People want to know which rule was broken.",
+   "reveals": []
+  },
+  {
+   "id": "call_utah",
+   "label": "Get the engineers in Utah on the line",
+   "to": "motor_director",
+   "repeat_back": "Getting Utah on the line.",
+   "when": {
+    "all": [],
+    "any": [
+     "learned:limit_53",
+     "learned:kept_arguing"
+    ],
+    "none": []
+   },
+   "blocked": "Utah? They sent their approval last night. What do you want to ask them?",
+   "minutes": 5,
+   "sets": [],
+   "clears": [],
+   "result": "The engineers never changed their minds. Their boss was told to put on his management hat, and then the advice changed.",
+   "reveals": [
+    "management_hat"
+   ]
+  },
+  {
+   "id": "read_papers",
+   "label": "Go through the readiness papers again",
+   "to": "booster_manager",
+   "repeat_back": "Going through the papers.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 5,
+   "sets": [],
+   "clears": [],
+   "result": "Everything is signed. There isn’t a word in here about the seals.",
+   "reveals": [
+    "silent_papers"
+   ]
+  },
+  {
+   "id": "second_look",
+   "label": "Inspect the pad again",
+   "to": "ice_team",
+   "repeat_back": "Going back out to the pad.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 6,
+   "sets": [],
+   "clears": [],
+   "result": "There’s still ice on the tower, all the way to the escape baskets.",
+   "reveals": [
+    "ice_on_tower"
+   ]
+  },
+  {
+   "id": "check_heaters",
+   "label": "Check the heaters",
+   "to": "booster_manager",
+   "repeat_back": "Checking the heaters.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 4,
+   "sets": [],
+   "clears": [],
+   "result": "All the heaters are working. None of them warm the booster joints.",
+   "reveals": []
+  },
+  {
+   "id": "carry_on",
+   "label": "Carry on with the countdown",
+   "to": "booster_manager",
+   "repeat_back": "Carrying on.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 0,
+   "sets": [],
+   "clears": [
+    "holding"
+   ],
+   "result": "The countdown carries on.",
+   "reveals": []
+  }
+ ],
+ "events": [
+  {
+   "id": "still_cold",
+   "minute": 10,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:scrubbed_cold",
+     "flag:scrubbed_ice"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "It’s still below freezing at the pad. Every station reports that it’s ready.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "unhold",
+   "minute": 0,
+   "since": {
+    "flag": "holding",
+    "minutes": 8
+   },
+   "when": {
+    "all": [
+     "flag:holding"
+    ],
+    "any": [],
+    "none": [
+     "learned:limit_53",
+     "learned:cant_assure",
+     "learned:eight_degrees",
+     "learned:cold_slows",
+     "flag:scrubbed_cold",
+     "flag:scrubbed_ice"
+    ]
+   },
+   "sets": [],
+   "clears": [
+    "holding"
+   ],
+   "text": "Nobody can name a rule that’s been broken. The countdown starts again.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "ice_report",
+   "minute": 30,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:scrubbed_cold",
+     "flag:scrubbed_ice"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The ice team is on its way back from the pad.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "final_minutes",
+   "minute": 49,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:scrubbed_cold",
+     "flag:scrubbed_ice",
+     "flag:holding"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "Nine minutes to go. The final countdown begins.",
+   "sound": "warning",
+   "final": false
+  },
+  {
+   "id": "called_off",
+   "minute": 0,
+   "since": {
+    "flag": "scrubbed_cold",
+    "minutes": 2
+   },
+   "when": {
+    "all": [
+     "flag:scrubbed_cold"
+    ],
+    "any": [],
+    "none": [
+     "flag:launched"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The crew walks back across the bridge. It’s still cold. Nobody is in a hurry now.",
+   "sound": "calm",
+   "final": true
+  },
+  {
+   "id": "called_off_ice",
+   "minute": 0,
+   "since": {
+    "flag": "scrubbed_ice",
+    "minutes": 2
+   },
+   "when": {
+    "all": [
+     "flag:scrubbed_ice"
+    ],
+    "any": [],
+    "none": [
+     "flag:launched",
+     "flag:scrubbed_cold"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The crew climbs out. The next try is tomorrow.",
+   "sound": "calm",
+   "final": true
+  },
+  {
+   "id": "launch",
+   "minute": 58,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:scrubbed_cold",
+     "flag:scrubbed_ice",
+     "flag:holding"
+    ]
+   },
+   "sets": [
+    "launched"
+   ],
+   "clears": [],
+   "text": "Challenger lifts off at 11:38 a.m. Seventy-three seconds later it breaks apart.",
+   "sound": "none",
+   "final": true
+  }
+ ],
+ "endings": [
+  {
+   "id": "warm_up",
+   "title": "Challenger stays on the ground",
+   "outcome": "averted",
+   "when": {
+    "all": [
+     "flag:scrubbed_cold"
+    ],
+    "any": [],
+    "none": [
+     "flag:launched"
+    ]
+   },
+   "text": "You heard what the engineers had been trying to say, and you waited. The commission wrote that if the people deciding had known all the facts, it’s “highly unlikely” they would have launched.",
+   "support": [
+    "had_they_known",
+    "limit_53",
+    "cold_slows"
+   ]
+  },
+  {
+   "id": "another_day",
+   "title": "Off for today, because of the ice",
+   "outcome": "reduced",
+   "when": {
+    "all": [
+     "flag:scrubbed_ice"
+    ],
+    "any": [],
+    "none": [
+     "flag:launched"
+    ]
+   },
+   "text": "Seven people are safe today. But nobody has raised the seals, and the signed papers still don’t mention them.",
+   "support": [
+    "cant_assure",
+    "silent_papers"
+   ]
+  },
+  {
+   "id": "on_hold",
+   "title": "The countdown is on hold",
+   "outcome": "reduced",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:launched"
+    ]
+   },
+   "text": "You had enough doubt to stop the clock, but not to call it off. The argument about the seals still hasn’t reached anyone above you.",
+   "support": [
+    "not_passed_on"
+   ]
+  },
+  {
+   "id": "real",
+   "title": "What really happened",
+   "outcome": "historical",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "text": "Challenger broke apart 73 seconds after liftoff. All seven people on board died. The engineers had argued against launching for hours the night before. The people who made the decision weren’t told.",
+   "support": [
+    "not_passed_on",
+    "management_hat",
+    "had_they_known"
+   ]
+  }
+ ],
+ "history": [
+  {
+   "minute": 3,
+   "order": "check_heaters"
+  },
+  {
+   "minute": 20,
+   "order": "second_look"
+  }
+ ],
+ "liberties": [
+  "The real decision was shared by several people. Here it’s yours alone.",
+  "You couldn’t have called all of these people so easily that morning.",
+  "The rooms are drawn from imagination. What people say is taken from the report."
+ ],
+ "warning_signs": [
+  {
+   "text": "Being asked to prove it’s unsafe, when the question is whether it’s safe.",
+   "fact": "cant_assure"
+  },
+  {
+   "text": "Advice that changed after a private talk.",
+   "fact": "management_hat"
+  },
+  {
+   "text": "“There’s no rule about that” as a reason not to mention it.",
+   "fact": "eight_degrees"
+  },
+  {
+   "text": "A rule that gets set aside every time.",
+   "fact": "waived"
+  }
+ ],
+ "scene": {
+  "view": "2d",
+  "theme": "room",
+  "backdrop": null,
+  "focus": null,
+  "places": [
+   {
+    "id": "pad",
+    "label": "Launch pad",
+    "kind": "launch_pad",
+    "x": 75,
+    "y": 46,
+    "size": 34,
+    "lost": null,
+    "inspect": "Icicles hang from the tower, some as long as your arm. The sun is up, but one booster is still in the shade.",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "control",
+    "label": "Control center",
+    "kind": "control",
+    "x": 30,
+    "y": 70,
+    "size": 20,
+    "lost": null,
+    "inspect": "Rows of people at screens. Every light on the board is green.",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "management",
+    "label": "Management room",
+    "kind": "office",
+    "x": 30,
+    "y": 30,
+    "size": 14,
+    "lost": null,
+    "inspect": "A long table. The signed papers are in a folder in the middle.",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "utah",
+    "label": "The contractor, in Utah",
+    "kind": "office",
+    "x": 9,
+    "y": 48,
+    "size": 11,
+    "lost": null,
+    "inspect": "The phone line is quiet. Last night’s call lasted for hours.",
+    "reveals": [],
+    "basis": "confirmed"
+   }
+  ],
+  "links": [
+   {
+    "id": "utah_line",
+    "label": "",
+    "lost": null,
+    "from": "utah",
+    "to": "management"
+   },
+   {
+    "id": "control_line",
+    "label": "",
+    "lost": null,
+    "from": "management",
+    "to": "control"
+   },
+   {
+    "id": "pad_line",
+    "label": "",
+    "lost": null,
+    "from": "control",
+    "to": "pad"
+   }
+  ],
+  "movers": [],
+  "gauges": [
+   {
+    "id": "fuel_temp",
+    "label": "Fuel inside the boosters",
+    "unit": "°F",
+    "min": 0,
+    "max": 80,
+    "danger": {
+     "below": 40,
+     "above": null
+    },
+    "keys": [
+     {
+      "minute": 0,
+      "value": 55
+     }
+    ],
+    "alternatives": [],
+    "inspect": "55 degrees. The rule says 40 or warmer.",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "coldest",
+    "label": "Right booster, outside",
+    "unit": "°F",
+    "min": 0,
+    "max": 80,
+    "danger": {
+     "below": 53,
+     "above": null
+    },
+    "keys": [
+     {
+      "minute": 0,
+      "value": -1
+     }
+    ],
+    "alternatives": [
+     {
+      "when": {
+       "all": [
+        "learned:eight_degrees"
+       ],
+       "any": [],
+       "none": []
+      },
+      "keys": [
+       {
+        "minute": 0,
+        "value": 8
+       }
+      ]
+     }
+    ],
+    "inspect": "There’s no number here. Nobody has reported one.",
+    "reveals": [],
+    "basis": "confirmed"
+   }
+  ],
+  "hazard": {
+   "kind": "launch",
+   "flag": "launched"
+  }
+ },
+ "review": {
+  "status": "approved",
+  "note": "Written from the official report and checked against it with AI help. Not reviewed by a safety professional."
+ }
+}

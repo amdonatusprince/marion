@@ -1,0 +1,1503 @@
+{
+ "format": 1,
+ "id": "blackout_2003",
+ "title": "Northeast blackout",
+ "industry": "Energy",
+ "date": "August 14, 2003",
+ "place": "a power company control room in northern Ohio",
+ "hook": "Every line on your screen is green. The phone won’t stop ringing.",
+ "source": {
+  "title": "Final Report on the August 14, 2003 Blackout in the United States and Canada",
+  "publisher": "U.S.-Canada Power System Outage Task Force",
+  "url": "https://www.energy.gov/sites/prod/files/oeprod/DocumentsandMedia/BlackoutFinal-Web.pdf",
+  "pages": 238,
+  "page_links": true
+ },
+ "seat": {
+  "job": "Control room supervisor",
+  "brief": [
+   "You’re in charge of the grid around Cleveland and Akron. It’s a hot afternoon and every air conditioner is on.",
+   "Your screens show every line working.",
+   "Your job is to keep the power on. You can also order it cut to some customers, to protect the rest."
+  ],
+  "goal": "Keep the lights on through the afternoon peak."
+ },
+ "clock": {
+  "start": 936,
+  "length": 30.5,
+  "seconds_per_minute": 11.5
+ },
+ "facts": [
+  {
+   "id": "no_spare",
+   "statement": "Eastlake Unit 5 shut down at 1:31 p.m. There’s no spare generation left around Cleveland and Akron.",
+   "page": 49,
+   "quote": "On August 14, as noted previously, there were no significant spinning reserves remaining within the Cleveland-Akron area following the loss of Eastlake 5 at 13:31 EDT.",
+   "known_by": [
+    {
+     "crew": "operator",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "plants_maxed",
+   "statement": "The power plants near Cleveland are already giving all the voltage support they can.",
+   "page": 55,
+   "quote": "Several mentioned that they were already at or near their reactive output limits. None were asked to reduce their real power output to be able to produce more reactive output.",
+   "known_by": [
+    {
+     "crew": "operator",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "normal_voltage",
+   "statement": "Low voltage like this is normal on a hot summer day.",
+   "page": 39,
+   "quote": "FirstEnergy system operators reported this voltage performance to be typical for a warm summer day on the FirstEnergy system.",
+   "known_by": [
+    {
+     "crew": "operator",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": true
+  },
+  {
+   "id": "servers_paged",
+   "statement": "Both control system servers went down before 3 p.m. The IT desk was paged, and didn’t tell the control room.",
+   "page": 62,
+   "quote": "When the back-up server failed, it too sent an auto-page to FE’s IT staff. They did not notify control room operators of the problem.",
+   "known_by": [
+    {
+     "crew": "it_engineer",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "restart_worked",
+   "statement": "The 3:08 p.m. restart brought back the servers and everything that runs on them.",
+   "page": 62,
+   "quote": "Startup diagnostics monitored during that reboot verified that the computer and all expected processes were running; accordingly, FE’s IT staff believed that they had successfully restarted the node",
+   "known_by": [
+    {
+     "crew": "it_engineer",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": true
+  },
+  {
+   "id": "model_off",
+   "statement": "The regional center’s computer model of the grid stopped updating around 12:40 p.m. Someone forgot to turn it back on.",
+   "page": 56,
+   "quote": "However, to troubleshoot this problem the analyst had turned off the automatic trigger that runs the state estimator every five minutes. After fixing the problem he forgot to re-enable it",
+   "known_by": [
+    {
+     "crew": "coordinator",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "hand_lookup",
+   "statement": "Breaker alarms at the regional center don’t say which line they belong to. Someone has to look each one up.",
+   "page": 63,
+   "quote": "These alarms require a look-up to link the flagged breaker with the associated line or equipment and unless this line was specifically monitored, require another look-up to link the line to the monitored flowgate.",
+   "known_by": [
+    {
+     "crew": "coordinator",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "hanna_fine",
+   "statement": "The Hanna-Juniper line is still working.",
+   "page": 65,
+   "quote": "MISO called FE regarding post-contingency overload on Star-Juniper 345-kV line for the contingency loss of the Hanna-Juniper 345-kV line, unaware at the start of the call that Hanna-Juniper had already tripped.",
+   "known_by": [
+    {
+     "crew": "coordinator",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": true
+  },
+  {
+   "id": "star_trip",
+   "statement": "The Star-South Canton line switched off and back on at 2:27 p.m. The neighboring company has the record. Your screens showed nothing.",
+   "page": 73,
+   "quote": "At 15:19 EDT, AEP called FE back to confirm that the Star-South Canton trip had occurred and that AEP had a confirmed relay operation from the site.",
+   "known_by": [
+    {
+     "crew": "neighbor",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "trade_cut",
+   "statement": "Cutting 350 megawatts of power sales will take the load off the Star-South Canton line.",
+   "page": 71,
+   "quote": "neither AEP nor PJM recognized that even a 350 MW TLR on the Star-South Canton line would have had little impact on the overload.",
+   "known_by": [
+    {
+     "crew": "neighbor",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": true
+  },
+  {
+   "id": "alarms_dead",
+   "statement": "The control room’s alarms stopped working after 2:14 p.m. There’s been no sound, no light and no printout since.",
+   "page": 60,
+   "quote": "After that time, the FE control room consoles did not receive any further alarms, nor were there any alarms being printed or posted on the EMS’s alarm logging facilities.",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "charts_frozen",
+   "statement": "The paper charts on the wall are drawing straight lines. They’re stuck on old readings.",
+   "page": 63,
+   "quote": "because the underlying computer system was locked up the chart pens showed only the last valid measurement recorded, without any variation from that measurement",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "harding_out",
+   "statement": "The Harding-Chamberlin line has been off since 3:05 p.m. It touched a tree.",
+   "page": 65,
+   "quote": "the Harding-Chamberlin 345-kV line due to a contact between the line conductor and a tree. This line failed with power flow at only 44% of its normal and emergency line rating.",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "hanna_out",
+   "statement": "The Hanna-Juniper line has been off since 3:32 p.m. Its load has moved onto the lines that are left.",
+   "page": 69,
+   "quote": "Hanna-Juniper was loaded at 88% of its normal and emergency rating when it tripped. With this line open, over 1,200 MVA of power flow had to find a new path",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "need_1500",
+   "statement": "It would take a cut of 1,500 megawatts around Cleveland and Akron to bring the voltage back to a safe level.",
+   "page": 78,
+   "quote": "1,500 MW of load would have had to be dropped within the Cleveland-Akron area to restore voltage at the Star bus from 90.8%",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "cutting_helps",
+   "statement": "Cutting power to some customers around Cleveland and Akron could take the strain off the lines that are left.",
+   "page": 78,
+   "quote": "shedding load in the Cleveland and Akron areas may have reduced most line loadings to within emergency range and helped stabilize the system",
+   "known_by": [],
+   "false_belief": false
+  }
+ ],
+ "crew": [
+  {
+   "id": "operator",
+   "job": "Grid operator",
+   "place": "Across the control room from you",
+   "manner": "Tired and uneasy. Short, flat answers.",
+   "voice": "Charon"
+  },
+  {
+   "id": "it_engineer",
+   "job": "IT engineer",
+   "place": "Server room, down the hall",
+   "manner": "Quick and technical. Trusts the restart checks.",
+   "voice": "Puck"
+  },
+  {
+   "id": "coordinator",
+   "job": "Regional coordinator",
+   "place": "Regional grid center, in Indiana",
+   "manner": "Measured and procedural. Likes things confirmed.",
+   "voice": "Leda"
+  },
+  {
+   "id": "neighbor",
+   "job": "Neighboring operator",
+   "place": "The power company to the south",
+   "manner": "Direct and persistent. Has been calling all afternoon.",
+   "voice": "Orus"
+  }
+ ],
+ "flags": [
+  "akron_dark",
+  "cut_big",
+  "cut_small",
+  "blackout"
+ ],
+ "orders": [
+  {
+   "id": "test_alarms",
+   "label": "Test the alarms themselves, not the servers",
+   "to": "it_engineer",
+   "repeat_back": "Testing the alarms, not just the servers.",
+   "when": {
+    "all": [],
+    "any": [
+     "learned:star_trip",
+     "learned:servers_paged",
+     "learned:hanna_out"
+    ],
+    "none": []
+   },
+   "blocked": "The servers came back clean at 3:08. What makes you think something’s still down?",
+   "minutes": 2.5,
+   "sets": [],
+   "clears": [],
+   "result": "The alarms are dead. They have been since 2:14. The servers are running, but nothing on them is watching the grid.",
+   "reveals": [
+    "alarms_dead",
+    "charts_frozen"
+   ]
+  },
+  {
+   "id": "look_up",
+   "label": "Look up every breaker alarm in northern Ohio",
+   "to": "coordinator",
+   "repeat_back": "Looking up every breaker alarm in northern Ohio.",
+   "when": {
+    "all": [],
+    "any": [
+     "learned:alarms_dead",
+     "learned:hand_lookup",
+     "learned:star_trip",
+     "learned:model_off"
+    ],
+    "none": []
+   },
+   "blocked": "We aren’t showing any lines out. Which one are you worried about?",
+   "minutes": 4,
+   "sets": [],
+   "clears": [],
+   "result": "Two big lines are off. Harding-Chamberlin went at 3:05 and Hanna-Juniper at 3:32. Nobody had noticed.",
+   "reveals": [
+    "harding_out",
+    "hanna_out"
+   ]
+  },
+  {
+   "id": "work_out",
+   "label": "Work out how much load has to come off",
+   "to": "coordinator",
+   "repeat_back": "Working out how much load has to come off.",
+   "when": {
+    "all": [
+     "learned:hanna_out"
+    ],
+    "any": [],
+    "none": []
+   },
+   "blocked": "I can’t give you a number until I know which lines are really out.",
+   "minutes": 3,
+   "sets": [],
+   "clears": [],
+   "result": "You’d have to cut 1,500 megawatts around Cleveland and Akron to bring the voltage back.",
+   "reveals": [
+    "need_1500",
+    "cutting_helps"
+   ]
+  },
+  {
+   "id": "cut_1500",
+   "label": "Cut 1,500 megawatts in Cleveland and Akron",
+   "to": "operator",
+   "repeat_back": "Cutting 1,500 megawatts in Cleveland and Akron.",
+   "when": {
+    "all": [
+     "learned:alarms_dead",
+     "learned:need_1500"
+    ],
+    "any": [],
+    "none": []
+   },
+   "blocked": "Black out half the city? The screens are clean. Show me why.",
+   "minutes": 4,
+   "sets": [
+    "cut_big"
+   ],
+   "clears": [],
+   "result": "Whole districts go dark, on purpose. The voltage starts to climb.",
+   "reveals": []
+  },
+  {
+   "id": "cut_500",
+   "label": "Cut 500 megawatts in Cleveland and Akron",
+   "to": "operator",
+   "repeat_back": "Cutting 500 megawatts in Cleveland and Akron.",
+   "when": {
+    "all": [
+     "learned:alarms_dead"
+    ],
+    "any": [
+     "learned:harding_out",
+     "learned:hanna_out"
+    ],
+    "none": []
+   },
+   "blocked": "Cut people off? Nothing on my screen says we have to.",
+   "minutes": 3,
+   "sets": [
+    "cut_small"
+   ],
+   "clears": [],
+   "result": "Some districts go dark. The voltage stops falling, but it doesn’t recover.",
+   "reveals": []
+  },
+  {
+   "id": "cut_trades",
+   "label": "Cut 350 megawatts of power sales",
+   "to": "neighbor",
+   "repeat_back": "We’ll put the request in with the exchange.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 3,
+   "sets": [],
+   "clears": [],
+   "result": "The request is in. It’ll take half an hour or more to have any effect.",
+   "reveals": []
+  },
+  {
+   "id": "restart",
+   "label": "Restart the servers again",
+   "to": "it_engineer",
+   "repeat_back": "Restarting the servers.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 4,
+   "sets": [],
+   "clears": [],
+   "result": "The servers are back up. All the startup checks passed.",
+   "reveals": []
+  },
+  {
+   "id": "send_crews",
+   "label": "Send people to the substations",
+   "to": "operator",
+   "repeat_back": "Sending people out to the substations.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 3,
+   "sets": [],
+   "clears": [],
+   "result": "They’re on the road. It’ll be a while before anyone can read a meter.",
+   "reveals": []
+  },
+  {
+   "id": "more_support",
+   "label": "Ask the power plants for more voltage support",
+   "to": "operator",
+   "repeat_back": "Calling the plants for more support.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 2,
+   "sets": [],
+   "clears": [],
+   "result": "They’re already giving all they can.",
+   "reveals": [
+    "plants_maxed"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "perry_call",
+   "minute": 0.85,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The Perry nuclear plant is on the phone. Its voltage is jumping and it wants to know why.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "star_out",
+   "minute": 5.7,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:cut_big"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The lights in your control room flicker. Every phone starts to ring. Your screens haven’t changed.",
+   "sound": "warning",
+   "final": false
+  },
+  {
+   "id": "small_lines",
+   "minute": 13,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:cut_big",
+     "flag:cut_small"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "More callers. Smaller lines around Akron are shutting off, one after another.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "akron",
+   "minute": 24,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:cut_big",
+     "flag:cut_small"
+    ]
+   },
+   "sets": [
+    "akron_dark"
+   ],
+   "clears": [],
+   "text": "Part of Akron goes dark. Nobody ordered that.",
+   "sound": "power_down",
+   "final": false
+  },
+  {
+   "id": "steady",
+   "minute": 0,
+   "since": {
+    "flag": "cut_big",
+    "minutes": 1.5
+   },
+   "when": {
+    "all": [
+     "flag:cut_big"
+    ],
+    "any": [],
+    "none": []
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The voltage is back to a safe level. The lines that are left are holding.",
+   "sound": "calm",
+   "final": true
+  },
+  {
+   "id": "cascade",
+   "minute": 29.95,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:cut_big",
+     "flag:cut_small"
+    ]
+   },
+   "sets": [
+    "blackout"
+   ],
+   "clears": [],
+   "text": "The last big line into northern Ohio shuts off. Then the next one. Then all of them.",
+   "sound": "power_down",
+   "final": true
+  }
+ ],
+ "endings": [
+  {
+   "id": "lights_on",
+   "title": "The lights go out in two cities, not eight states",
+   "outcome": "averted",
+   "when": {
+    "all": [
+     "flag:cut_big"
+    ],
+    "any": [],
+    "none": []
+   },
+   "text": "You found out your alarms were dead and which lines were gone, and cut enough power to save the rest. The investigators worked out that a cut this size would have brought the voltage back to a safe level.",
+   "support": [
+    "need_1500",
+    "cutting_helps",
+    "alarms_dead"
+   ]
+  },
+  {
+   "id": "holding",
+   "title": "The grid is holding, for now",
+   "outcome": "reduced",
+   "when": {
+    "all": [
+     "flag:cut_small"
+    ],
+    "any": [],
+    "none": [
+     "flag:blackout"
+    ]
+   },
+   "text": "You cut some power before the last big line went. The report says cutting load may have helped steady the system. It also says the full amount needed was 1,500 megawatts, so you’re still in danger.",
+   "support": [
+    "cutting_helps",
+    "need_1500"
+   ]
+  },
+  {
+   "id": "real",
+   "title": "What really happened",
+   "outcome": "historical",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "text": "Just after 4:05 p.m. the last big line into northern Ohio shut off, and the failure spread in minutes. About 50 million people in eight states and Ontario lost power. The control room had been flying blind for almost two hours.",
+   "support": [
+    "alarms_dead",
+    "servers_paged",
+    "hanna_out"
+   ]
+  }
+ ],
+ "history": [
+  {
+   "minute": 2,
+   "order": "cut_trades"
+  },
+  {
+   "minute": 10,
+   "order": "restart"
+  },
+  {
+   "minute": 13,
+   "order": "send_crews"
+  }
+ ],
+ "liberties": [
+  "Several people shared your role that afternoon. Here it’s one.",
+  "The substations are spread out so you can tell them apart. Cities are in their true places.",
+  "The blackout happened in daylight. The map shows who has power, not how dark it was.",
+  "Cities shown going dark are examples. Some kept power in places."
+ ],
+ "warning_signs": [
+  {
+   "text": "Silence. Alarms that haven’t gone off when callers say something’s wrong.",
+   "fact": "alarms_dead"
+  },
+  {
+   "text": "A reading that never moves.",
+   "fact": "charts_frozen"
+  },
+  {
+   "text": "“We restarted it.” Ask if anyone checked that it works.",
+   "fact": "restart_worked"
+  },
+  {
+   "text": "A warning that went to one team and stopped there.",
+   "fact": "servers_paged"
+  }
+ ],
+ "scene": {
+  "view": "2d",
+  "theme": "grid",
+  "backdrop": "northeast",
+  "focus": {
+   "x": 34.4,
+   "y": 57.2,
+   "w": 19.5
+  },
+  "places": [
+   {
+    "id": "control_room",
+    "label": "Your control room",
+    "kind": "control",
+    "x": 40.23,
+    "y": 64.23,
+    "size": 5,
+    "lost": null,
+    "inspect": "Every line on the big screen is green. It’s very quiet. Nothing has beeped for over an hour.",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "chart_wall",
+    "label": "Chart wall",
+    "kind": "instrument",
+    "x": 38.64,
+    "y": 67.19,
+    "size": 4,
+    "lost": null,
+    "inspect": "Pens draw the grid’s load on rolls of paper. The line is perfectly flat.",
+    "reveals": [
+     "charts_frozen"
+    ],
+    "basis": "confirmed"
+   },
+   {
+    "id": "cleveland",
+    "label": "Cleveland",
+    "kind": "city",
+    "x": 41.91,
+    "y": 60.37,
+    "size": 9,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "akron",
+    "label": "Akron",
+    "kind": "city",
+    "x": 43.18,
+    "y": 65.61,
+    "size": 6,
+    "lost": {
+     "all": [],
+     "any": [
+      "flag:akron_dark",
+      "flag:blackout"
+     ],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "perry",
+    "label": "Perry nuclear plant",
+    "kind": "plant",
+    "x": 45.23,
+    "y": 57.31,
+    "size": 4,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "The plant is running, but its needles are jumping.",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "eastlake",
+    "label": "Eastlake power plant",
+    "kind": "plant",
+    "x": 43.41,
+    "y": 58.69,
+    "size": 4,
+    "lost": {
+     "all": [],
+     "any": [
+      "learned:no_spare",
+      "flag:blackout"
+     ],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "sammis",
+    "label": "Sammis power plant",
+    "kind": "plant",
+    "x": 47.27,
+    "y": 71.04,
+    "size": 4,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "harding",
+    "label": "Harding",
+    "kind": "instrument",
+    "x": 41.14,
+    "y": 62.55,
+    "size": 2,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "chamberlin",
+    "label": "Chamberlin",
+    "kind": "instrument",
+    "x": 44.18,
+    "y": 63.14,
+    "size": 2,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "juniper",
+    "label": "Juniper",
+    "kind": "instrument",
+    "x": 42.82,
+    "y": 61.66,
+    "size": 2,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "hanna",
+    "label": "Hanna",
+    "kind": "instrument",
+    "x": 45.68,
+    "y": 64.82,
+    "size": 2,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "star",
+    "label": "Star",
+    "kind": "instrument",
+    "x": 41.45,
+    "y": 66.99,
+    "size": 2,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "south_canton",
+    "label": "South Canton",
+    "kind": "instrument",
+    "x": 43.55,
+    "y": 69.76,
+    "size": 2,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "toledo",
+    "label": "Toledo",
+    "kind": "city",
+    "x": 33.86,
+    "y": 59.29,
+    "size": 5,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "detroit",
+    "label": "Detroit",
+    "kind": "city",
+    "x": 36.14,
+    "y": 52.67,
+    "size": 12,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "erie",
+    "label": "Erie",
+    "kind": "city",
+    "x": 49.64,
+    "y": 54.64,
+    "size": 4,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "toronto",
+    "label": "Toronto",
+    "kind": "city",
+    "x": 52.82,
+    "y": 39.63,
+    "size": 12,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "ottawa",
+    "label": "Ottawa",
+    "kind": "city",
+    "x": 69.55,
+    "y": 22.14,
+    "size": 6,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "new_york",
+    "label": "New York",
+    "kind": "city",
+    "x": 77.27,
+    "y": 68.57,
+    "size": 16,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "albany",
+    "label": "Albany",
+    "kind": "city",
+    "x": 78.41,
+    "y": 49.51,
+    "size": 4,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "syracuse",
+    "label": "Syracuse",
+    "kind": "city",
+    "x": 67.5,
+    "y": 45.55,
+    "size": 4,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "rochester",
+    "label": "Rochester",
+    "kind": "city",
+    "x": 60.86,
+    "y": 44.47,
+    "size": 5,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "lansing",
+    "label": "Lansing",
+    "kind": "city",
+    "x": 29.32,
+    "y": 48.72,
+    "size": 4,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "hamilton",
+    "label": "",
+    "kind": "city",
+    "x": 50.59,
+    "y": 43.58,
+    "size": 5,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "london_on",
+    "label": "London",
+    "kind": "city",
+    "x": 44.32,
+    "y": 46.25,
+    "size": 4,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "windsor",
+    "label": "",
+    "kind": "city",
+    "x": 36.82,
+    "y": 52.96,
+    "size": 4,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "sudbury",
+    "label": "Sudbury",
+    "kind": "city",
+    "x": 45.45,
+    "y": 11.57,
+    "size": 3,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "newark",
+    "label": "",
+    "kind": "city",
+    "x": 75.91,
+    "y": 68.48,
+    "size": 7,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "bridgeport",
+    "label": "",
+    "kind": "city",
+    "x": 80.95,
+    "y": 64.03,
+    "size": 4,
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "chicago",
+    "label": "Chicago",
+    "kind": "city",
+    "x": 15.32,
+    "y": 57.11,
+    "size": 13,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "pittsburgh",
+    "label": "Pittsburgh",
+    "kind": "city",
+    "x": 50.05,
+    "y": 71.34,
+    "size": 7,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "philadelphia",
+    "label": "Philadelphia",
+    "kind": "city",
+    "x": 71.95,
+    "y": 76.18,
+    "size": 11,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "boston",
+    "label": "Boston",
+    "kind": "city",
+    "x": 90.64,
+    "y": 52.37,
+    "size": 9,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "washington",
+    "label": "Washington",
+    "kind": "city",
+    "x": 63.45,
+    "y": 86.56,
+    "size": 9,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "baltimore",
+    "label": "",
+    "kind": "city",
+    "x": 65.41,
+    "y": 82.7,
+    "size": 7,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "montreal",
+    "label": "Montreal",
+    "kind": "city",
+    "x": 79.23,
+    "y": 21.35,
+    "size": 10,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "columbus",
+    "label": "Columbus",
+    "kind": "city",
+    "x": 36.36,
+    "y": 76.08,
+    "size": 7,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "indianapolis",
+    "label": "Indianapolis",
+    "kind": "city",
+    "x": 22.0,
+    "y": 77.96,
+    "size": 7,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "cincinnati",
+    "label": "Cincinnati",
+    "kind": "city",
+    "x": 29.5,
+    "y": 84.58,
+    "size": 6,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "milwaukee",
+    "label": "Milwaukee",
+    "kind": "city",
+    "x": 14.05,
+    "y": 45.65,
+    "size": 6,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "buffalo",
+    "label": "Buffalo",
+    "kind": "city",
+    "x": 55.09,
+    "y": 47.13,
+    "size": 5,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   }
+  ],
+  "links": [
+   {
+    "id": "harding_chamberlin",
+    "label": "Harding-Chamberlin",
+    "lost": {
+     "all": [],
+     "any": [
+      "learned:harding_out",
+      "flag:blackout"
+     ],
+     "none": []
+    },
+    "from": "harding",
+    "to": "chamberlin"
+   },
+   {
+    "id": "hanna_juniper",
+    "label": "Hanna-Juniper",
+    "lost": {
+     "all": [],
+     "any": [
+      "learned:hanna_out",
+      "flag:blackout"
+     ],
+     "none": []
+    },
+    "from": "hanna",
+    "to": "juniper"
+   },
+   {
+    "id": "star_canton",
+    "label": "Star-South Canton",
+    "lost": {
+     "all": [],
+     "any": [
+      "flag:akron_dark",
+      "flag:blackout"
+     ],
+     "none": []
+    },
+    "from": "star",
+    "to": "south_canton"
+   },
+   {
+    "id": "sammis_star",
+    "label": "Sammis-Star",
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "from": "sammis",
+    "to": "star"
+   },
+   {
+    "id": "eastlake_juniper",
+    "label": "",
+    "lost": {
+     "all": [],
+     "any": [
+      "learned:no_spare",
+      "flag:blackout"
+     ],
+     "none": []
+    },
+    "from": "eastlake",
+    "to": "juniper"
+   },
+   {
+    "id": "perry_hanna",
+    "label": "",
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "from": "perry",
+    "to": "hanna"
+   },
+   {
+    "id": "canton_sammis",
+    "label": "",
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "from": "south_canton",
+    "to": "sammis"
+   },
+   {
+    "id": "juniper_star",
+    "label": "",
+    "lost": {
+     "all": [
+      "flag:blackout"
+     ],
+     "any": [],
+     "none": []
+    },
+    "from": "juniper",
+    "to": "star"
+   }
+  ],
+  "movers": [],
+  "gauges": [
+   {
+    "id": "star_voltage",
+    "label": "Voltage at Star",
+    "unit": "%",
+    "min": 86,
+    "max": 102,
+    "danger": {
+     "below": 95,
+     "above": null
+    },
+    "keys": [
+     {
+      "minute": 0,
+      "value": 97.5
+     },
+     {
+      "minute": 30,
+      "value": 97.5
+     }
+    ],
+    "alternatives": [
+     {
+      "when": {
+       "all": [
+        "flag:cut_big"
+       ],
+       "any": [],
+       "none": []
+      },
+      "keys": [
+       {
+        "minute": 0,
+        "value": 93
+       },
+       {
+        "minute": 30,
+        "value": 95.9
+       }
+      ]
+     },
+     {
+      "when": {
+       "all": [
+        "learned:alarms_dead"
+       ],
+       "any": [],
+       "none": []
+      },
+      "keys": [
+       {
+        "minute": 0,
+        "value": 93.5
+       },
+       {
+        "minute": 5.6,
+        "value": 92.5
+       },
+       {
+        "minute": 5.8,
+        "value": 91.7
+       },
+       {
+        "minute": 29.9,
+        "value": 90.8
+       }
+      ]
+     }
+    ],
+    "inspect": "97 and a half. It hasn’t moved since you sat down.",
+    "reveals": [],
+    "basis": "inferred"
+   }
+  ],
+  "hazard": {
+   "kind": "blackout",
+   "flag": "blackout"
+  }
+ },
+ "review": {
+  "status": "approved",
+  "note": "Written from the official report and checked against it with AI help. Not reviewed by a safety professional."
+ }
+}

@@ -41,6 +41,10 @@ export async function forge(pages: string[], source: { url: string; id: string }
     source: { title: cut(found.report_title, 200), publisher: cut(found.publisher, 120), url: source.url, pages: pages.length, page_links: true },
     facts,
     crew: crew.map((c, i) => ({ id: c.id, job: cut(c.job, 60), place: cut(c.place, 80), manner: cut(c.manner, 200), voice: VOICES[i % VOICES.length] })),
+    liberties: [
+      'Gemini wrote these rules from the report. They show one way events could have gone, not what would certainly have happened.',
+      'Positions marked as inferred were placed so the scene reads clearly.',
+    ],
     review: { status: 'draft' as const, note: 'Built by Gemini from an uploaded report. Not yet reviewed by a person.' },
   };
   const known = JSON.stringify({
@@ -172,11 +176,11 @@ async function buildScene(view: '3d_site' | '2d', pages: string[], report: strin
       scene = { view, ...d, connections: d.connections.map((c) => ({ ...c, from: slug(c.from), to: slug(c.to) })), hazard: { ...d.hazard, source: slug(d.hazard.source), flag } };
     } else {
       const d = await askJson({ schema: Scene2DDraft, system: PROMPTS.scene2d, input, level: 'medium', timeoutMs: 200_000 });
-      const lost = (b: boolean) => (b ? flag : null);
+      const lost = (b: boolean) => (b ? { all: [`flag:${flag}`], any: [], none: [] } : null);
       scene = {
         view, theme: d.theme,
-        places: d.places.map(({ lost_in_disaster, ...p }) => ({ ...p, id: slug(p.id), label: cut(p.label, 60), inspect: cut(p.inspect, 320), reveals: p.inspect ? real(p.reveals) : [], lost_flag: lost(lost_in_disaster) })),
-        links: d.links.map(({ lost_in_disaster, ...l }) => ({ ...l, id: slug(l.id), from: slug(l.from), to: slug(l.to), lost_flag: lost(lost_in_disaster) })),
+        places: d.places.map(({ lost_in_disaster, ...p }) => ({ ...p, id: slug(p.id), label: cut(p.label, 60), inspect: cut(p.inspect, 320), reveals: p.inspect ? real(p.reveals) : [], lost: lost(lost_in_disaster) })),
+        links: d.links.map(({ lost_in_disaster, ...l }) => ({ ...l, id: slug(l.id), from: slug(l.from), to: slug(l.to), lost: lost(lost_in_disaster) })),
         movers: d.movers.map(({ path_if_averted, ...m }) => ({ ...m, id: slug(m.id), alternatives: path_if_averted.length > 1 ? [{ when: calm, path: path_if_averted }] : [] })),
         gauges: d.gauges.map(({ danger_below, danger_above, ...g }) => ({ ...g, id: slug(g.id), inspect: cut(g.inspect, 320), reveals: g.inspect ? real(g.reveals) : [], danger: { below: danger_below, above: danger_above } })),
         hazard: { kind: d.hazard_kind, flag },

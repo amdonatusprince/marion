@@ -1,0 +1,960 @@
+{
+ "format": 1,
+ "id": "flight_173",
+ "title": "Flight 173",
+ "industry": "Aviation",
+ "date": "December 28, 1978",
+ "place": "an airliner circling near Portland, Oregon",
+ "hook": "The landing gear made a bang. The plane is still circling.",
+ "source": {
+  "title": "Aircraft Accident Report: United Airlines Flight 173, Portland, Oregon",
+  "publisher": "National Transportation Safety Board",
+  "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/AAR79-07.pdf",
+  "pages": 64,
+  "page_links": true
+ },
+ "seat": {
+  "job": "Captain",
+  "brief": [
+   "You’re the captain of an airliner with 189 people on board. When the wheels came down there was a bang, and one of the lights didn’t come on.",
+   "You’ve been circling south of Portland while you work out if the wheels are safe.",
+   "It’s a clear evening. The runway is about 15 minutes away."
+  ],
+  "goal": "Make sure the wheels are down, get the cabin ready, and land."
+ },
+ "clock": {
+  "start": 1058,
+  "length": 37.5,
+  "seconds_per_minute": 9
+ },
+ "facts": [
+  {
+   "id": "gear_down",
+   "statement": "Markers on top of the wings show that both main wheels are down and locked.",
+   "page": 29,
+   "quote": "The flight engineer’s check of the visual indicators for both main landing gear showed that they were down and locked.",
+   "known_by": [
+    {
+     "crew": "flight_engineer",
+     "basis": "confirmed"
+    },
+    {
+     "crew": "first_officer",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "manual_ok",
+   "statement": "The flight manual says that if the wing markers show the wheels are down, the captain may choose to land.",
+   "page": 25,
+   "quote": "If the visual down-lock indicators indicate the gear is down then a landing can be made at the captain’s discretion.",
+   "known_by": [
+    {
+     "crew": "first_officer",
+     "basis": "inferred"
+    },
+    {
+     "crew": "flight_engineer",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "nose_light",
+   "statement": "The light for checking the nose wheel by eye isn’t working, so nobody can see that marker.",
+   "page": 29,
+   "quote": "A visual check of the nose landing gear could not be made because the light which would have illuminated that down-and-locked visual indicator was not operating.",
+   "known_by": [
+    {
+     "crew": "flight_engineer",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "big_bang",
+   "statement": "There was a loud bang and a hard jolt when the wheels came down.",
+   "page": 9,
+   "quote": "Flight attendant and passenger statements also indicate that there was a loud noise and a severe jolt when the landing gear was lowered.",
+   "known_by": [
+    {
+     "crew": "first_officer",
+     "basis": "inferred"
+    },
+    {
+     "crew": "attendant",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "fuel_short",
+   "statement": "Fifteen more minutes of circling would leave the plane really low on fuel.",
+   "page": 10,
+   "quote": "Not enough. Fifteen minutes is really run us low on fuel here.",
+   "known_by": [
+    {
+     "crew": "flight_engineer",
+     "basis": "confirmed"
+    },
+    {
+     "crew": "first_officer",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "hour_reserve",
+   "statement": "The plane left Denver with about an hour of extra fuel.",
+   "page": 34,
+   "quote": "The aircraft departed Denver with the required fuel aboard of hrs 26 min for the en route flight and with the required and company contingency fuel aboard of about 1 hr.",
+   "known_by": [
+    {
+     "crew": "flight_engineer",
+     "basis": "inferred"
+    },
+    {
+     "crew": "first_officer",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "tank_one",
+   "statement": "There’s still 1,000 pounds of fuel in the number one tank.",
+   "page": 32,
+   "quote": "About before all engines stopped, the captain stated that there was 1,000 of fuel in the So. 1 main tank, and the flight engineer agreed with him.",
+   "known_by": [
+    {
+     "crew": "flight_engineer",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": true
+  },
+  {
+   "id": "no_time_limit",
+   "statement": "Nobody has told the cabin crew how long they have to get ready.",
+   "page": 10,
+   "quote": "During his initial interview, the captain indicated that he neither designated a time limit to the flight attendant, nor asked her how long it would take to prepare the cabin.",
+   "known_by": [
+    {
+     "crew": "attendant",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "speak_up_rule",
+   "statement": "Company rules say anyone who sees something unsafe must tell the captain straight away.",
+   "page": 25,
+   "quote": "all crew members noting a departure from prescribed procedures and safe practices should immediately advise the captain so that he is aware of and understands the particular situation",
+   "known_by": [
+    {
+     "crew": "first_officer",
+     "basis": "inferred"
+    },
+    {
+     "crew": "flight_engineer",
+     "basis": "inferred"
+    },
+    {
+     "crew": "attendant",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "waiting_on_you",
+   "statement": "Air traffic control is waiting for the crew to say when they want to land.",
+   "page": 12,
+   "quote": "Portland Approach asked that Flight 173 advise them when the approach would begin.",
+   "known_by": [
+    {
+     "crew": "approach",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "clear_evening",
+   "statement": "The weather is good and there isn’t much traffic.",
+   "page": 30,
+   "quote": "the weather was good, the area was void of heavy traffic",
+   "known_by": [
+    {
+     "crew": "approach",
+     "basis": "inferred"
+    },
+    {
+     "crew": "first_officer",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "burn_rate",
+   "statement": "Circling with the wheels down burns about 220 pounds of fuel every minute.",
+   "page": 24,
+   "quote": "fuel remaining computations for this period are predicated on manufacturer’s figures of a calculated fuel burn of 13,209 lbs per hour (220 lbs per min).",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "gauge_zeros",
+   "statement": "The new fuel gauges look alike, but one counts in hundreds and the other in thousands.",
+   "page": 32,
+   "quote": "the new totalizer gage, of the same three-figure presentation as the tank gages, had to be multiplied by a factor of 1,000 to get the actual fuel.",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "nobody_timed",
+   "statement": "Nobody has worked out how long the fuel will last, or how far away the runway is in minutes.",
+   "page": 32,
+   "quote": "the flightcrew failed to relate the fuel remaining and the rate of fuel flow to the time and distance from the airport",
+   "known_by": [],
+   "false_belief": false
+  }
+ ],
+ "crew": [
+  {
+   "id": "flight_engineer",
+   "job": "Flight engineer",
+   "place": "Behind you, at the systems panel",
+   "manner": "Plain facts and figures. Says a warning once, quietly, and doesn’t push.",
+   "voice": "Charon"
+  },
+  {
+   "id": "first_officer",
+   "job": "First officer",
+   "place": "In the seat beside you",
+   "manner": "Polite and cautious. Hints when worried, and doesn’t insist.",
+   "voice": "Puck"
+  },
+  {
+   "id": "attendant",
+   "job": "First flight attendant",
+   "place": "In the cabin",
+   "manner": "Calm and thorough. Focused on the passengers.",
+   "voice": "Aoede"
+  },
+  {
+   "id": "approach",
+   "job": "Air traffic control",
+   "place": "Portland, by radio",
+   "manner": "Crisp and routine.",
+   "voice": "Kore"
+  }
+ ],
+ "flags": [
+  "inbound",
+  "cabin_set",
+  "too_late",
+  "fuel_out"
+ ],
+ "orders": [
+  {
+   "id": "land_now",
+   "label": "Ask for a straight route to the runway",
+   "to": "approach",
+   "repeat_back": "Flight 173, turn left and head straight in. The runway is yours.",
+   "when": {
+    "all": [
+     "learned:gear_down"
+    ],
+    "any": [
+     "learned:fuel_short",
+     "learned:nobody_timed",
+     "learned:burn_rate"
+    ],
+    "none": []
+   },
+   "blocked": "Flight 173, are you ready to land? Last we heard you were still checking your wheels.",
+   "minutes": 1,
+   "sets": [
+    "inbound"
+   ],
+   "clears": [],
+   "result": "You’re out of the circle and heading for the runway.",
+   "reveals": []
+  },
+  {
+   "id": "time_the_fuel",
+   "label": "Work out how many minutes of fuel are left",
+   "to": "flight_engineer",
+   "repeat_back": "Working out the minutes of fuel we have left.",
+   "when": {
+    "all": [],
+    "any": [
+     "learned:fuel_short",
+     "learned:hour_reserve",
+     "learned:gauge_zeros"
+    ],
+    "none": []
+   },
+   "blocked": "Fuel’s on the gauges, Captain. What do you want to know?",
+   "minutes": 2,
+   "sets": [],
+   "clears": [],
+   "result": "We burn about 220 pounds a minute like this. Nobody had set that against the time it takes to reach the runway.",
+   "reveals": [
+    "burn_rate",
+    "nobody_timed"
+   ]
+  },
+  {
+   "id": "cabin_limit",
+   "label": "Be ready to land in five minutes",
+   "to": "attendant",
+   "repeat_back": "Ready in five minutes.",
+   "when": {
+    "all": [
+     "learned:no_time_limit"
+    ],
+    "any": [],
+    "none": []
+   },
+   "blocked": "We’re still moving people and showing them how to brace, Captain.",
+   "minutes": 1,
+   "sets": [
+    "cabin_set"
+   ],
+   "clears": [],
+   "result": "The cabin will be ready in five minutes.",
+   "reveals": []
+  },
+  {
+   "id": "check_wheels",
+   "label": "Check the wheels once more",
+   "to": "flight_engineer",
+   "repeat_back": "Checking the wheels again.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 3,
+   "sets": [],
+   "clears": [],
+   "result": "Same as before. The markers on the wings say both main wheels are down and locked.",
+   "reveals": [
+    "gear_down"
+   ]
+  },
+  {
+   "id": "landing_numbers",
+   "label": "Work out our landing weight for 15 more minutes of circling",
+   "to": "flight_engineer",
+   "repeat_back": "Working it out for 15 more minutes.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 2,
+   "sets": [],
+   "clears": [],
+   "result": "It’s done. But 15 minutes is really going to run us low on fuel.",
+   "reveals": [
+    "fuel_short"
+   ]
+  },
+  {
+   "id": "visit_cabin",
+   "label": "Go back and see how the cabin is doing",
+   "to": "flight_engineer",
+   "repeat_back": "On my way back there.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 4,
+   "sets": [],
+   "clears": [],
+   "result": "The passengers are calm. The cabin crew wants another two or three minutes.",
+   "reveals": []
+  },
+  {
+   "id": "keep_circling",
+   "label": "Stay in the circle",
+   "to": "approach",
+   "repeat_back": "Flight 173, continue as you are. Tell us when you want to land.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 0,
+   "sets": [],
+   "clears": [],
+   "result": "You’re still circling.",
+   "reveals": [
+    "waiting_on_you"
+   ]
+  },
+  {
+   "id": "open_crossfeed",
+   "label": "Share fuel between the tanks",
+   "to": "flight_engineer",
+   "repeat_back": "Opening the fuel valves.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 1,
+   "sets": [],
+   "clears": [],
+   "result": "The valves are open. It doesn’t add any fuel.",
+   "reveals": []
+  }
+ ],
+ "events": [
+  {
+   "id": "pump_lights",
+   "minute": 11,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "sets": [],
+   "clears": [],
+   "text": "Two lights start blinking on the fuel panel.",
+   "sound": "warning",
+   "final": false
+  },
+  {
+   "id": "company_call",
+   "minute": 16,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:inbound"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The company is on the radio, asking when you’ll land.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "away_again",
+   "minute": 23,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:inbound"
+    ]
+   },
+   "sets": [
+    "too_late"
+   ],
+   "clears": [],
+   "text": "The plane passes the city and turns south again, away from the runway.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "engine_four",
+   "minute": 28.6,
+   "since": null,
+   "when": {
+    "all": [
+     "flag:too_late"
+    ],
+    "any": [],
+    "none": []
+   },
+   "sets": [],
+   "clears": [],
+   "text": "An engine stops.",
+   "sound": "engine_out",
+   "final": false
+  },
+  {
+   "id": "engine_three",
+   "minute": 31,
+   "since": null,
+   "when": {
+    "all": [
+     "flag:too_late"
+    ],
+    "any": [],
+    "none": []
+   },
+   "sets": [],
+   "clears": [],
+   "text": "A second engine stops. Portland is still miles away.",
+   "sound": "engine_out",
+   "final": false
+  },
+  {
+   "id": "landed",
+   "minute": 0,
+   "since": {
+    "flag": "inbound",
+    "minutes": 9
+   },
+   "when": {
+    "all": [
+     "flag:inbound"
+    ],
+    "any": [],
+    "none": [
+     "flag:too_late"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The wheels touch the runway, and hold.",
+   "sound": "calm",
+   "final": true
+  },
+  {
+   "id": "down",
+   "minute": 37,
+   "since": null,
+   "when": {
+    "all": [
+     "flag:too_late"
+    ],
+    "any": [],
+    "none": []
+   },
+   "sets": [
+    "fuel_out"
+   ],
+   "clears": [],
+   "text": "The last engines stop. The plane comes down in the trees, six miles short of the runway.",
+   "sound": "engine_out",
+   "final": true
+  }
+ ],
+ "endings": [
+  {
+   "id": "landed_ready",
+   "title": "You land with fuel to spare",
+   "outcome": "averted",
+   "when": {
+    "all": [
+     "flag:inbound",
+     "flag:cabin_set"
+    ],
+    "any": [],
+    "none": [
+     "flag:too_late"
+    ]
+   },
+   "text": "The wheels held. You asked how long the fuel would last, and set a time. In the real event the wheels were down and locked too. Nobody set the fuel against the clock.",
+   "support": [
+    "gear_down",
+    "manual_ok",
+    "nobody_timed"
+   ]
+  },
+  {
+   "id": "landed_unready",
+   "title": "You land with the cabin half ready",
+   "outcome": "reduced",
+   "when": {
+    "all": [
+     "flag:inbound"
+    ],
+    "any": [],
+    "none": [
+     "flag:too_late"
+    ]
+   },
+   "text": "The plane is down safely, but the cabin crew didn’t know it was coming. Nobody had told them how long they had.",
+   "support": [
+    "gear_down",
+    "no_time_limit"
+   ]
+  },
+  {
+   "id": "real",
+   "title": "What really happened",
+   "outcome": "historical",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "text": "At about 6:15 p.m. the plane ran out of fuel and came down in a wooded part of Portland. Ten people died. The wheels had been down and locked. The crew’s fuel warnings were quiet, and the captain was busy with something else.",
+   "support": [
+    "fuel_short",
+    "gear_down",
+    "nobody_timed"
+   ]
+  }
+ ],
+ "history": [
+  {
+   "minute": 12.2,
+   "order": "landing_numbers"
+  },
+  {
+   "minute": 23.5,
+   "order": "visit_cabin"
+  }
+ ],
+ "liberties": [
+  "The plane’s path is simplified from the positions in the report.",
+  "How far you can go before it’s too late is our estimate. The report doesn’t give an exact moment.",
+  "Changing how pilots work together was one result of this crash."
+ ],
+ "warning_signs": [
+  {
+   "text": "A warning said once, quietly, and not repeated.",
+   "fact": "fuel_short"
+  },
+  {
+   "text": "Everyone working on one problem, and nobody watching the clock.",
+   "fact": "nobody_timed"
+  },
+  {
+   "text": "“Take your time” when time is what you’re short of.",
+   "fact": "no_time_limit"
+  },
+  {
+   "text": "New gauges that look like the old ones.",
+   "fact": "gauge_zeros"
+  }
+ ],
+ "scene": {
+  "view": "2d",
+  "theme": "air",
+  "backdrop": "portland",
+  "focus": {
+   "x": 28,
+   "y": 22,
+   "w": 52
+  },
+  "places": [
+   {
+    "id": "runway",
+    "label": "Portland airport",
+    "kind": "airport",
+    "x": 52.94,
+    "y": 34.92,
+    "size": 5,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "portland",
+    "label": "Portland",
+    "kind": "city",
+    "x": 49.44,
+    "y": 44.3,
+    "size": 10,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "vancouver",
+    "label": "Vancouver",
+    "kind": "city",
+    "x": 50.56,
+    "y": 28.45,
+    "size": 5,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "gresham",
+    "label": "Gresham",
+    "kind": "city",
+    "x": 62.78,
+    "y": 46.2,
+    "size": 4,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "oregon_city",
+    "label": "Oregon City",
+    "kind": "city",
+    "x": 52.78,
+    "y": 65.21,
+    "size": 3,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "estacada",
+    "label": "",
+    "kind": "city",
+    "x": 67.78,
+    "y": 72.82,
+    "size": 1.5,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "canby",
+    "label": "",
+    "kind": "city",
+    "x": 47.78,
+    "y": 76.62,
+    "size": 2,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "beaverton",
+    "label": "Beaverton",
+    "kind": "city",
+    "x": 41.67,
+    "y": 47.46,
+    "size": 4,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "wheel_lights",
+    "label": "Wheel lights",
+    "kind": "instrument",
+    "x": 0,
+    "y": 0,
+    "size": 3,
+    "lost": null,
+    "inspect": "The nose wheel light is green. The main wheel lights are dark.",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "fuel_panel",
+    "label": "Fuel panel",
+    "kind": "instrument",
+    "x": 0,
+    "y": 0,
+    "size": 3,
+    "lost": null,
+    "inspect": "Two new gauges that look the same. One counts in hundreds of pounds, the other in thousands.",
+    "reveals": [
+     "gauge_zeros"
+    ],
+    "basis": "confirmed"
+   }
+  ],
+  "links": [],
+  "movers": [
+   {
+    "id": "plane",
+    "label": "Flight 173",
+    "kind": "aircraft",
+    "path": [
+     {
+      "minute": 0,
+      "x": 58.33,
+      "y": 56.34
+     },
+     {
+      "minute": 4,
+      "x": 67.78,
+      "y": 69.01
+     },
+     {
+      "minute": 8,
+      "x": 55.56,
+      "y": 74.08
+     },
+     {
+      "minute": 11,
+      "x": 46.11,
+      "y": 67.75
+     },
+     {
+      "minute": 13,
+      "x": 51.67,
+      "y": 75.35
+     },
+     {
+      "minute": 17,
+      "x": 65.0,
+      "y": 61.41
+     },
+     {
+      "minute": 21,
+      "x": 62.78,
+      "y": 50.0
+     },
+     {
+      "minute": 24,
+      "x": 53.89,
+      "y": 46.2
+     },
+     {
+      "minute": 28.6,
+      "x": 43.89,
+      "y": 67.75
+     },
+     {
+      "minute": 31,
+      "x": 51.67,
+      "y": 71.55
+     },
+     {
+      "minute": 34,
+      "x": 59.44,
+      "y": 56.34
+     },
+     {
+      "minute": 37,
+      "x": 58.89,
+      "y": 43.41
+     }
+    ],
+    "alternatives": [
+     {
+      "when": {
+       "all": [
+        "flag:inbound"
+       ],
+       "any": [],
+       "none": [
+        "flag:too_late"
+       ]
+      },
+      "path": [
+       {
+        "minute": 0,
+        "x": 58.33,
+        "y": 56.34
+       },
+       {
+        "minute": 4,
+        "x": 67.78,
+        "y": 69.01
+       },
+       {
+        "minute": 8,
+        "x": 55.56,
+        "y": 74.08
+       },
+       {
+        "minute": 11,
+        "x": 46.11,
+        "y": 67.75
+       },
+       {
+        "minute": 13,
+        "x": 51.67,
+        "y": 75.35
+       },
+       {
+        "minute": 17,
+        "x": 65.0,
+        "y": 61.41
+       },
+       {
+        "minute": 21,
+        "x": 69.44,
+        "y": 47.46
+       },
+       {
+        "minute": 26,
+        "x": 65.0,
+        "y": 39.23
+       },
+       {
+        "minute": 32,
+        "x": 52.94,
+        "y": 34.92
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gauges": [
+   {
+    "id": "fuel",
+    "label": "Fuel",
+    "unit": "lb",
+    "min": 0,
+    "max": 8000,
+    "danger": {
+     "below": 3000,
+     "above": null
+    },
+    "keys": [
+     {
+      "minute": 0,
+      "value": 7300
+     },
+     {
+      "minute": 11,
+      "value": 5000
+     },
+     {
+      "minute": 24,
+      "value": 3000
+     },
+     {
+      "minute": 28.6,
+      "value": 1000
+     },
+     {
+      "minute": 37,
+      "value": 0
+     }
+    ],
+    "alternatives": [],
+    "inspect": "The needle is moving down, slowly.",
+    "reveals": [],
+    "basis": "confirmed"
+   }
+  ],
+  "hazard": {
+   "kind": "fuel",
+   "flag": "fuel_out"
+  }
+ },
+ "review": {
+  "status": "approved",
+  "note": "Written from the official report and checked against it with AI help. Not reviewed by a safety professional."
+ }
+}

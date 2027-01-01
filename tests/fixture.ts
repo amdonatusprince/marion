@@ -40,6 +40,7 @@ export const fixture = (): Scenario => ({
     { id: 'real', title: 'What really happened', outcome: 'historical', when: c(), text: 'The pipe lets go, as it did that day.', support: [] },
   ],
   history: [{ minute: 1, order: 'carry_on' }],
+  liberties: [],
   warning_signs: [{ text: 'A gauge that reads high and nobody mentions.', fact: 'gauge_high' }],
   scene: {
     view: '3d_site', time_of_day: 'day',

@@ -1,0 +1,986 @@
+{
+ "format": 1,
+ "id": "john_s_mccain",
+ "title": "USS John S. McCain",
+ "industry": "Defense",
+ "date": "August 21, 2017",
+ "place": "the bridge of a US Navy destroyer near Singapore",
+ "hook": "A warship, a crowded strait, and a helmsman with too much to do.",
+ "source": {
+  "title": "Collision between US Navy Destroyer John S McCain and Tanker Alnic MC",
+  "publisher": "National Transportation Safety Board",
+  "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAR1901.pdf",
+  "pages": 57,
+  "page_links": true
+ },
+ "seat": {
+  "job": "Commanding officer",
+  "brief": [
+   "You command a US Navy destroyer. It’s ten past five in the morning, still dark, and you’re crossing one of the busiest straits in the world.",
+   "You’re doing 18 knots and overtaking slower ships.",
+   "One helmsman is working both the steering and the throttles."
+  ],
+  "goal": "Bring the ship safely through the strait to Singapore."
+ },
+ "clock": {
+  "start": 310,
+  "length": 14.5,
+  "seconds_per_minute": 23
+ },
+ "facts": [
+  {
+   "id": "backup_mode",
+   "statement": "Steering is in backup manual mode.",
+   "page": 23,
+   "quote": "because the steering system was already in the backup manual mode",
+   "known_by": [
+    {
+     "crew": "ood",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "anyone_can_take",
+   "statement": "In backup manual mode, any other station can take over the steering without asking the helm.",
+   "page": 17,
+   "quote": "at any time that steering was in backup manual mode, a watchstander at any of the other stations could unilaterally take steering control.",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "button_returns",
+   "statement": "The red override button gives the steering straight back to the station where it’s pressed.",
+   "page": 16,
+   "quote": "When the button was pressed at the SCC helm or ASU station, steering control would immediately transfer to that station and the steering mode would simultaneously change to backup manual.",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "button_sends_aft",
+   "statement": "The red override button sends the steering to the back of the ship.",
+   "page": 23,
+   "quote": "he believed that this sent steering control to aft steering (an opinion shared by other bridge watchstanders interviewed by investigators).",
+   "known_by": [
+    {
+     "crew": "helmsman",
+     "basis": "confirmed"
+    },
+    {
+     "crew": "boatswain",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": true
+  },
+  {
+   "id": "cant_steer_here",
+   "statement": "Steering can’t be moved to the lee helm station.",
+   "page": 44,
+   "quote": "The lee helmsman stated that he did not know that steering control could be shifted to his station.",
+   "known_by": [
+    {
+     "crew": "lee_helmsman",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": true
+  },
+  {
+   "id": "no_sleep",
+   "statement": "The lee helmsman didn’t sleep at all last night.",
+   "page": 30,
+   "quote": "The lee helmsman did not sleep the night before the accident.",
+   "known_by": [
+    {
+     "crew": "lee_helmsman",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "new_console",
+   "statement": "The lee helmsman came from a ship without this console, and was signed off on it soon after arriving.",
+   "page": 44,
+   "quote": "Although the Antietam did not have the IBNS, the John S McCain CO qualified the crewmember as helmsman and lee helmsman shortly after he joined the destroyer.",
+   "known_by": [
+    {
+     "crew": "lee_helmsman",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "on_loan",
+   "statement": "The boatswain’s mate is on loan from another ship, and was approved for this job on the first day aboard.",
+   "page": 44,
+   "quote": "The BMOW was also temporarily assigned to the John S McCain from the Antietam. The CO qualified him as BMOW on the day he joined the destroyer, without any underway instruction.",
+   "known_by": [
+    {
+     "crew": "boatswain",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "new_sailor",
+   "statement": "The helmsman joined the Navy in February and this ship in May.",
+   "page": 28,
+   "quote": "The helmsman on watch at the time of the accident enlisted in the Navy in February 2017 and joined the John S McCain on May 27, 2017.",
+   "known_by": [
+    {
+     "crew": "helmsman",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "warn_rule",
+   "statement": "Your standing orders say that if steering is lost and a collision is possible, nearby ships must be warned by radio.",
+   "page": 24,
+   "quote": "The CO’s standing order for a steering casualty also directed the OOD to, “If risk of collision exists, inform those vessels via [VHF radio] that JSM has sustained a steering casualty.”",
+   "known_by": [
+    {
+     "crew": "ood",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "no_steps",
+   "statement": "The bridge manual has no steps for moving the throttles from one station to another.",
+   "page": 43,
+   "quote": "they did not contain steps for transferring control of thrust between bridge stations, there were no procedures for ganging and unganging throttles",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "unlinked",
+   "statement": "Moving the throttles one at a time unlinks them, so slowing one doesn’t slow the other.",
+   "page": 22,
+   "quote": "The throttles had been ganged prior to the transfer; however, during the process of transferring control of each shaft one at a time, the system automatically unganged the throttles.",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "traffic",
+   "statement": "At least five other ships are within three-quarters of a mile.",
+   "page": 38,
+   "quote": "the John S McCain was transiting the Singapore Strait TSS with no less than five other vessels within 0.75 miles of the destroyer, all making way at different speeds.",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "full_team",
+   "statement": "At 6:00 a.m. a full harbor team takes over, with a master helmsman and a safety officer for the helm.",
+   "page": 20,
+   "quote": "for the entry in to Singapore was set to begin at 0600. The sea and anchor detail included a master helmsman, a designated lee helmsman, and a helm safety officer.",
+   "known_by": [
+    {
+     "crew": "ood",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "warning_helps",
+   "statement": "A radio warning would give the tanker’s captain the information needed to keep clear.",
+   "page": 40,
+   "quote": "deprived the Alnic MC master of information needed to take action to avoid the collision",
+   "known_by": [],
+   "false_belief": false
+  }
+ ],
+ "crew": [
+  {
+   "id": "ood",
+   "job": "Officer of the deck",
+   "place": "Beside you on the bridge",
+   "manner": "Crisp and formal. Short of sleep.",
+   "voice": "Leda"
+  },
+  {
+   "id": "boatswain",
+   "job": "Boatswain’s mate",
+   "place": "At the control console",
+   "manner": "Direct and practical. Keen to help the helmsman.",
+   "voice": "Orus"
+  },
+  {
+   "id": "helmsman",
+   "job": "Helmsman",
+   "place": "At the wheel",
+   "manner": "Young, respectful, working hard to keep up.",
+   "voice": "Puck"
+  },
+  {
+   "id": "lee_helmsman",
+   "job": "Lee helmsman",
+   "place": "At the station beside the wheel",
+   "manner": "Quiet. Exhausted. Answers slowly.",
+   "voice": "Charon"
+  }
+ ],
+ "flags": [
+  "together",
+  "split",
+  "assisted",
+  "steering_lost",
+  "regained",
+  "warned",
+  "matched",
+  "collision"
+ ],
+ "orders": [
+  {
+   "id": "keep_together",
+   "label": "Keep steering and throttles at one station until 6:00",
+   "to": "boatswain",
+   "repeat_back": "Keeping them together until the harbor team takes over.",
+   "when": {
+    "all": [],
+    "any": [
+     "learned:no_sleep",
+     "learned:new_console",
+     "learned:on_loan",
+     "learned:no_steps",
+     "learned:unlinked"
+    ],
+    "none": [
+     "flag:steering_lost"
+    ]
+   },
+   "blocked": "The helmsman has their hands full, Captain. Is there a reason not to share the work?",
+   "minutes": 0.5,
+   "sets": [
+    "together"
+   ],
+   "clears": [],
+   "result": "Both stay at the helm. The harbor team will sort it out at six.",
+   "reveals": []
+  },
+  {
+   "id": "assisted_mode",
+   "label": "Switch steering to computer-assisted mode",
+   "to": "helmsman",
+   "repeat_back": "Switching steering to computer-assisted.",
+   "when": {
+    "all": [
+     "learned:anyone_can_take"
+    ],
+    "any": [],
+    "none": [
+     "flag:steering_lost"
+    ]
+   },
+   "blocked": "You asked for backup manual yourself, Captain. Should I really change it now?",
+   "minutes": 0.5,
+   "sets": [
+    "assisted"
+   ],
+   "clears": [],
+   "result": "Steering is in computer-assisted mode. Now both stations have to agree before it can move.",
+   "reveals": []
+  },
+  {
+   "id": "read_manual",
+   "label": "Look up backup manual mode in the technical manual",
+   "to": "ood",
+   "repeat_back": "Looking it up now.",
+   "when": {
+    "all": [
+     "learned:backup_mode"
+    ],
+    "any": [],
+    "none": []
+   },
+   "blocked": "Look up what exactly, Captain?",
+   "minutes": 2,
+   "sets": [],
+   "clears": [],
+   "result": "In backup manual, any station can take the steering without asking. The red button takes it straight back. And there are no steps in here for moving the throttles.",
+   "reveals": [
+    "anyone_can_take",
+    "button_returns",
+    "no_steps"
+   ]
+  },
+  {
+   "id": "press_button",
+   "label": "Press the red override button at the helm",
+   "to": "helmsman",
+   "repeat_back": "Pressing the red button at the helm.",
+   "when": {
+    "all": [
+     "learned:button_returns",
+     "flag:steering_lost"
+    ],
+    "any": [],
+    "none": []
+   },
+   "blocked": "The red button, Captain? Doesn’t that send the steering aft?",
+   "minutes": 0.3,
+   "sets": [
+    "regained"
+   ],
+   "clears": [],
+   "result": "“I have steering!” The wheel bites.",
+   "reveals": []
+  },
+  {
+   "id": "warn_ships",
+   "label": "Warn nearby ships by radio",
+   "to": "ood",
+   "repeat_back": "Warning all ships nearby.",
+   "when": {
+    "all": [
+     "learned:warn_rule",
+     "flag:steering_lost"
+    ],
+    "any": [],
+    "none": []
+   },
+   "blocked": "Warn them about what, Captain? I’d need a reason to call every ship in the strait.",
+   "minutes": 0.3,
+   "sets": [
+    "warned"
+   ],
+   "clears": [],
+   "result": "“All ships, this is a US Navy warship. We have lost steering.”",
+   "reveals": []
+  },
+  {
+   "id": "share_work",
+   "label": "Move the throttles to the lee helm",
+   "to": "boatswain",
+   "repeat_back": "Moving the throttles to the lee helm, one at a time.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:together"
+    ]
+   },
+   "blocked": "You told me to keep them together, Captain.",
+   "minutes": 1,
+   "sets": [
+    "split"
+   ],
+   "clears": [],
+   "result": "The first throttle has moved to the lee helm.",
+   "reveals": []
+  },
+  {
+   "id": "slow_down",
+   "label": "Slow the ship to 10 knots",
+   "to": "ood",
+   "repeat_back": "Slowing to 10 knots.",
+   "when": {
+    "all": [
+     "flag:steering_lost"
+    ],
+    "any": [],
+    "none": []
+   },
+   "blocked": "We have ships coming up behind us, Captain. I’d rather hold our speed.",
+   "minutes": 0.3,
+   "sets": [],
+   "clears": [],
+   "result": "Only one propeller slows down. The ship turns even harder.",
+   "reveals": [
+    "unlinked"
+   ]
+  },
+  {
+   "id": "switch_pumps",
+   "label": "Switch the steering pumps",
+   "to": "helmsman",
+   "repeat_back": "Switching pumps.",
+   "when": {
+    "all": [
+     "flag:steering_lost"
+    ],
+    "any": [],
+    "none": []
+   },
+   "blocked": "The pumps are fine, Captain. We have good steering.",
+   "minutes": 0.5,
+   "sets": [],
+   "clears": [],
+   "result": "The pumps won’t switch from here either.",
+   "reveals": []
+  }
+ ],
+ "events": [
+  {
+   "id": "tanker_near",
+   "minute": 3.5,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "sets": [],
+   "clears": [],
+   "text": "There’s a tanker ahead, to your left. You’re going twice as fast.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "relief",
+   "minute": 7,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "sets": [],
+   "clears": [],
+   "text": "A new helmsman takes the wheel, so the last one can eat breakfast.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "sharing",
+   "minute": 9.5,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:together",
+     "flag:split"
+    ]
+   },
+   "sets": [
+    "split"
+   ],
+   "clears": [],
+   "text": "The helmsman is falling behind. The boatswain’s mate starts moving the throttles to the next station.",
+   "sound": "warning",
+   "final": false
+  },
+  {
+   "id": "lost",
+   "minute": 11,
+   "since": null,
+   "when": {
+    "all": [
+     "flag:split"
+    ],
+    "any": [],
+    "none": [
+     "flag:together",
+     "flag:assisted"
+    ]
+   },
+   "sets": [
+    "steering_lost"
+   ],
+   "clears": [],
+   "text": "“Loss of steering!” The wheel does nothing. The ship starts to swing left, toward the tanker.",
+   "sound": "alarm",
+   "final": false
+  },
+  {
+   "id": "recovered",
+   "minute": 0,
+   "since": {
+    "flag": "regained",
+    "minutes": 0.6
+   },
+   "when": {
+    "all": [
+     "flag:regained"
+    ],
+    "any": [],
+    "none": []
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The ship swings back. The tanker slides past on your left.",
+   "sound": "calm",
+   "final": true
+  },
+  {
+   "id": "near_miss",
+   "minute": 13.9,
+   "since": null,
+   "when": {
+    "all": [
+     "flag:warned",
+     "flag:steering_lost"
+    ],
+    "any": [],
+    "none": [
+     "flag:regained"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The tanker heard you. It’s turning away, close enough to see its crew.",
+   "sound": "warning",
+   "final": true
+  },
+  {
+   "id": "passed",
+   "minute": 14,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:steering_lost"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The tanker slides past on your left. Nobody on the bridge says a word about it.",
+   "sound": "calm",
+   "final": true
+  },
+  {
+   "id": "hit",
+   "minute": 14,
+   "since": null,
+   "when": {
+    "all": [
+     "flag:steering_lost"
+    ],
+    "any": [],
+    "none": [
+     "flag:regained",
+     "flag:warned"
+    ]
+   },
+   "sets": [
+    "collision"
+   ],
+   "clears": [],
+   "text": "The tanker hits the left side of your ship, below the waterline.",
+   "sound": "impact",
+   "final": true
+  }
+ ],
+ "endings": [
+  {
+   "id": "held_course",
+   "title": "The ship holds its course",
+   "outcome": "averted",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:steering_lost"
+    ]
+   },
+   "text": "Nobody could take the steering by accident, so nobody did. In the real event it moved to the lee helm while the throttles were being shared, and no one on the bridge realized.",
+   "support": [
+    "anyone_can_take",
+    "full_team",
+    "no_steps"
+   ]
+  },
+  {
+   "id": "took_it_back",
+   "title": "You take the steering back",
+   "outcome": "averted",
+   "when": {
+    "all": [
+     "flag:regained"
+    ],
+    "any": [],
+    "none": []
+   },
+   "text": "The steering had never failed. It had moved to the next station. One button brought it back. In the real event people on the bridge thought that button would send it away.",
+   "support": [
+    "button_returns",
+    "button_sends_aft"
+   ]
+  },
+  {
+   "id": "warned_in_time",
+   "title": "The tanker gets out of the way",
+   "outcome": "reduced",
+   "when": {
+    "all": [
+     "flag:warned"
+    ],
+    "any": [],
+    "none": [
+     "flag:collision"
+    ]
+   },
+   "text": "You still don’t know why the steering went. But you told everyone. The safety board found that no warning was sent, and that one would have given the tanker’s captain the information needed to act.",
+   "support": [
+    "warning_helps",
+    "warn_rule"
+   ]
+  },
+  {
+   "id": "real",
+   "title": "What really happened",
+   "outcome": "historical",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "text": "At 5:24 a.m. the tanker struck the destroyer. Ten sailors died and 48 were injured. The steering was working the whole time, at a station where nobody knew they had it.",
+   "support": [
+    "cant_steer_here",
+    "button_sends_aft"
+   ]
+  }
+ ],
+ "history": [
+  {
+   "minute": 9.2,
+   "order": "share_work"
+  },
+  {
+   "minute": 11.6,
+   "order": "switch_pumps"
+  },
+  {
+   "minute": 12,
+   "order": "slow_down"
+  }
+ ],
+ "liberties": [
+  "In the real event the captain ordered the throttles moved. Here, the crew does it if you say nothing.",
+  "The ships’ paths are drawn from the speeds and headings in the report, and are approximate.",
+  "Other ships’ names and exact positions are left out."
+ ],
+ "warning_signs": [
+  {
+   "text": "Two people who disagree about what a button does.",
+   "fact": "button_sends_aft"
+  },
+  {
+   "text": "Changing who controls what, at the busiest moment.",
+   "fact": "traffic"
+  },
+  {
+   "text": "Someone signed off on equipment they haven’t used.",
+   "fact": "new_console"
+  },
+  {
+   "text": "Someone who hasn’t slept, in a job that matters.",
+   "fact": "no_sleep"
+  }
+ ],
+ "scene": {
+  "view": "2d",
+  "theme": "sea",
+  "backdrop": "singapore",
+  "focus": {
+   "x": 53.33,
+   "y": 34.57,
+   "w": 13.5
+  },
+  "places": [
+   {
+    "id": "helm",
+    "label": "The helm",
+    "kind": "instrument",
+    "x": 0,
+    "y": 0,
+    "size": 3,
+    "lost": null,
+    "inspect": "A wheel and a touch screen. It says “Backup manual”.",
+    "reveals": [
+     "backup_mode"
+    ],
+    "basis": "confirmed"
+   },
+   {
+    "id": "radar",
+    "label": "Radar",
+    "kind": "instrument",
+    "x": 0,
+    "y": 0,
+    "size": 3,
+    "lost": null,
+    "inspect": "Five ships are within three-quarters of a mile of you.",
+    "reveals": [
+     "traffic"
+    ],
+    "basis": "confirmed"
+   },
+   {
+    "id": "red_button",
+    "label": "Red button",
+    "kind": "instrument",
+    "x": 0,
+    "y": 0,
+    "size": 3,
+    "lost": null,
+    "inspect": "A big red button under a cover. “Emergency override to manual”.",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "lighthouse",
+    "label": "Horsburgh Lighthouse",
+    "kind": "land",
+    "x": 54.13,
+    "y": 60.67,
+    "size": 3,
+    "lost": null,
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   }
+  ],
+  "links": [],
+  "movers": [
+   {
+    "id": "destroyer",
+    "label": "Your ship",
+    "kind": "warship",
+    "path": [
+     {
+      "minute": 0,
+      "x": 65.712,
+      "y": 32.864
+     },
+     {
+      "minute": 11,
+      "x": 60.094,
+      "y": 40.406
+     },
+     {
+      "minute": 12,
+      "x": 59.606,
+      "y": 41.236
+     },
+     {
+      "minute": 13,
+      "x": 59.235,
+      "y": 42.148
+     },
+     {
+      "minute": 14,
+      "x": 58.933,
+      "y": 43.171
+     },
+     {
+      "minute": 16,
+      "x": 58.933,
+      "y": 43.171
+     }
+    ],
+    "alternatives": [
+     {
+      "when": {
+       "all": [
+        "flag:regained"
+       ],
+       "any": [],
+       "none": []
+      },
+      "path": [
+       {
+        "minute": 0,
+        "x": 65.712,
+        "y": 32.864
+       },
+       {
+        "minute": 11,
+        "x": 60.094,
+        "y": 40.406
+       },
+       {
+        "minute": 12,
+        "x": 59.606,
+        "y": 41.236
+       },
+       {
+        "minute": 14,
+        "x": 58.562,
+        "y": 42.463
+       },
+       {
+        "minute": 16,
+        "x": 57.541,
+        "y": 43.834
+       }
+      ]
+     },
+     {
+      "when": {
+       "all": [],
+       "any": [],
+       "none": [
+        "flag:steering_lost"
+       ]
+      },
+      "path": [
+       {
+        "minute": 0,
+        "x": 65.712,
+        "y": 32.864
+       },
+       {
+        "minute": 14,
+        "x": 58.562,
+        "y": 42.463
+       },
+       {
+        "minute": 16,
+        "x": 57.541,
+        "y": 43.834
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tanker",
+    "label": "Tanker",
+    "kind": "ship",
+    "path": [
+     {
+      "minute": 0,
+      "x": 62.707,
+      "y": 38.105
+     },
+     {
+      "minute": 14,
+      "x": 58.933,
+      "y": 43.171
+     },
+     {
+      "minute": 16,
+      "x": 58.394,
+      "y": 43.895
+     }
+    ],
+    "alternatives": [
+     {
+      "when": {
+       "all": [
+        "flag:warned"
+       ],
+       "any": [],
+       "none": []
+      },
+      "path": [
+       {
+        "minute": 0,
+        "x": 62.707,
+        "y": 38.105
+       },
+       {
+        "minute": 11.5,
+        "x": 59.60692857142857,
+        "y": 42.26635714285714
+       },
+       {
+        "minute": 14,
+        "x": 59.289,
+        "y": 44.238
+       },
+       {
+        "minute": 16,
+        "x": 58.939,
+        "y": 45.138
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ship_a",
+    "label": "Cargo ship",
+    "kind": "ship",
+    "path": [
+     {
+      "minute": 0,
+      "x": 61.422,
+      "y": 42.384
+     },
+     {
+      "minute": 16,
+      "x": 57.336,
+      "y": 47.869
+     }
+    ],
+    "alternatives": []
+   },
+   {
+    "id": "ship_b",
+    "label": "Cargo ship",
+    "kind": "ship",
+    "path": [
+     {
+      "minute": 0,
+      "x": 62.034,
+      "y": 35.529
+     },
+     {
+      "minute": 16,
+      "x": 56.586,
+      "y": 42.843
+     }
+    ],
+    "alternatives": []
+   },
+   {
+    "id": "ship_c",
+    "label": "Tanker",
+    "kind": "ship",
+    "path": [
+     {
+      "minute": 0,
+      "x": 63.438,
+      "y": 33.875
+     },
+     {
+      "minute": 16,
+      "x": 58.898,
+      "y": 39.97
+     }
+    ],
+    "alternatives": []
+   },
+   {
+    "id": "ship_d",
+    "label": "Cargo ship",
+    "kind": "ship",
+    "path": [
+     {
+      "minute": 0,
+      "x": 65.011,
+      "y": 37.798
+     },
+     {
+      "minute": 16,
+      "x": 60.017,
+      "y": 44.502
+     }
+    ],
+    "alternatives": []
+   }
+  ],
+  "gauges": [],
+  "hazard": {
+   "kind": "collision",
+   "flag": "collision"
+  }
+ },
+ "review": {
+  "status": "approved",
+  "note": "Written from the official report and checked against it with AI help. Not reviewed by a safety professional."
+ }
+}

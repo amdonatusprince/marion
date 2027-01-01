@@ -1,0 +1,1479 @@
+{
+ "format": 1,
+ "id": "deer_park",
+ "title": "Deer Park refinery",
+ "industry": "Oil and gas",
+ "date": "October 10, 2024",
+ "place": "a refinery in Deer Park, Texas",
+ "hook": "A crew is about to open a pipe they believe is empty.",
+ "source": {
+  "title": "Fatal Hydrogen Sulfide Release at PEMEX Deer Park Refinery",
+  "publisher": "U.S. Chemical Safety and Hazard Investigation Board",
+  "url": "https://www.csb.gov/assets/1/6/PEMEX_Investigation_Report_Final.pdf",
+  "pages": 72,
+  "page_links": true
+ },
+ "seat": {
+  "job": "Night shift operator",
+  "brief": [
+   "You took over this part of the refinery at 3:30 this afternoon.",
+   "ARU6 was shut down for maintenance. Steel plates called blinds were put in its pipes to seal them off. A contract crew has taken out 13 of the 15.",
+   "The next one is Blind 407, on a platform 25 feet up. The crew is there now, getting ready."
+  ],
+  "goal": "Get the last two blinds out so ARU6 can start up again."
+ },
+ "clock": {
+  "start": 966,
+  "length": 17.5,
+  "seconds_per_minute": 19
+ },
+ "facts": [
+  {
+   "id": "not_checked",
+   "statement": "Nobody has checked that the pipes at the last two blinds are empty. The day shift operator expected to be there when they were opened.",
+   "page": 20,
+   "quote": "the operator did not verify that the piping at the final two blind locations had been depressurized because he expected to be present later",
+   "known_by": [
+    {
+     "crew": "day_operator",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "call_first",
+   "statement": "The day shift operator told the foreman to call an operator before opening the gas pipes.",
+   "page": 47,
+   "quote": "he verbally told the Repcon foreman to alert an operator before opening the acid gas piping",
+   "known_by": [
+    {
+     "crew": "day_operator",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "twin_running",
+   "statement": "ARU7, the twin unit right beside ARU6, is running normally. Only ARU6 was shut down and emptied.",
+   "page": 13,
+   "quote": "ARU7 was operating normally after already having gone through the same maintenance activity the week before the ARU6 work",
+   "known_by": [
+    {
+     "crew": "day_operator",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "locks_not_used",
+   "statement": "Operators don’t put red flange locks on this unit, so a lock doesn’t show which flange to open.",
+   "page": 19,
+   "quote": "procedures did not require the use of flange-locking devices for the ARU6 blind installation activities",
+   "known_by": [
+    {
+     "crew": "day_operator",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "foreman_told",
+   "statement": "The foreman has been told that this unit is still partly running.",
+   "page": 53,
+   "quote": "the Repcon foreman acknowledged that PEMEX Deer Park had communicated the status of the Amine Unit to him",
+   "known_by": [
+    {
+     "crew": "foreman",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "first_time_only",
+   "statement": "An operator only had to be there for the first pipe this morning, and operations has said the crew can carry on.",
+   "page": 47,
+   "quote": "he believed the requirement for operator presence was only for the first break that morning and that the operators had given him verbal permission to proceed with the acid gas pipe opening.",
+   "known_by": [
+    {
+     "crew": "foreman",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": true
+  },
+  {
+   "id": "one_permit",
+   "statement": "One work permit covers all 15 blinds, including the last two, which are on toxic gas pipes.",
+   "page": 45,
+   "quote": "issued Repcon a broad permit to remove all 15 blinds from ARU6, even though the acid gas blinds presented unique hazards",
+   "known_by": [
+    {
+     "crew": "foreman",
+     "basis": "inferred"
+    },
+    {
+     "crew": "day_operator",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "all_empty",
+   "statement": "This whole unit is shut down and every pipe in it is empty.",
+   "page": 36,
+   "quote": "the boilermakers believed that they were in a shutdown turnaround unit, where all the equipment is depressurized and isolated from outside hazardous process energy.",
+   "known_by": [
+    {
+     "crew": "boilermakers",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": true
+  },
+  {
+   "id": "go_by_locks",
+   "statement": "The boilermakers find each blind by looking for its tag or an unlocked red lock. They don’t use the list.",
+   "page": 20,
+   "quote": "they looked for either the orange-and-blue blind tags or unlocked red flange-locking devices to locate the 15 blinds",
+   "known_by": [
+    {
+     "crew": "boilermakers",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "lock_no_tag",
+   "statement": "The flange in front of the boilermakers has an unlocked red lock on it. They can’t see a tag.",
+   "page": 21,
+   "quote": "stated to the CSB that they did not see the orange-and-blue Blind 407 tag",
+   "known_by": [
+    {
+     "crew": "boilermakers",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "monitors_off",
+   "statement": "The boilermakers have taken off their personal gas monitors and put them down on the platform.",
+   "page": 21,
+   "quote": "removed their personal hydrogen sulfide gas detectors and placed them on the platform nearby",
+   "known_by": [
+    {
+     "crew": "boilermakers",
+     "basis": "confirmed"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "first_day_here",
+   "statement": "None of these boilermakers has worked in this unit before.",
+   "page": 20,
+   "quote": "None of the Repcon day shift boilermakers working on October 10 had previously performed work in the Amine Unit.",
+   "known_by": [
+    {
+     "crew": "boilermakers",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "detectors_off",
+   "statement": "The fixed gas detectors in the Sulfur Unit are switched off for maintenance. Portable ones are covering.",
+   "page": 14,
+   "quote": "The Sulfur Unit’s permanent gas detectors were not operable on the day of the incident, however, due to planned maintenance related to the Sulfur Unit turnaround.",
+   "known_by": [
+    {
+     "crew": "safety_tech",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "many_people",
+   "statement": "Workers from at least ten companies are in the Sulfur Unit, about 250 feet away.",
+   "page": 14,
+   "quote": "contract workers from at least 10 different companies were performing various turnaround maintenance activities in the Sulfur Unit",
+   "known_by": [
+    {
+     "crew": "safety_tech",
+     "basis": "inferred"
+    }
+   ],
+   "false_belief": false
+  },
+  {
+   "id": "tag_on_railing",
+   "statement": "The tag for Blind 407 hangs on a railing above the pipe, not on the flange itself.",
+   "page": 19,
+   "quote": "operators hung the blind tag on the railing on the platform above the piping",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "no_labels",
+   "statement": "The two gas pipes look the same, stand five feet apart, and neither has a label.",
+   "page": 33,
+   "quote": "At the time of the incident, neither of the two identical acid gas piping systems in the Amine Unit were labeled, despite being separated by only 5 feet",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "live_gas",
+   "statement": "The ARU7 pipe is full of toxic hydrogen sulfide gas under pressure.",
+   "page": 21,
+   "quote": "contained approximately 90 percent hydrogen sulfide gas at a pressure of about 15 pounds per square inch gauge.",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "crew_not_told",
+   "statement": "Nobody has told the boilermakers that part of this unit is still running.",
+   "page": 53,
+   "quote": "even though this information was clearly communicated to the foreman, the boilermakers did not receive it",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "sketch_no_help",
+   "statement": "The crew’s sketch shows Blind 407 on a pipe that isn’t connected to anything, so it can’t be used to find it.",
+   "page": 27,
+   "quote": "the location of Blind 407 is shown to be on piping not connected to any other portion of the process",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "permit_would_help",
+   "statement": "A separate permit for the gas pipes would probably have put an operator on the platform to point out the right one.",
+   "page": 47,
+   "quote": "made it likely that a PEMEX Deer Park operator would have been present to positively identify Blind 407 on the ARU6 piping, preventing the incident",
+   "known_by": [],
+   "false_belief": false
+  },
+  {
+   "id": "monitors_would_warn",
+   "statement": "Without their gas monitors, the boilermakers can’t tell if gas is leaking.",
+   "page": 22,
+   "quote": "did not detect the hydrogen sulfide leak by either air monitoring or odor detection",
+   "known_by": [],
+   "false_belief": false
+  }
+ ],
+ "crew": [
+  {
+   "id": "boilermakers",
+   "job": "Boilermakers",
+   "place": "On the platform, 25 feet up, in breathing masks",
+   "manner": "Practical and blunt. Muffled by the mask, a little impatient.",
+   "voice": "Fenrir"
+  },
+  {
+   "id": "foreman",
+   "job": "Contract foreman",
+   "place": "On the ground below the platform",
+   "manner": "Brisk and confident. Wants the job finished.",
+   "voice": "Orus"
+  },
+  {
+   "id": "day_operator",
+   "job": "Day shift operator",
+   "place": "Off shift, on the phone",
+   "manner": "Tired and matter-of-fact. Glad to be done for the day.",
+   "voice": "Charon"
+  },
+  {
+   "id": "safety_tech",
+   "job": "Safety technician",
+   "place": "Sulfur Unit, about 250 feet away",
+   "manner": "Careful and alert. Precise about equipment.",
+   "voice": "Kore"
+  }
+ ],
+ "flags": [
+  "held",
+  "identified",
+  "permit_split",
+  "monitors_on",
+  "sulfur_clear",
+  "bolts_turning",
+  "crew_out",
+  "gas_release"
+ ],
+ "orders": [
+  {
+   "id": "point_out",
+   "label": "Wait for me to come up and point out Blind 407",
+   "to": "boilermakers",
+   "repeat_back": "Waiting for you to point out Blind 407. Nobody touches a bolt.",
+   "when": {
+    "all": [],
+    "any": [
+     "learned:not_checked",
+     "learned:call_first",
+     "learned:twin_running",
+     "learned:locks_not_used",
+     "learned:go_by_locks",
+     "learned:lock_no_tag"
+    ],
+    "none": []
+   },
+   "blocked": "We’re on air and ready to go. What’s the hold-up?",
+   "minutes": 3,
+   "sets": [
+    "identified"
+   ],
+   "clears": [],
+   "result": "You climb up. The tag for Blind 407 is on the railing, and it belongs to the right-hand pipe. The crew was about to open the left one. That’s ARU7, and it’s full of toxic gas.",
+   "reveals": [
+    "tag_on_railing",
+    "live_gas"
+   ]
+  },
+  {
+   "id": "hold",
+   "label": "Stop work on the last two blinds",
+   "to": "foreman",
+   "repeat_back": "Stopping work on the last two blinds.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 0.5,
+   "sets": [
+    "held"
+   ],
+   "clears": [],
+   "result": "They’ve put their tools down. They want to know why.",
+   "reveals": []
+  },
+  {
+   "id": "new_permit",
+   "label": "Write a separate permit for the gas pipes",
+   "to": "foreman",
+   "repeat_back": "Separate permit for the two gas pipes, with a new walk-through.",
+   "when": {
+    "all": [],
+    "any": [
+     "learned:one_permit",
+     "learned:first_time_only",
+     "learned:call_first"
+    ],
+    "none": []
+   },
+   "blocked": "We have a signed permit for all fifteen. What’s the problem with it?",
+   "minutes": 4,
+   "sets": [
+    "permit_split"
+   ],
+   "clears": [],
+   "result": "The crew comes down. A new permit means a new walk-through, with an operator on the platform.",
+   "reveals": []
+  },
+  {
+   "id": "monitors",
+   "label": "Put your gas monitors back on",
+   "to": "boilermakers",
+   "repeat_back": "Gas monitors going back on.",
+   "when": {
+    "all": [
+     "learned:monitors_off"
+    ],
+    "any": [],
+    "none": []
+   },
+   "blocked": "We’re on supplied air. What do you need us to do?",
+   "minutes": 1,
+   "sets": [
+    "monitors_on"
+   ],
+   "clears": [],
+   "result": "Both monitors are clipped on and reading zero.",
+   "reveals": []
+  },
+  {
+   "id": "clear_sulfur",
+   "label": "Move everyone in the Sulfur Unit upwind",
+   "to": "safety_tech",
+   "repeat_back": "Moving the Sulfur Unit crews upwind.",
+   "when": {
+    "all": [],
+    "any": [
+     "learned:detectors_off",
+     "learned:many_people"
+    ],
+    "none": []
+   },
+   "blocked": "That’s a lot of people to move. What’s the reason?",
+   "minutes": 5,
+   "sets": [
+    "sulfur_clear"
+   ],
+   "clears": [],
+   "result": "The Sulfur Unit crews are walking out, upwind.",
+   "reveals": []
+  },
+  {
+   "id": "use_list",
+   "label": "Have the crew work from the blind list",
+   "to": "foreman",
+   "repeat_back": "They’ll check it against the list.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 1,
+   "sets": [],
+   "clears": [],
+   "result": "The foreman holds up the sketch. It shows Blind 407 on a pipe that isn’t connected to anything.",
+   "reveals": [
+    "sketch_no_help"
+   ]
+  },
+  {
+   "id": "spare_air",
+   "label": "Send up spare breathing air",
+   "to": "safety_tech",
+   "repeat_back": "Two spare bottles going up.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 3,
+   "sets": [],
+   "clears": [],
+   "result": "Two spare air bottles are at the foot of the ladder.",
+   "reveals": []
+  },
+  {
+   "id": "carry_on",
+   "label": "Carry on with the job",
+   "to": "foreman",
+   "repeat_back": "Carrying on.",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "blocked": "",
+   "minutes": 0,
+   "sets": [],
+   "clears": [
+    "held"
+   ],
+   "result": "The crew carries on.",
+   "reveals": []
+  }
+ ],
+ "events": [
+  {
+   "id": "bottle_watch",
+   "minute": 3,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:held",
+     "flag:identified",
+     "flag:permit_split"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The foreman is back with someone to mind the air bottles. The crew on the platform hooks up to the hoses.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "other_pair",
+   "minute": 7,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The other two boilermakers start on a blind in another part of the unit.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "resume",
+   "minute": 0,
+   "since": {
+    "flag": "held",
+    "minutes": 3
+   },
+   "when": {
+    "all": [
+     "flag:held"
+    ],
+    "any": [],
+    "none": [
+     "learned:not_checked",
+     "learned:call_first",
+     "learned:twin_running",
+     "learned:locks_not_used",
+     "learned:go_by_locks",
+     "learned:lock_no_tag",
+     "learned:one_permit",
+     "learned:first_time_only"
+    ]
+   },
+   "sets": [],
+   "clears": [
+    "held"
+   ],
+   "text": "Nobody has given a reason for the stop. ARU6 is due back in service, so the foreman sends the crew back to work.",
+   "sound": "radio",
+   "final": false
+  },
+  {
+   "id": "first_bolt",
+   "minute": 12.5,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:identified",
+     "flag:permit_split",
+     "flag:held"
+    ]
+   },
+   "sets": [
+    "bolts_turning"
+   ],
+   "clears": [],
+   "text": "On the platform, a wrench bites on the first bolt.",
+   "sound": "warning",
+   "final": false
+  },
+  {
+   "id": "crew_alarm",
+   "minute": 14.8,
+   "since": null,
+   "when": {
+    "all": [
+     "flag:bolts_turning",
+     "flag:monitors_on"
+    ],
+    "any": [],
+    "none": [
+     "flag:identified",
+     "flag:permit_split",
+     "flag:held"
+    ]
+   },
+   "sets": [
+    "crew_out"
+   ],
+   "clears": [],
+   "text": "Both gas monitors on the platform go off. The boilermakers drop their tools and run for the ladder.",
+   "sound": "alarm",
+   "final": false
+  },
+  {
+   "id": "sulfur_alarm",
+   "minute": 16,
+   "since": null,
+   "when": {
+    "all": [
+     "flag:bolts_turning"
+    ],
+    "any": [],
+    "none": [
+     "flag:identified",
+     "flag:permit_split",
+     "flag:held"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "Gas monitors go off in the Sulfur Unit. The safety technician is calling for an operator.",
+   "sound": "alarm",
+   "final": false
+  },
+  {
+   "id": "release",
+   "minute": 17,
+   "since": null,
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:identified",
+     "flag:permit_split",
+     "flag:held"
+    ]
+   },
+   "sets": [
+    "gas_release"
+   ],
+   "clears": [],
+   "text": "The flange bursts open. Toxic gas pours out.",
+   "sound": "hiss",
+   "final": true
+  },
+  {
+   "id": "right_one",
+   "minute": 0,
+   "since": {
+    "flag": "identified",
+    "minutes": 1.2
+   },
+   "when": {
+    "all": [
+     "flag:identified"
+    ],
+    "any": [],
+    "none": [
+     "flag:gas_release"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "The crew moves five feet to the right. The bolts come off. No gas.",
+   "sound": "calm",
+   "final": true
+  },
+  {
+   "id": "permit_done",
+   "minute": 0,
+   "since": {
+    "flag": "permit_split",
+    "minutes": 1.2
+   },
+   "when": {
+    "all": [
+     "flag:permit_split"
+    ],
+    "any": [],
+    "none": [
+     "flag:gas_release"
+    ]
+   },
+   "sets": [],
+   "clears": [],
+   "text": "Nobody will open anything until an operator is standing there.",
+   "sound": "calm",
+   "final": true
+  }
+ ],
+ "endings": [
+  {
+   "id": "right_pipe",
+   "title": "The right pipe is opened",
+   "outcome": "averted",
+   "when": {
+    "all": [
+     "flag:identified"
+    ],
+    "any": [],
+    "none": [
+     "flag:gas_release"
+    ]
+   },
+   "text": "You went up and pointed to the right pipe. The crew had been one wrench turn from a live gas line. The investigators concluded that an operator on the platform to identify the blind would probably have prevented this.",
+   "support": [
+    "permit_would_help",
+    "not_checked",
+    "live_gas"
+   ]
+  },
+  {
+   "id": "new_permit_end",
+   "title": "The job starts again, properly",
+   "outcome": "averted",
+   "when": {
+    "all": [
+     "flag:permit_split"
+    ],
+    "any": [],
+    "none": [
+     "flag:gas_release"
+    ]
+   },
+   "text": "You split the gas pipes off from the other thirteen. That forces a new walk-through with an operator present, which the investigators said would probably have prevented this.",
+   "support": [
+    "permit_would_help",
+    "one_permit"
+   ]
+  },
+  {
+   "id": "on_hold",
+   "title": "The job waits",
+   "outcome": "reduced",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": [
+     "flag:gas_release"
+    ]
+   },
+   "text": "Nobody was hurt today. But nobody has found out which pipe is which, and the next shift inherits the same two pipes.",
+   "support": [
+    "not_checked",
+    "no_labels"
+   ]
+  },
+  {
+   "id": "alarm_in_time",
+   "title": "The alarm gives them a start",
+   "outcome": "reduced",
+   "when": {
+    "all": [
+     "flag:crew_out"
+    ],
+    "any": [],
+    "none": []
+   },
+   "text": "The live pipe was opened, and the gas came out. But the monitors went off while it was still a leak, and the boilermakers ran. In the real event they weren’t wearing them, and kept loosening bolts.",
+   "support": [
+    "monitors_would_warn",
+    "monitors_off"
+   ]
+  },
+  {
+   "id": "fewer_people",
+   "title": "Fewer people in the gas",
+   "outcome": "reduced",
+   "when": {
+    "all": [
+     "flag:sulfur_clear"
+    ],
+    "any": [],
+    "none": []
+   },
+   "text": "The live pipe was opened. The gas drifted into the Sulfur Unit, where the crews had already left. In the real event one worker died there. The two on the platform had no warning.",
+   "support": [
+    "many_people",
+    "detectors_off"
+   ]
+  },
+  {
+   "id": "real",
+   "title": "What really happened",
+   "outcome": "historical",
+   "when": {
+    "all": [],
+    "any": [],
+    "none": []
+   },
+   "text": "At 4:23 p.m. the crew opened the live pipe. Two workers died, one near the ladder and one in the Sulfur Unit. Thirteen others were taken to be checked. The right pipe was five feet away.",
+   "support": [
+    "no_labels",
+    "tag_on_railing",
+    "crew_not_told"
+   ]
+  }
+ ],
+ "history": [
+  {
+   "minute": 1,
+   "order": "carry_on"
+  }
+ ],
+ "liberties": [
+  "The day shift operator had left the refinery. Nobody phoned. Here, you can.",
+  "What the night shift operator was doing isn’t described in the report. Your part is imagined. Theirs isn’t.",
+  "Hydrogen sulfide can’t be seen. The color shows where it goes, roughly.",
+  "Only the distances in the report are exact. The rest of the site is laid out so it reads clearly."
+ ],
+ "warning_signs": [
+  {
+   "text": "Two things that look the same, and no label on either.",
+   "fact": "no_labels"
+  },
+  {
+   "text": "A tag that isn’t on the thing it names.",
+   "fact": "tag_on_railing"
+  },
+  {
+   "text": "One permit for jobs with different dangers.",
+   "fact": "one_permit"
+  },
+  {
+   "text": "“Someone must have checked it.” Ask who.",
+   "fact": "not_checked"
+  }
+ ],
+ "scene": {
+  "view": "3d_site",
+  "time_of_day": "day",
+  "objects": [
+   {
+    "id": "platform",
+    "part": "platform",
+    "label": "Platform",
+    "x": 1.2,
+    "y": 6.5,
+    "z": -0.6,
+    "w": 12,
+    "h": 0.25,
+    "d": 5.2,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "left_flange",
+    "part": "flange",
+    "label": "Left flange",
+    "x": -0.76,
+    "y": 7.62,
+    "z": 0.9,
+    "w": 0.75,
+    "h": 0.75,
+    "d": 0.45,
+    "page": 21,
+    "quote": "The two Repcon boilermakers at the Blind 407 location encountered two identical piping segments 5 feet apart.",
+    "inspect": "Two pipes, side by side, exactly alike. Neither one has a label.",
+    "reveals": [
+     "no_labels"
+    ],
+    "basis": "confirmed"
+   },
+   {
+    "id": "right_flange",
+    "part": "flange",
+    "label": "Right flange",
+    "x": 0.76,
+    "y": 7.62,
+    "z": 0.9,
+    "w": 0.75,
+    "h": 0.75,
+    "d": 0.45,
+    "page": 20,
+    "quote": "labeled Blind 407 (Figure 8), was located on the acid gas piping approximately 25 feet above the ground",
+    "inspect": "The same pipe, the same bolts, the same paint as the one beside it.",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "red_lock",
+    "part": "lock",
+    "label": "Red lock",
+    "x": -0.76,
+    "y": 7.05,
+    "z": 1.35,
+    "w": 0.28,
+    "h": 0.34,
+    "d": 0.14,
+    "page": 0,
+    "quote": "",
+    "inspect": "A red flange lock, hanging open.",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "tag",
+    "part": "tag",
+    "label": "Something on the railing",
+    "x": 0.95,
+    "y": 8.1,
+    "z": -3.12,
+    "w": 0.34,
+    "h": 0.5,
+    "d": 0.03,
+    "page": 19,
+    "quote": "operators hung the blind tag on the railing on the platform above the piping",
+    "inspect": "An orange and blue tag, tied to the railing behind the crew. It reads “Blind 407”.",
+    "reveals": [
+     "tag_on_railing"
+    ],
+    "basis": "confirmed"
+   },
+   {
+    "id": "ladder",
+    "part": "ladder",
+    "label": "Ladder",
+    "x": 7.9,
+    "y": 0,
+    "z": -0.6,
+    "w": 0.7,
+    "h": 7.6,
+    "d": 0.5,
+    "page": 22,
+    "quote": "proceeded down a ladder located approximately 30 feet away from the release point",
+    "inspect": "",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "aru7_rack",
+    "part": "pipe_rack",
+    "label": "Pipe rack",
+    "x": -5.4,
+    "y": 0,
+    "z": 6.6,
+    "w": 2.6,
+    "h": 6.1,
+    "d": 16,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "aru6_rack",
+    "part": "pipe_rack",
+    "label": "Pipe rack",
+    "x": 6.6,
+    "y": 0,
+    "z": 6.6,
+    "w": 2.6,
+    "h": 6.1,
+    "d": 16,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "aru7_column",
+    "part": "column",
+    "label": "ARU7",
+    "x": -9.5,
+    "y": 0,
+    "z": -8,
+    "w": 3.0,
+    "h": 22,
+    "d": 3.0,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "aru6_column",
+    "part": "column",
+    "label": "ARU6",
+    "x": 9.5,
+    "y": 0,
+    "z": -10,
+    "w": 3.0,
+    "h": 22,
+    "d": 3.0,
+    "page": 0,
+    "quote": "",
+    "inspect": "Shut down for maintenance. Nothing is moving.",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "aru7_drum",
+    "part": "vessel",
+    "label": "ARU7 drum",
+    "x": -16,
+    "y": 0,
+    "z": 1,
+    "w": 9,
+    "h": 3.4,
+    "d": 3.2,
+    "page": 0,
+    "quote": "",
+    "inspect": "The metal hums. Something is flowing inside.",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "aru6_drum",
+    "part": "vessel",
+    "label": "ARU6 drum",
+    "x": 17.5,
+    "y": 0,
+    "z": 0,
+    "w": 9,
+    "h": 3.4,
+    "d": 3.2,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "exchanger_a",
+    "part": "exchanger",
+    "label": "Heat exchanger",
+    "x": -16,
+    "y": 0,
+    "z": -15,
+    "w": 8,
+    "h": 2.2,
+    "d": 1.9,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "exchanger_b",
+    "part": "exchanger",
+    "label": "Heat exchanger",
+    "x": 17,
+    "y": 0,
+    "z": -16,
+    "w": 8,
+    "h": 2.2,
+    "d": 1.9,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "pump_a",
+    "part": "pump",
+    "label": "Pump",
+    "x": -9,
+    "y": 0,
+    "z": 14,
+    "w": 2.2,
+    "h": 1.3,
+    "d": 1.1,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "pump_b",
+    "part": "pump",
+    "label": "Pump",
+    "x": 12,
+    "y": 0,
+    "z": 14,
+    "w": 2.2,
+    "h": 1.3,
+    "d": 1.1,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "valve_a",
+    "part": "valve",
+    "label": "Valve",
+    "x": 1.1,
+    "y": 0,
+    "z": 9.8,
+    "w": 0.7,
+    "h": 1.5,
+    "d": 0.7,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "air_cart",
+    "part": "vehicle",
+    "label": "Air bottles",
+    "x": 4.2,
+    "y": 0,
+    "z": -5.6,
+    "w": 3.4,
+    "h": 1.9,
+    "d": 1.8,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "boilermaker_one",
+    "part": "crew_marker",
+    "label": "Boilermaker",
+    "x": -1.9,
+    "y": 6.75,
+    "z": -0.3,
+    "w": 0.6,
+    "h": 1.8,
+    "d": 0.6,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "boilermaker_two",
+    "part": "crew_marker",
+    "label": "Boilermaker",
+    "x": 0.1,
+    "y": 6.75,
+    "z": -0.9,
+    "w": 0.6,
+    "h": 1.8,
+    "d": 0.6,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "foreman_marker",
+    "part": "crew_marker",
+    "label": "Foreman",
+    "x": 5.9,
+    "y": 0,
+    "z": -8.2,
+    "w": 0.6,
+    "h": 1.8,
+    "d": 0.6,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "control_room",
+    "part": "control_room",
+    "label": "Control room",
+    "x": 31,
+    "y": 0,
+    "z": -27,
+    "w": 13,
+    "h": 4.6,
+    "d": 9,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "assembly",
+    "part": "assembly_point",
+    "label": "Assembly point",
+    "x": 22,
+    "y": 0,
+    "z": -33,
+    "w": 6,
+    "h": 0.1,
+    "d": 5,
+    "page": 24,
+    "quote": "The contractors began evacuating to the primary assembly point, which was located upwind toward the direction",
+    "inspect": "",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "sulfur_reactor",
+    "part": "reactor",
+    "label": "Sulfur Unit",
+    "x": -36,
+    "y": 0,
+    "z": 34,
+    "w": 5.5,
+    "h": 13,
+    "d": 5.5,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "sulfur_drum",
+    "part": "vessel",
+    "label": "Sulfur Unit drum",
+    "x": -45,
+    "y": 0,
+    "z": 26,
+    "w": 9,
+    "h": 3.6,
+    "d": 3.4,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "sulfur_column",
+    "part": "column",
+    "label": "Sulfur Unit column",
+    "x": -44,
+    "y": 0,
+    "z": 42,
+    "w": 2.8,
+    "h": 19,
+    "d": 2.8,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "portable_monitor",
+    "part": "gas_detector",
+    "label": "Portable gas monitor",
+    "x": -21.55,
+    "y": 0,
+    "z": 21.55,
+    "w": 0.6,
+    "h": 1.5,
+    "d": 0.6,
+    "page": 22,
+    "quote": "Approximately 100 feet away, at 4:22 p.m., portable gas monitors in the Sulfur Unit detected a hydrogen sulfide",
+    "inspect": "A yellow box on a stand. The screen reads zero.",
+    "reveals": [],
+    "basis": "confirmed"
+   },
+   {
+    "id": "fixed_detector",
+    "part": "gas_detector",
+    "label": "Fixed gas detector",
+    "x": -29,
+    "y": 0,
+    "z": 31,
+    "w": 0.5,
+    "h": 2.6,
+    "d": 0.5,
+    "page": 14,
+    "quote": "The Sulfur Unit’s permanent gas detectors were not operable on the day of the incident",
+    "inspect": "The light on the gas detector is dark. A card says it’s out for maintenance.",
+    "reveals": [
+     "detectors_off"
+    ],
+    "basis": "confirmed"
+   },
+   {
+    "id": "horn",
+    "part": "alarm_horn",
+    "label": "Alarm horn",
+    "x": -31.5,
+    "y": 0,
+    "z": 26.5,
+    "w": 0.5,
+    "h": 4.2,
+    "d": 0.5,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "sulfur_worker_a",
+    "part": "crew_marker",
+    "label": "Sulfur Unit worker",
+    "x": -40,
+    "y": 0,
+    "z": 35.5,
+    "w": 0.6,
+    "h": 1.8,
+    "d": 0.6,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "sulfur_worker_b",
+    "part": "crew_marker",
+    "label": "Sulfur Unit worker",
+    "x": -38.5,
+    "y": 0,
+    "z": 28.5,
+    "w": 0.6,
+    "h": 1.8,
+    "d": 0.6,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "sulfur_worker_c",
+    "part": "crew_marker",
+    "label": "Sulfur Unit worker",
+    "x": -33,
+    "y": 0,
+    "z": 38.5,
+    "w": 0.6,
+    "h": 1.8,
+    "d": 0.6,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "safety_marker",
+    "part": "crew_marker",
+    "label": "Safety technician",
+    "x": -25.5,
+    "y": 0,
+    "z": 24.5,
+    "w": 0.6,
+    "h": 1.8,
+    "d": 0.6,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "tank_a",
+    "part": "tank",
+    "label": "Storage tank",
+    "x": -40,
+    "y": 0,
+    "z": -34,
+    "w": 17,
+    "h": 11,
+    "d": 17,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "tank_b",
+    "part": "tank",
+    "label": "Storage tank",
+    "x": 42,
+    "y": 0,
+    "z": 26,
+    "w": 15,
+    "h": 10,
+    "d": 15,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "stack",
+    "part": "vent_stack",
+    "label": "Flare stack",
+    "x": 46,
+    "y": 0,
+    "z": -52,
+    "w": 2,
+    "h": 42,
+    "d": 2,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "barrier_a",
+    "part": "barrier",
+    "label": "Barrier",
+    "x": -14,
+    "y": 0,
+    "z": 22.5,
+    "w": 5,
+    "h": 1.1,
+    "d": 0.4,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   },
+   {
+    "id": "truck",
+    "part": "vehicle",
+    "label": "Pickup",
+    "x": 24,
+    "y": 0,
+    "z": -17.5,
+    "w": 5,
+    "h": 1.9,
+    "d": 2.1,
+    "page": 0,
+    "quote": "",
+    "inspect": "",
+    "reveals": [],
+    "basis": "inferred"
+   }
+  ],
+  "connections": [
+   {
+    "from": "aru7_drum",
+    "to": "aru7_column",
+    "kind": "pipe"
+   },
+   {
+    "from": "aru6_drum",
+    "to": "aru6_column",
+    "kind": "pipe"
+   },
+   {
+    "from": "exchanger_a",
+    "to": "aru7_column",
+    "kind": "pipe"
+   },
+   {
+    "from": "exchanger_b",
+    "to": "aru6_column",
+    "kind": "pipe"
+   },
+   {
+    "from": "sulfur_drum",
+    "to": "sulfur_reactor",
+    "kind": "pipe"
+   }
+  ],
+  "hazard": {
+   "kind": "gas",
+   "source": "left_flange",
+   "flag": "gas_release",
+   "direction_deg": 225,
+   "reach_m": 76.2
+  }
+ },
+ "review": {
+  "status": "approved",
+  "note": "Written from the official report and checked against it with AI help. Not reviewed by a safety professional."
+ }
+}
