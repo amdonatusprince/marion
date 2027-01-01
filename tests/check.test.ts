@@ -31,6 +31,7 @@ describe('scenario checks', () => {
     ['a history that ends well', (s) => (s.events[1].when.none = ['flag:isolated', 'flag:held'], s.events[1].minute = 10, s.events[1].when.all = ['flag:held']), 'real outcome'],
     ['a disaster nobody can prevent', (s) => (s.orders[0].minutes = 30), 'no set of up to three orders'],
     ['a win without asking anything', (s) => (s.orders[0].when.all = []), 'without finding anything out'],
+    ['a win by clicking, with nobody asked', (s) => (s.scene.objects[2].reveals = ['pump_running']), 'without talking to anyone'],
     ['an ending nobody can reach', (s) => (s.endings[1].when.all = ['flag:over']), 'never reached'],
     ['a crew member with nothing to say', (s) => s.facts.forEach((f: any) => (f.known_by = f.known_by.filter((k: any) => k.crew !== 'operator'))), 'knows nothing'],
     ['broken data', (s) => delete s.clock.length, 'clock.length'],

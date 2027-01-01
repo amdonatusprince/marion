@@ -172,16 +172,21 @@ export function playChecks(s: Scenario, runs = 1500): PlayReport {
     return seq.map((order) => { const entry = { minute: at, order }; at += minutes.get(order)! + 0.1; return entry; });
   };
   let winning: string[] = [];
-  const blind: Scenario = { ...s, orders: s.orders.map((o) => ({ ...o, reveals: [] })) };
-  let cheap: string[] = [];
+  const mute: Scenario = { ...s, orders: s.orders.map((o) => ({ ...o, reveals: [] })) };
+  let blind: string[] = [];
+  let silent: string[] = [];
+  /** The player has clicked everything there is to click, and asked nobody anything. */
+  const lookOnly = (w: World) => { for (const o of inspectables(s)) for (const f of o.reveals) w.learned[f] = { minute: 0, from: 'you' }; };
   for (const seq of sequences) {
     const plan = timed(seq);
     if (!winning.length && outcome(count(playOut(s, plan, knowEverything(s)))) === 'averted') winning = seq;
-    if (!cheap.length && outcome(playOut(blind, plan)) === 'averted') cheap = seq;
-    if (winning.length && cheap.length) break;
+    if (!blind.length && outcome(playOut(mute, plan)) === 'averted') blind = seq;
+    if (!silent.length && outcome(playOut(mute, plan, lookOnly)) === 'averted') silent = seq;
+    if (winning.length && blind.length && silent.length) break;
   }
   if (!winning.length) problems.push({ where: 'endings', what: 'no set of up to three orders can prevent the disaster, even when the player knows everything' });
-  if (cheap.length) problems.push({ where: 'orders', what: `the disaster can be prevented without finding anything out: ${cheap.join(', then ')}` });
+  if (blind.length) problems.push({ where: 'orders', what: `the disaster can be prevented without finding anything out: ${blind.join(', then ')}` });
+  else if (silent.length) problems.push({ where: 'scene', what: `the disaster can be prevented without talking to anyone. Inspecting the scene reveals everything needed for: ${silent.join(', then ')}. Let a crew member hold at least one of those facts instead` });
 
   const roll = dice(7);
   for (let i = 0; i < runs; i++) {
