@@ -13,7 +13,8 @@
     "start": "NODE_ENV=production tsx server/main.ts",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:browser": "playwright test",
+    "evals": "tsx evals/crew.ts && tsx evals/memory.ts && tsx evals/debrief.ts",
     "scenarios": "tsx server/forge/cli.ts"
   },
   "dependencies": {
