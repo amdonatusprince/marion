@@ -19,7 +19,7 @@ function spread(list: { x: number; y: number }[]) {
 }
 
 /** What both kinds of scene can do, so the game treats them alike. */
-type View = { bare?: boolean; resting: boolean; beside?: (left: number, below: number) => void; cover: (px: number) => void; update(world: World): void; focus(name: string, seconds?: number): void; dispose(): void; onFrame: ((place: (id: string) => { x: number; y: number; seen: boolean } | null) => void) | null };
+type View = { bare?: boolean; resting: boolean; beside: (words: { w: number; h: number; wide: boolean }) => void; cover: (px: number) => void; update(world: World): void; focus(name: string, seconds?: number): void; dispose(): void; onFrame: ((place: (id: string) => { x: number; y: number; seen: boolean } | null) => void) | null };
 /** The parts of a play-through a scene needs. The home page has them too, without a player. */
 type Show = Pick<Run, 'world' | 'now' | 'phase' | 'subscribe'>;
 type Props = { s: Scenario; run: Show | null; looked: Set<string>; onLook: (id: string) => void; onCrew: (id: string) => void; focus: string; markers: boolean; rest?: boolean };
@@ -54,8 +54,8 @@ export function Stage({ s, run, looked, onLook, onCrew, focus, markers, rest = f
   useEffect(() => {
     const sheet = run?.phase === 'brief' ? document.querySelector<HTMLElement>('.sheet') : null; const fit = () => { const box = holder.current; if (box) view.current?.cover(sheet && sheet.offsetWidth > box.clientWidth * 0.7 ? Math.min(sheet.offsetHeight, box.clientHeight - 140) : 0); };
     fit(); const pitch = run?.phase === 'show' ? document.querySelector<HTMLElement>('.pitch') : null;
-    if (pitch) { // The headline covers a corner on a wide screen, the lower part on a tablet, and nothing on a phone.
-      const aside = () => { const over = getComputedStyle(pitch).position === 'absolute'; const wide = innerWidth > 1000; view.current?.beside?.(over && wide ? pitch.offsetWidth : 0, over && !wide ? pitch.offsetHeight : 0); }; aside(); const w = new ResizeObserver(aside); w.observe(pitch); w.observe(holder.current!); return () => w.disconnect(); }
+    if (pitch) { // The headline is part of the scene. The action plays to its right on a wide screen and above it on a narrow one.
+      const aside = () => view.current?.beside({ w: pitch.offsetWidth, h: pitch.offsetHeight, wide: innerWidth > 1000 || innerHeight <= 480 }); aside(); const w = new ResizeObserver(aside); w.observe(pitch); w.observe(holder.current!); return () => w.disconnect(); }
     if (!sheet) return; const w = new ResizeObserver(fit); w.observe(sheet); w.observe(holder.current!); return () => w.disconnect();
   }, [run?.phase, s]);
   const over = run?.phase === 'debrief'; useEffect(() => { if (view.current) view.current.bare = over; }, [over]);

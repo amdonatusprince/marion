@@ -62,9 +62,13 @@ test('two recorded answers on the home page lead into the game', async ({ page }
   await page.getByRole('link', { name: 'Play the refinery' }).click(); await expect(page).toHaveURL('/play/deer_park');
 });
 
-for (const width of [320, 375, 768, 1440]) test(`nothing spills over or is too small to press at ${width} pixels`, async ({ browser }) => {
-  const page = await (await browser.newContext({ viewport: { width, height: width < 500 ? 720 : 900 }, hasTouch: width < 800 })).newPage();
+for (const width of [320, 375, 768, 1280, 1440]) test(`nothing spills over or is too small to press at ${width} pixels`, async ({ browser }) => {
+  const page = await (await browser.newContext({ viewport: { width, height: width < 500 || width === 1280 ? 720 : 900 }, hasTouch: width < 800 })).newPage();
   const look = async (where: string) => { const r = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, cut: [...document.querySelectorAll('button, a, input')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && (b.right > innerWidth + 0.5 || b.left < -0.5) && !e.closest('.people, .rail, .openers, .marks'); }).map((e) => e.textContent?.slice(0, 30)), unnamed: [...document.querySelectorAll('button, a, input')].filter((e) => !(e as HTMLElement).hidden && !e.textContent?.trim() && !e.getAttribute('aria-label') && !(e as HTMLInputElement).labels?.length).length, small: [...document.querySelectorAll('button')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && !e.closest('.toast') && (b.height < 43.5 || b.width < 43.5); }).map((e) => e.textContent?.slice(0, 30) || e.getAttribute('aria-label')) })); expect({ where, ...r, small: width < 800 ? r.small : [] }).toEqual({ where, over: 0, cut: [], unnamed: 0, small: [] }); };
-  await page.goto('/'); await page.getByRole('button', { name: 'Challenger' }).click(); await expect(page.locator('.scene.on .clock')).toBeVisible(); await look('home'); await page.goto('/report'); await look('report');
+  await page.goto('/'); await page.getByRole('button', { name: 'Challenger' }).click(); await expect(page.locator('.scene.on .clock')).toBeVisible(); await look('home');
+  // The headline stands in the scene, so the clock and the gauge must stay clear of it.
+  await expect(page.locator('.scene.on .gauge').first()).toBeVisible(); const words = (await page.locator('.pitch h1').boundingBox())!;
+  for (const part of ['.clock', '.gauge']) { const b = (await page.locator(`.scene.on ${part}`).first().boundingBox())!; expect(b.y + b.height, `${part} above the headline`).toBeLessThanOrEqual(words.y); }
+  await page.goto('/report'); await look('report');
   for (const id of ['deer_park', 'blackout_2003', 'challenger']) { await begin(page, id); await page.waitForTimeout(700); await look(id); await page.getByRole('button', { name: 'Orders', exact: true }).click(); await look(`${id} orders`); }
 });

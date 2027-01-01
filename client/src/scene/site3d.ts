@@ -244,6 +244,13 @@ export class Site3D {
     return [stand(best), look];
   }
 
+  private drift: [number, number] | null = null;
+  /** How far the camera may swing to each side on the home page before something tall gets in the way. */
+  private clearArc(p: THREE.Vector3, l: THREE.Vector3): [number, number] {
+    const tall = [...this.data.objects, ...this.scenery].filter((o) => o.h > 6 && !['platform', 'pipe_rack', 'crew_marker'].includes(o.part)); const way = new THREE.Vector3(); const to = new THREE.Vector3();
+    const blocked = (a: number) => { const at = p.clone().sub(l).applyAxisAngle(THREE.Object3D.DEFAULT_UP, a).add(l); way.copy(l).sub(at).setY(0).normalize(); return tall.some((o) => { to.set(o.x - at.x, 0, o.z - at.z); const gap = to.length() - Math.max(o.w, o.d) / 2; return gap < 3 || (gap < 14 && way.angleTo(to) < 0.5); }); };
+    const reach = (side: number) => { let a = 0; while (a < 0.36 && !blocked(side * (a + 0.04))) a += 0.04; return side * a; }; return [reach(-1), reach(1)];
+  }
   /** True when nothing solid stands between two points. */
   private open(a: THREE.Vector3, b: THREE.Vector3, except: SceneObject): boolean {
     const way = b.clone().sub(a); const far = way.length(); const ray = new THREE.Ray(a, way.normalize()); const box = new THREE.Box3(); const hit = new THREE.Vector3(); 
@@ -269,10 +276,12 @@ export class Site3D {
   private covered = 0;
   private resize() {
     const w = this.holder.clientWidth || 1; const h = this.holder.clientHeight || 1;
-    this.fresh = true; this.size.set(w, h); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.fov = w < h ? 54 : 42;
-    // When a panel covers the bottom from side to side, the picture moves up into what is left.
-    if (this.covered) this.camera.setViewOffset(w, h, 0, this.covered / 2, w, h); else this.camera.clearViewOffset(); this.camera.updateProjectionMatrix();
+    this.fresh = true; this.drift = null; this.size.set(w, h); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.fov = w < h ? 54 : 42;
+    // When a panel covers the bottom from side to side, the picture moves up into what is left. Beside the headline it moves right.
+    if (this.covered || this.aside) this.camera.setViewOffset(w, h, -this.aside, this.covered / 2, w, h); else this.camera.clearViewOffset(); this.camera.updateProjectionMatrix();
   }
+  private aside = 0;
+  beside({ w, h, wide }: { w: number; h: number; wide: boolean }) { this.aside = wide ? w * 0.3 : 0; this.covered = wide ? 0 : h; this.resize(); }
   cover(px: number) { if (px !== this.covered) { this.covered = px; this.resize(); } }
 
   private people(dt: number) {
@@ -316,7 +325,7 @@ export class Site3D {
       this.camera.position.lerpVectors(f.from, f.to, k); this.controls.target.lerpVectors(f.lookFrom, f.look, k);
       if (f.t >= 1) this.fly = null;
     } else if (this.opts.mode === 'home' && !this.opts.still) {
-      const [p, l] = this.view('wide'); const a = Math.sin(this.t * 0.07) * 0.42; p.sub(l).applyAxisAngle(THREE.Object3D.DEFAULT_UP, a).add(l); p.y += Math.sin(this.t * 0.05) * 1.6; this.camera.position.copy(p); this.controls.target.copy(l);
+      const [p, l] = this.view('wide'); const [lo, hi] = this.drift ??= this.clearArc(p, l); const a = (hi + lo) / 2 + ((hi - lo) / 2) * Math.sin(this.t * 0.09); p.sub(l).applyAxisAngle(THREE.Object3D.DEFAULT_UP, a).add(l); p.y += Math.sin(this.t * 0.05) * 1.6; this.camera.position.copy(p); this.controls.target.copy(l);
     }
     this.controls.update(); if (this.camera.position.y < 0.7) this.camera.position.y = 0.7;
     this.renderer.render(this.scene, this.camera);

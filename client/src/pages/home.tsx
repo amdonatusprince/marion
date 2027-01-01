@@ -10,14 +10,14 @@ const none = new Set<string>(); const nothing = () => {};
 const SECONDS = 9; const STILL = 0.3;
 
 /** One simulation behind the headline. Its picture shows until the scene itself is ready. */
-const Scene = memo(function Scene({ id, s, on, k, still }: { id: string; s?: Scenario | null; on: boolean; k: number; still: boolean }) {
+const Scene = memo(function Scene({ id, bright, s, on, k, still }: { id: string; bright: boolean; s?: Scenario | null; on: boolean; k: number; still: boolean }) {
   const [up, setUp] = useState(on); const [seen, setSeen] = useState(on); const reel = useMemo(() => (s ? new Reel(s) : null), [s]);
   useEffect(() => { if (on) { setUp(true); setSeen(true); return; } const t = setTimeout(() => setUp(false), 500); return () => clearTimeout(t); }, [on]);
   useEffect(() => { if (on) reel?.go(k); }, [reel, on, k]);
   // The 3D scene takes a moment to build, so it stays in the page and rests. The 2D ones start fresh each time.
   const show = s && reel && (up || (seen && s.scene.view === '3d_site'));
   return (
-    <div className={`scene ${on ? 'on' : ''}`} aria-hidden={!on}>
+    <div className={`scene ${bright ? 'bright' : ''} ${on ? 'on' : ''}`} aria-hidden={!on}>
       <img src={`/pictures/${id}.jpg`} alt="" width={1400} height={875} />
       {show && <Stage s={s} run={reel} looked={none} onLook={nothing} onCrew={nothing} focus={id === 'blackout_2003' ? 'above' : 'wide'} markers={false} rest={still || !up} />}
       {show && <div className="clock" aria-hidden="true"><Digits start={s.clock.start} minute={reel.now} /></div>}
@@ -40,19 +40,17 @@ function Hero({ cards }: { cards: Card[] }) {
   return (
     <section className="hero">
       <div className="screen" onTouchStart={(e) => { touch.current = e.touches[0].clientX; }} onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - touch.current; if (Math.abs(d) > 48) pick(at + (d < 0 ? 1 : -1)); }}>
-        {cards.map((c, i) => <Scene key={c.id} id={c.id} s={all[c.id]} on={i === at} k={i === at ? k : 0} still={mode === 'still' && !calm()} />)}
+        {cards.map((c, i) => <Scene key={c.id} id={c.id} bright={c.view === '3d_site'} s={all[c.id]} on={i === at} k={i === at ? k : 0} still={mode === 'still' && !calm()} />)}
         <Header><Link to="/report" className="button quiet">Upload a report</Link></Header>
-      </div>
-      <div className="console">
         <div className="pitch">
           <h1>Marion turns critical industry disasters into simulations <em>you can play<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M206 7C120 0 10 10 5 40c-5 30 96 37 176 34 78-3 117-19 114-41C292 9 196 3 96 13" /></svg></em>, <span>powered by Gemini.</span></h1>
           <p key={card.id}>{card.hook}</p>
           <Link to={`/play/${card.id}`} className="button primary"><Icon name="play" />Play {card.title}</Link>
         </div>
-        <div className="dock">
-          <ul>{cards.map((c, i) => <li key={c.id}><button type="button" aria-pressed={i === at} onClick={() => pick(i)}><img src={`/pictures/${c.id}.jpg`} alt="" width={1400} height={875} /><span><b>{c.title}</b>{c.industry}</span><i style={{ transform: `scaleX(${i === at ? (mode === 'one' ? 1 : k) : 0})` }} /></button></li>)}</ul>
-          {!calm() && <IconButton icon={mode === 'all' ? 'pause' : 'play'} label={mode === 'all' ? 'Pause' : 'Show all five'} onClick={() => setMode(mode === 'all' ? 'still' : 'all')} />}
-        </div>
+      </div>
+      <div className="dock">
+        <ul>{cards.map((c, i) => <li key={c.id}><button type="button" aria-pressed={i === at} onClick={() => pick(i)}><img src={`/pictures/${c.id}.jpg`} alt="" width={1400} height={875} /><span><b>{c.title}</b>{c.industry}</span><i style={{ transform: `scaleX(${i === at ? (mode === 'one' ? 1 : k) : 0})` }} /></button></li>)}</ul>
+        {!calm() && <IconButton icon={mode === 'all' ? 'pause' : 'play'} label={mode === 'all' ? 'Pause' : 'Show all five'} onClick={() => setMode(mode === 'all' ? 'still' : 'all')} />}
       </div>
     </section>
   );

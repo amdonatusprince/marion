@@ -43,9 +43,9 @@ export class Chart {
   /** True when the scene is a picture at the top of a page, with no panels over it. */
   bare = false;
   /** A resting scene keeps its last picture and uses no power. */
-  resting = false; private fresh = true; private aside = 0; private under = 0;
-  /** On the home page the headline covers this much of the left side, or of the bottom. */
-  beside(left: number, below: number) { this.aside = left && left + 28; this.under = below; this.fresh = true; this.cam = this.view(this.spot); }
+  resting = false; private fresh = true; private aside = 0; private under = 0; private quiet = { w: 0, h: 0 };
+  /** On the home page the headline stands in the scene, so the action moves to its right or above it, and no name is written behind it. */
+  beside({ w, h, wide }: { w: number; h: number; wide: boolean }) { this.aside = wide ? w : 0; this.under = wide ? 0 : h; this.quiet = { w, h }; this.fresh = true; this.cam = this.view(this.spot); }
   private covered = 0;
   /** How much of the bottom a full-width panel hides. */
   cover(px: number) { const was = this.covered; this.covered = px; if (!was !== !px) this.focus(this.spot, px ? 0 : 1.6); }
@@ -90,6 +90,7 @@ export class Chart {
     if (name === 'above' && m && this.data.theme === 'sea') return { x: m.x * WX, y: m.y, w: 7, h: 4.2 };
     if ((name === 'above' || this.world?.ending) && m && this.data.theme === 'air') { const port = this.data.places.find((p) => p.kind === 'airport') ?? m; return box(Math.min(m.x, port.x) * WX - 20, Math.min(m.y, port.y) - 10, Math.max(m.x, port.x) * WX + 20, Math.max(m.y, port.y) + 10); }
     if (!this.data.backdrop) return wide;
+    if (name === 'above' && this.under && f) return { x: wide.x + 11, y: wide.y - 12, w: wide.w * 1.5, h: wide.h * 1.5 };
     if (name === 'above' && this.aside) { const gone = this.data.places.filter((p) => p.kind === 'city' && p.lost); if (gone.length) { const [x, y] = [gone.map((p) => p.x * WX), gone.map((p) => p.y)]; return box(Math.min(...x) - 2, Math.min(...y) - 2, Math.max(...x) + 7, Math.max(...y) + 2); } }
     if (name === 'above') { const gone = this.data.places.filter((p) => p.kind === 'city' && p.lost).map((p) => p.x * WX); return { x: this.w < this.h && gone.length ? (wide.x + Math.max(...gone)) / 2 - 2.5 : 80, y: 50, w: 160, h: 100 }; }
     return wide;
@@ -137,16 +138,18 @@ export class Chart {
     const x = !phone && rail ? 228 : 0; const y = low ? 76 : phone ? (rail ? 136 : 84) : this.top; const foot = Math.max(low ? 150 : this.base, this.covered); return { x, y, w: this.w - x, h: Math.max(120, this.h - y - foot) };
   }
   /** Fits the view between the panels, but never shows past the edge of a real map. */
-  private get scale() { const a = this.clear; return Math.max(Math.min(a.w / this.cam.w, a.h / this.cam.h), this.data.backdrop ? Math.max(this.w / 171, (this.h - this.foot) / 111) : 0); }
+  private get scale() { const a = this.clear; return Math.max(Math.min(a.w / this.cam.w, a.h / this.cam.h), this.data.backdrop ? Math.max(this.w / 171, (this.h - this.foot - this.past) / 111) : 0); }
+  /** How far above the bottom a map may end. All the land around an airport is plain, so its edge doesn't show behind the headline. */
+  private get past() { return this.data.theme === 'air' ? this.under : 0; }
   private get middle() {
     const a = this.clear; const s = this.scale; const m = { x: a.x + a.w / 2, y: a.y + a.h / 2 }; if (!this.data.backdrop) return m; const keep = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-    return { x: keep(m.x, this.w - (165.5 - this.cam.x) * s, (this.cam.x + 5.5) * s), y: keep(m.y, this.h - this.foot - (105.5 - this.cam.y) * s, (this.cam.y + 5.5) * s) };
+    return { x: keep(m.x, this.w - (165.5 - this.cam.x) * s, (this.cam.x + 5.5) * s), y: keep(m.y, this.h - this.foot - this.past - (105.5 - this.cam.y) * s, (this.cam.y + 5.5) * s) };
   }
   private screen(x: number, y: number) { const s = this.scale; const m = this.middle; return { x: m.x + (x - this.cam.x) * s, y: m.y + (y - this.cam.y) * s }; }
 
   private draw() {
     const { c, data } = this; const look = LOOK[data.theme]; const s = this.scale; const m = this.middle; const px = 1 / s; const shake = this.hit >= 0 && data.hazard.kind === 'collision' && !this.opts.still ? Math.max(0, 1 - (this.t - this.hit) / 1.4) * 9 : 0;
-    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = look.water; c.fillRect(0, 0, this.el.width, this.el.height);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = this.past ? look.land : look.water; c.fillRect(0, 0, this.el.width, this.el.height);
     c.setTransform(s * this.dpr, 0, 0, s * this.dpr, (m.x - this.cam.x * s + Math.sin(this.t * 71) * shake) * this.dpr, (m.y - this.cam.y * s + Math.cos(this.t * 63) * shake) * this.dpr);
     if (data.theme === 'sea') this.waves(px);
     if (data.theme !== 'room') {
@@ -177,12 +180,14 @@ export class Chart {
   }
   private glow(px: number) {
     const { c, lights } = this; if (!lights.length) return; const gone = new Map(this.data.places.filter((p) => p.kind === 'city').map((p) => [p.id, this.lost(p.id)])); const grid = this.data.theme === 'grid';
-    c.globalCompositeOperation = 'lighter';
-    for (const p of this.data.places) if (p.kind === 'city') { const on = 1 - gone.get(p.id)!; if (on <= 0) continue; const R = p.size * (grid ? 0.62 : 1.3); const g = c.createRadialGradient(p.x * WX, p.y, 0, p.x * WX, p.y, R); g.addColorStop(0, `rgba(255,190,110,${0.3 * on})`); g.addColorStop(1, 'rgba(255,170,90,0)'); c.fillStyle = g; c.fillRect(p.x * WX - R, p.y - R, R * 2, R * 2); }
+    c.globalCompositeOperation = 'lighter'; const s = this.scale; const m = this.middle; const { quiet } = this;
+    /** Lights behind the headline are turned down, so it stays easy to read. */
+    const soft = (x: number, y: number) => (quiet.w && m.x + (x - this.cam.x) * s < quiet.w && m.y + (y - this.cam.y) * s > this.h - quiet.h ? 0.3 : 1);
+    for (const p of this.data.places) if (p.kind === 'city') { const on = (1 - gone.get(p.id)!) * soft(p.x * WX, p.y); if (on <= 0) continue; const R = p.size * (grid ? 0.62 : 1.3); const g = c.createRadialGradient(p.x * WX, p.y, 0, p.x * WX, p.y, R); g.addColorStop(0, `rgba(255,190,110,${0.3 * on})`); g.addColorStop(1, 'rgba(255,170,90,0)'); c.fillStyle = g; c.fillRect(p.x * WX - R, p.y - R, R * 2, R * 2); }
     c.fillStyle = '#ffd9a0'; const view = this.cam.w * 0.8;
     for (let i = 0; i < this.lightCity.length; i++) {
       const x = lights[i * 4]; const y = lights[i * 4 + 1]; if (Math.abs(x - this.cam.x) > view || Math.abs(y - this.cam.y) > view) continue; const off = gone.get(this.lightCity[i]) ?? 0; if (off >= 1) continue;
-      const q = lights[i * 4 + 3]; c.globalAlpha = lights[i * 4 + 2] * (1 - off) * (0.86 + Math.sin(this.t * (0.6 + q) + q * 50) * 0.14); const d = Math.min(px * 2.1, 0.11) * (0.7 + q * 0.7); c.fillRect(x - d / 2, y - d / 2, d, d);
+      const q = lights[i * 4 + 3]; c.globalAlpha = lights[i * 4 + 2] * (1 - off) * soft(x, y) * (0.86 + Math.sin(this.t * (0.6 + q) + q * 50) * 0.14); const d = Math.min(px * 2.1, 0.11) * (0.7 + q * 0.7); c.fillRect(x - d / 2, y - d / 2, d, d);
     }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   }
@@ -203,7 +208,7 @@ export class Chart {
     const { c } = this; const s = this.scale; const m = this.middle; const used: number[][] = []; c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = 'rgba(12,16,19,.85)';
     for (const q of this.words.sort((a, b) => b.rank - a.rank)) {
       c.font = `${q.size}px B612, sans-serif`; const w = c.measureText(q.text).width; const x = m.x + (q.x - this.cam.x) * s; const y = m.y + (q.y - this.cam.y) * s; const left = q.align === 'left' ? x : x - w / 2; const r = [left - 4, y - q.size * 0.7, left + w + 4, y + q.size * 0.7];
-      if (r[0] < 0 || r[2] > this.w || r[3] < 0 || r[1] > this.h || used.some((u) => r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1])) continue;
+      if (r[0] < 0 || r[2] > this.w || r[3] < 0 || r[1] > this.h || (this.quiet.w && (this.w < 350 || r[3] > this.h || (r[0] < this.quiet.w && r[3] > this.h - this.quiet.h))) || used.some((u) => r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1])) continue;
       used.push(r); c.textAlign = q.align; c.strokeText(q.text, x, y); c.fillStyle = q.color; c.fillText(q.text, x, y);
     }
     this.words = [];
@@ -225,7 +230,7 @@ export class Chart {
   /** An early winter morning behind a launch pad, or a plain dark room. */
   private stageSet(px: number) {
     const { c } = this; const found = this.data.places.find((p) => p.kind === 'launch_pad'); if (!found) return; const pad = { ...this.at.get(found.id)!, size: found.size }; const floor = pad.y + pad.size * 0.95; const w = Math.max(this.cam.w * 6, (this.w / this.scale) * 3); const x0 = this.cam.x - w / 2;
-    const g = c.createLinearGradient(0, floor - 90, 0, floor); g.addColorStop(0, '#16222b'); g.addColorStop(0.62, '#3c5666'); g.addColorStop(0.9, '#b58f74'); g.addColorStop(1, '#e0b184'); c.fillStyle = g; c.fillRect(x0, floor - 200, w, 200); c.fillStyle = '#16222b'; c.fillRect(x0, floor - 260, w, 171);
+    const g = c.createLinearGradient(0, floor - 90, 0, floor); const sky = this.quiet.w ? ['#16222b', '#2a3f4c', '#5a504b', '#7d6552'] : ['#16222b', '#3c5666', '#b58f74', '#e0b184']; [0, 0.62, 0.9, 1].forEach((k, i) => g.addColorStop(k, sky[i])); c.fillStyle = g; c.fillRect(x0, floor - 200, w, 200); c.fillStyle = '#16222b'; c.fillRect(x0, floor - 260, w, 171);
     c.fillStyle = '#2c3d47'; c.fillRect(x0, floor - 3.4, w, 3.4); c.fillStyle = '#12181c'; c.fillRect(x0, floor, w, 200);
     if (this.hit >= 0) { const k = this.t - this.hit; const top = pad.y + pad.size * 0.8; const up = Math.min(190, k * k * 0.028 * pad.size * 1.9); c.fillStyle = 'rgba(236,232,222,.9)'; for (let i = 0; i < 46; i++) { const f = i / 46; const y = top - up * f; if (up * f > up) continue; c.globalAlpha = 0.5; c.beginPath(); c.arc(pad.x + Math.sin(i * 2.4 + this.t * 0.4) * (1 + (1 - f) * 2), y, (1.2 + (1 - f) * 3.4) * Math.min(1, k / 3), 0, TAU); c.fill(); } for (let i = 0; i < 18; i++) { const d = Math.min(26, k * 7) * (i / 18); c.globalAlpha = 0.42; for (const q of [-1, 1]) { c.beginPath(); c.arc(pad.x + q * d, floor - 1.5 - Math.sin(i) * 1.2, 2.2 + Math.min(4, k * 0.8), 0, TAU); c.fill(); } } c.globalAlpha = 1; }
     void px;
@@ -240,12 +245,12 @@ export class Chart {
         const d = Math.hypot(x - first.x * WX, y - first.y); near = Math.max(0, Math.min(1, (0.85 - d) / 0.5)); near = near * near * (3 - 2 * near); const [fx, fy] = [Math.sin(first.turn), -Math.cos(first.turn)]; const side = Math.sin(s.turn - first.turn) >= 0 ? -1 : 1; const q = big(true);
         const tx = first.x * WX - fx * q * 0.14 - fy * side * q * 0.07 - Math.sin(s.turn) * size * 0.5; const ty = first.y - fy * q * 0.14 + fx * side * q * 0.07 + Math.cos(s.turn) * size * 0.5; x += (tx - x) * near; y += (ty - y) * near;
       }
-      c.lineJoin = 'round'; if (s.trail.length > 2) { if (sea) { c.lineCap = 'butt'; for (let i = 1; i < s.trail.length; i++) { const k = i / s.trail.length; c.strokeStyle = `rgba(190,215,220,${k * 0.26})`; c.lineWidth = size * 0.1 * (1.7 - k); c.beginPath(); c.moveTo(s.trail[i - 1].x * WX, s.trail[i - 1].y); c.lineTo(s.trail[i].x * WX, s.trail[i].y); c.stroke(); } } else { c.lineCap = 'round'; c.strokeStyle = 'rgba(240,120,44,.75)'; c.lineWidth = px * 2.4; c.beginPath(); s.trail.forEach((p, i) => (i ? c.lineTo(p.x * WX, p.y) : c.moveTo(p.x * WX, p.y))); c.stroke(); } }
+      c.lineJoin = 'round'; if (s.trail.length > 2) { if (sea) { c.lineCap = 'butt'; for (let i = 1; i < s.trail.length; i++) { const k = i / s.trail.length; c.strokeStyle = `rgba(190,215,220,${k * 0.26})`; c.lineWidth = size * 0.1 * (1.7 - k); c.beginPath(); c.moveTo(s.trail[i - 1].x * WX, s.trail[i - 1].y); c.lineTo(s.trail[i].x * WX, s.trail[i].y); c.stroke(); } } else { c.lineCap = 'round'; c.strokeStyle = 'rgba(88,196,214,.8)'; c.lineWidth = px * 2.4; c.beginPath(); s.trail.forEach((p, i) => (i ? c.lineTo(p.x * WX, p.y) : c.moveTo(p.x * WX, p.y))); c.stroke(); } }
       // Where it is heading, as a radar plot shows it.
-      if (sea && !this.over) { c.strokeStyle = own ? 'rgba(240,120,44,.9)' : 'rgba(169,203,216,.5)'; c.lineWidth = px * 1.8; c.setLineDash([px * 6, px * 6]); c.beginPath(); c.moveTo(x + Math.sin(s.turn) * size * 0.56, y - Math.cos(s.turn) * size * 0.56); c.lineTo(x + Math.sin(s.turn) * size * (own ? 2.6 : 1.5), y - Math.cos(s.turn) * size * (own ? 2.6 : 1.5)); c.stroke(); c.setLineDash([]); }
+      if (sea && !this.over) { c.strokeStyle = own ? 'rgba(88,196,214,.95)' : 'rgba(169,203,216,.5)'; c.lineWidth = px * 1.8; c.setLineDash([px * 6, px * 6]); c.beginPath(); c.moveTo(x + Math.sin(s.turn) * size * 0.56, y - Math.cos(s.turn) * size * 0.56); c.lineTo(x + Math.sin(s.turn) * size * (own ? 2.6 : 1.5), y - Math.cos(s.turn) * size * (own ? 2.6 : 1.5)); c.stroke(); c.setLineDash([]); }
       c.save(); c.translate(x, y); c.rotate(s.turn); c.scale(size, size); if (m.kind === 'aircraft') plane(c, !(own && this.over)); else ship(c, m.kind, own); c.restore();
       // "Cargo ship" three times tells the player nothing.
-      if (own || data.movers.filter((o) => o.label === m.label).length === 1) this.write(m.label, x, y + (near > 0.3 ? -1 : 1) * (size * 0.5 + px * 14), px, own ? 15 : 13, own ? '#ffb07a' : '#c6d3d8', 'center', own ? 9 : 6);
+      if (own || data.movers.filter((o) => o.label === m.label).length === 1) this.write(m.label, x, y + (near > 0.3 ? -1 : 1) * (size * 0.5 + px * 14), px, own ? 15 : 13, own ? '#8fdbe8' : '#c6d3d8', 'center', own ? 9 : 6);
     }
     if (this.hit >= 0 && data.hazard.kind === 'collision' && data.movers[0]) { const s = this.movers.get(data.movers[0].id)!; const k = (this.t - this.hit) / 2.6; if (k < 1) for (const d of [0, 0.18]) { const q = Math.max(0, k - d); c.strokeStyle = `rgba(236,234,228,${(1 - k) * 0.8})`; c.lineWidth = px * 4; c.beginPath(); c.arc(s.x * WX, s.y, q * this.cam.w * 0.34, 0, TAU); c.stroke(); } }
   }
