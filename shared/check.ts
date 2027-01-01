@@ -118,6 +118,7 @@ function checkScene3D(scene: Scene3D, flags: Set<string>, pages?: Pages): Proble
   const problems: Problem[] = [];
   const ids = new Set(scene.objects.map((o) => o.id));
   for (const c of scene.connections) for (const e of [c.from, c.to]) if (!ids.has(e)) problems.push({ where: 'scene.connections', what: `object "${e}" does not exist` });
+  for (const m of scene.moves) if (!ids.has(m.object)) problems.push({ where: 'scene.moves', what: `object "${m.object}" does not exist` });
   if (!ids.has(scene.hazard.source)) problems.push({ where: 'scene.hazard', what: `object "${scene.hazard.source}" does not exist` });
   if (!flags.has(scene.hazard.flag)) problems.push({ where: 'scene.hazard', what: `flag "${scene.hazard.flag}" is not listed in flags` });
   for (const o of scene.objects) {

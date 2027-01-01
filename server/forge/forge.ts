@@ -123,7 +123,7 @@ async function audit(report: string, found: InvestigatorDraft, notes: string[]) 
 
 /** The smallest valid scene, used to test the rules before the real scene exists. */
 const stubScene = (flag: string): Scene => ({
-  view: '3d_site', time_of_day: 'day', connections: [],
+  view: '3d_site', time_of_day: 'day', moves: [], connections: [],
   objects: [0, 1, 2, 3].map((i) => ({ id: `stub_${i}`, part: 'tank', label: 'Tank', x: i * 10, y: 0, z: 0, w: 2, h: 2, d: 2, page: 0, quote: '', inspect: '', reveals: [], basis: 'inferred' })),
   hazard: { kind: 'gas', source: 'stub_0', flag, direction_deg: 0, reach_m: 10 },
 });

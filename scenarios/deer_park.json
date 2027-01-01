@@ -1464,6 +1464,302 @@
     "kind": "pipe"
    }
   ],
+  "moves": [
+   {
+    "object": "boilermaker_one",
+    "when": {
+     "all": [
+      "flag:identified"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": -0.45,
+      "y": 6.75,
+      "z": -0.35
+     }
+    ]
+   },
+   {
+    "object": "boilermaker_two",
+    "when": {
+     "all": [
+      "flag:identified"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": 1.75,
+      "y": 6.75,
+      "z": -0.7
+     }
+    ]
+   },
+   {
+    "object": "boilermaker_one",
+    "when": {
+     "all": [
+      "flag:permit_split"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": 7.3,
+      "y": 6.75,
+      "z": -0.6
+     },
+     {
+      "x": 8.5,
+      "y": 0,
+      "z": -0.6
+     },
+     {
+      "x": 5,
+      "y": 0,
+      "z": -9.6
+     }
+    ]
+   },
+   {
+    "object": "boilermaker_two",
+    "when": {
+     "all": [
+      "flag:permit_split"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": 7.3,
+      "y": 6.75,
+      "z": -0.6
+     },
+     {
+      "x": 8.5,
+      "y": 0,
+      "z": -0.6
+     },
+     {
+      "x": 6.9,
+      "y": 0,
+      "z": -9.9
+     }
+    ]
+   },
+   {
+    "object": "boilermaker_one",
+    "when": {
+     "all": [
+      "flag:crew_out"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": 7.3,
+      "y": 6.75,
+      "z": -0.6
+     },
+     {
+      "x": 8.5,
+      "y": 0,
+      "z": -0.6
+     },
+     {
+      "x": 20,
+      "y": 0,
+      "z": -24
+     },
+     {
+      "x": 21,
+      "y": 0,
+      "z": -32
+     }
+    ]
+   },
+   {
+    "object": "boilermaker_two",
+    "when": {
+     "all": [
+      "flag:crew_out"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": 7.3,
+      "y": 6.75,
+      "z": -0.6
+     },
+     {
+      "x": 8.5,
+      "y": 0,
+      "z": -0.6
+     },
+     {
+      "x": 21,
+      "y": 0,
+      "z": -25
+     },
+     {
+      "x": 23,
+      "y": 0,
+      "z": -32
+     }
+    ]
+   },
+   {
+    "object": "boilermaker_one",
+    "when": {
+     "all": [
+      "flag:held"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": -2.6,
+      "y": 6.75,
+      "z": -2.1
+     }
+    ]
+   },
+   {
+    "object": "boilermaker_two",
+    "when": {
+     "all": [
+      "flag:held"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": -0.3,
+      "y": 6.75,
+      "z": -2.2
+     }
+    ]
+   },
+   {
+    "object": "sulfur_worker_a",
+    "when": {
+     "all": [
+      "flag:sulfur_clear"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": -20,
+      "y": 0,
+      "z": 10
+     },
+     {
+      "x": 10,
+      "y": 0,
+      "z": -26
+     },
+     {
+      "x": 20,
+      "y": 0,
+      "z": -31.5
+     }
+    ]
+   },
+   {
+    "object": "sulfur_worker_b",
+    "when": {
+     "all": [
+      "flag:sulfur_clear"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": -20,
+      "y": 0,
+      "z": 8
+     },
+     {
+      "x": 11,
+      "y": 0,
+      "z": -26
+     },
+     {
+      "x": 22,
+      "y": 0,
+      "z": -34
+     }
+    ]
+   },
+   {
+    "object": "sulfur_worker_c",
+    "when": {
+     "all": [
+      "flag:sulfur_clear"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": -20,
+      "y": 0,
+      "z": 12
+     },
+     {
+      "x": 9,
+      "y": 0,
+      "z": -26
+     },
+     {
+      "x": 24,
+      "y": 0,
+      "z": -31.5
+     }
+    ]
+   },
+   {
+    "object": "safety_marker",
+    "when": {
+     "all": [
+      "flag:sulfur_clear"
+     ],
+     "any": [],
+     "none": []
+    },
+    "path": [
+     {
+      "x": -20,
+      "y": 0,
+      "z": 14
+     },
+     {
+      "x": 8,
+      "y": 0,
+      "z": -26
+     },
+     {
+      "x": 19,
+      "y": 0,
+      "z": -34
+     }
+    ]
+   }
+  ],
   "hazard": {
    "kind": "gas",
    "source": "left_flange",

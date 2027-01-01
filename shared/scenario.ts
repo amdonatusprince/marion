@@ -124,6 +124,11 @@ export const Scene3D = z.object({
   time_of_day: z.enum(['day', 'dusk', 'night']),
   objects: z.array(SceneObject).min(4).max(60),
   connections: z.array(z.object({ from: id, to: id, kind: z.enum(['pipe', 'cable', 'walkway']) })),
+  /** People and things that walk somewhere when a condition becomes true. The first that holds is used. */
+  moves: z.array(z.object({
+    object: id, when: Condition,
+    path: z.array(z.object({ x: z.number(), y: z.number(), z: z.number() })).min(1).max(8),
+  })).max(30).default([]),
   hazard: z.object({
     kind: z.enum(['gas', 'fire', 'explosion']),
     source: id,

@@ -43,7 +43,7 @@ export const fixture = (): Scenario => ({
   liberties: [],
   warning_signs: [{ text: 'A gauge that reads high and nobody mentions.', fact: 'gauge_high' }],
   scene: {
-    view: '3d_site', time_of_day: 'day',
+    view: '3d_site', time_of_day: 'day', moves: [],
     objects: [
       { id: 'pump_one', part: 'pump', label: 'First pump', x: 0, y: 0, z: 0, w: 2, h: 2, d: 2, page: 0, quote: '', inspect: '', reveals: [], basis: 'inferred' },
       { id: 'pump_two', part: 'pump', label: 'Second pump', x: 5, y: 0, z: 0, w: 2, h: 2, d: 2, page: 1, quote: 'the second pump was still running', inspect: 'It hums.', reveals: [], basis: 'confirmed' },
