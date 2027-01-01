@@ -22,33 +22,33 @@ Gemini never decides what happens. Code runs the clock, the hazards and the endi
 
 ## Video narration
 
-Under two minutes, spoken over Marion being played from start to finish.
+About 2 minutes 25 seconds. Judges watch the first two minutes, so the whole product is shown by then.
 
 Marion turns critical industry disasters into simulations you can play, powered by Gemini.
 
-A refinery. A space launch. A warship. A power grid. A passenger jet. Five real disasters, and this time, you're in charge.
+Pilots practice for disaster in a simulator. Too many other crews just get a manual. Marion is the training manual you can play.
 
-Texas, 2024. Two workers, two identical pipes. One is safe to open. The other is full of toxic gas. Minutes from now, they'll open the wrong one.
+Take the captain's seat on Flight 173. You're circling, worried about the landing gear. Your flight engineer knows the fuel is running low, but says it too quietly. In 1978, that plane ran dry. Ten people died.
 
-I ask the workers how they know which pipe is right. They look for an unlocked red lock.
+Now you run a power grid. Your screens look fine, but your alarms are dead, and nobody told you. In 2003, fifty million people lost power.
 
-Then I ask the day shift operator. On this unit, the locks mean nothing.
+A Navy destroyer. The crew thinks the steering has failed. It only moved to the next station.
 
-That's the disaster. Two people, each holding half the truth, and neither has told the other. In real life, nobody caught it, and two workers died.
+The Challenger launch. Engineers argued against it for hours. The people deciding were never told.
 
-This time, I tell them to wait, and I point out the right pipe. Everyone goes home.
+Different industries. The same failure. Somebody knew, and the person in charge didn't.
 
-Every crew member is a separate Gemini agent that knows only what that person knew. Gemini gives them a voice. Plain code decides what happens.
+So in Marion, you ask. At this Texas refinery, two workers are about to open a pipe. How do they know it's the right one? They look for an unlocked red lock. But the day shift operator tells me the locks mean nothing here. Neither has told the other. So I point out the right pipe, and everyone goes home.
 
-Afterward, Marion shows me who knew, what nobody said, and the page of the report behind it.
+Every crew member is a separate Gemini agent that knows only what that person knew. Plain code decides what happens. Afterward, Marion shows who knew, and the report page behind it.
 
-But every industry has its own disasters. So I give Marion a new report, fifty-two pages long, and it builds the simulation itself.
+Now give Marion a new report, and it builds the simulation itself. Gemini agents find the facts, challenge who knew what, write the rules and build the world. Code plays it fifteen hundred times and sends back the mistakes. A person signs it off, and the whole team can play.
 
-One Gemini agent finds the facts. A second challenges who knew what. A third writes the rules. A fourth builds the world. Then code plays it fifteen hundred times and sends back the mistakes.
+An airline. A power company. A navy. A chemical plant. A racing team. If you've written the report, you can train on it.
 
-I check it against the report, sign my name, and send it to my team.
+The report on that refinery came out sixteen months later. With Marion, the next crew could be playing it that same day.
 
-The report on that refinery took sixteen months. The next crew shouldn't have to wait.
+Every critical industry has its disasters. Now every one of them can practice.
 
 Marion. Play the disaster. Stop the next one.
 
