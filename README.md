@@ -6,7 +6,7 @@
 
 *A real answer from a Gemini crew member. The report documents that habit, and it led the crew to the wrong pipe.*
 
-**[Play the live demo](https://play-marion.up.railway.app)**. The video is coming before the January 10 deadline.
+**[Watch the 2-minute demo](https://youtu.be/R12nsydZX3M)**, then **[play it live](https://play-marion.up.railway.app)**.
 
 ---
 
