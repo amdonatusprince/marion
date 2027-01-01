@@ -182,7 +182,7 @@ async function buildScene(view: '3d_site' | '2d', pages: string[], report: strin
         places: d.places.map(({ lost_in_disaster, ...p }) => ({ ...p, id: slug(p.id), label: cut(p.label, 60), inspect: cut(p.inspect, 320), reveals: p.inspect ? real(p.reveals) : [], lost: lost(lost_in_disaster) })),
         links: d.links.map(({ lost_in_disaster, ...l }) => ({ ...l, id: slug(l.id), from: slug(l.from), to: slug(l.to), lost: lost(lost_in_disaster) })),
         movers: d.movers.map(({ path_if_averted, ...m }) => ({ ...m, id: slug(m.id), alternatives: path_if_averted.length > 1 ? [{ when: calm, path: path_if_averted }] : [] })),
-        gauges: d.gauges.map(({ danger_below, danger_above, ...g }) => ({ ...g, id: slug(g.id), inspect: cut(g.inspect, 320), reveals: g.inspect ? real(g.reveals) : [], danger: { below: danger_below, above: danger_above } })),
+        gauges: d.gauges.map(({ danger_below, danger_above, ...g }) => ({ ...g, rate: null, id: slug(g.id), inspect: cut(g.inspect, 320), reveals: g.inspect ? real(g.reveals) : [], danger: { below: danger_below, above: danger_above } })),
         hazard: { kind: d.hazard_kind, flag },
       };
     }

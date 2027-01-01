@@ -148,7 +148,7 @@ export const Scene2D = z.object({
   theme: z.enum(['grid', 'sea', 'air', 'room']),
   /** Real coastlines and borders, for the built-in scenes that have them. */
   backdrop: z.enum(['northeast', 'singapore', 'portland']).nullable().default(null),
-  /** The part of the map shown during play. The view pulls back to the whole map at the end. */
+  /** The part of the map shown during play: its top left corner and how wide it is. The view pulls back to the whole map at the end. */
   focus: z.object({ x: z.number(), y: z.number(), w: z.number().positive() }).nullable().default(null),
   /** All positions run from 0 to 100, left to right and top to bottom. */
   places: z.array(z.object({
@@ -179,6 +179,8 @@ export const Scene2D = z.object({
     danger: z.object({ below: z.number().nullable(), above: z.number().nullable() }),
     keys: z.array(Key).min(1),
     alternatives: z.array(z.object({ when: Condition, keys: z.array(Key).min(1) })).default([]),
+    /** Once the player works out how fast it is used up, the gauge also shows the minutes left. */
+    rate: z.object({ when: Condition, per_minute: z.number().positive() }).nullable().default(null),
     ...inspectable,
   })).max(6),
   hazard: z.object({ kind: z.enum(['blackout', 'collision', 'fuel', 'launch', 'flood']), flag: id }),

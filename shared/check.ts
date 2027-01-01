@@ -104,6 +104,7 @@ export function checkScenario(input: unknown, pages?: Pages): Problem[] {
     for (const l of s.scene.links) refs(`scene.${l.id}`, [l.from, l.to], places, 'place');
     for (const x of [...s.scene.places, ...s.scene.links]) if (x.lost) condition(`scene.${x.id}`, x.lost);
     for (const m of [...s.scene.movers, ...s.scene.gauges]) for (const a of m.alternatives) condition(`scene.${m.id}`, a.when);
+    for (const g of s.scene.gauges) if (g.rate) condition(`scene.${g.id}`, g.rate.when);
     refs('scene.hazard', [s.scene.hazard.flag], flags, 'flag');
   }
 

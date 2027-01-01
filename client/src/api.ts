@@ -31,3 +31,6 @@ export const api = {
   debrief: (scenario: string, log: LogEntry[]) => post<{ sentences: { text: string; facts: string[] }[] }>('/api/debrief', { scenario, log }, scenario),
   raw: call,
 };
+
+/** A job inside a sentence: "the IT engineer", "air traffic control". */
+export function the(job: string): string { const j = job.split(' ').map((w) => (/^[A-Z]{2,}/.test(w) ? w : w.toLowerCase())).join(' '); return / control$/.test(j) ? j : `the ${j}`; }

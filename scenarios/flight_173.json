@@ -943,6 +943,16 @@
      }
     ],
     "alternatives": [],
+    "rate": {
+     "when": {
+      "all": [
+       "learned:burn_rate"
+      ],
+      "any": [],
+      "none": []
+     },
+     "per_minute": 220
+    },
     "inspect": "The needle is moving down, slowly.",
     "reveals": [],
     "basis": "confirmed"

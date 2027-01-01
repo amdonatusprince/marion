@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { inspectables } from '../../../shared/engine.ts';
 import { clockLabel, type Scenario } from '../../../shared/scenario.ts';
-import { api } from '../api.ts';
+import { api, the } from '../api.ts';
 import { sounds } from '../audio.ts';
 import { Run, useRun } from '../run.ts';
 import { spotForCrew, Stage } from '../scene/stage.tsx';
@@ -32,7 +32,7 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
   const call = (crew: string) => { run.select(crew); setFocus(`${spotForCrew(s, crew)}#${Date.now()}`); };
   const look = (object: string) => {
     run.look(object); setLooked((l) => new Set(l).add(object)); setFocus(`${object}#${Date.now()}`);
-    const o = inspectables(s).find((x) => x.id === object)!; run.moment = { n: Date.now(), minute: run.now, kind: 'event', id: object, text: o.inspect, sound: 'none' }; run.changed();
+    const o = inspectables(s).find((x) => x.id === object)!; run.news.push({ minute: run.now, kind: 'event', id: object, text: o.inspect, sound: 'none', look: true }); run.changed();
   };
   const begin = (slow: boolean) => { sounds.begin(s); run.start(slow); call(run.crew); };
   const send = (e?: FormEvent, say = text) => { e?.preventDefault(); if (!say.trim() || run.waiting) return; setText(''); void run.ask(say); };
@@ -77,7 +77,7 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
         {panel === 'notes' ? <Notes run={run} pass={(t) => { send(undefined, t); if (innerWidth < 900) setPanel(null); }} /> : <Orders run={run} give={(o) => { run.give(o); setFocus(`${spotForCrew(s, run.crew)}#${Date.now()}`); setPanel(null); }} />}
       </aside>}
       {live && <section className="radio" aria-label="Radio">
-        {run.world.working.length > 0 && !run.waiting && !pending && <Button className="skip" aria-pressed={run.fast} onClick={() => run.skip()}>{run.fast ? 'Skipping ahead' : 'Skip ahead until it’s done'}</Button>}
+        {(run.world.working.length > 0 || run.safe !== null) && !run.waiting && !pending && <Button className="skip" aria-pressed={!!run.fast} onClick={() => run.skip()}>{run.fast ? 'Skipping ahead' : run.safe !== null ? (run.won ? 'See how it ends' : 'Leave it there and see how it ends') : 'Skip ahead until it’s done'}</Button>}
         <div className="lines" aria-live="polite">
           {mine && <p className="mine">{mine.text}</p>}
           {voice.state === 'listening' ? <p className="theirs">Listening</p> : run.waiting === run.crew || voice.state === 'thinking' ? <p className="theirs wait"><b>{run.name.job}</b><span className="dots" aria-label="is answering"><i /><i /><i /></span></p> : theirs && <p className="theirs"><b>{run.name.job}</b>{theirs.text}</p>}
@@ -88,7 +88,7 @@ function Game({ s, again }: { s: Scenario; again: () => void }) {
         {pending ? <div className="confirm" role="alertdialog" aria-label="Confirm this order"><p>{pending.label}</p><Talk voice={voice} quiet /><Button look="primary" icon="check" autoFocus={!run.spoken} onClick={() => run.confirm()}>Confirm</Button><Button onClick={() => { run.cancel(); box.current?.focus(); }}>Cancel</Button></div>
           : <form className="say" onSubmit={send}>
             <Talk voice={voice} />
-            <input ref={box} value={text} onChange={(e) => setText(e.target.value)} maxLength={400} placeholder={`Ask the ${run.name.job.toLowerCase()} something`} aria-label={`Message to the ${run.name.job.toLowerCase()}`} autoComplete="off" enterKeyHint="send" />
+            <input ref={box} value={text} onChange={(e) => setText(e.target.value)} maxLength={400} placeholder={`Ask ${the(run.name.job)} something`} aria-label={`Message to ${the(run.name.job)}`} autoComplete="off" enterKeyHint="send" />
             <IconButton icon="send" label="Send" type="submit" disabled={!text.trim() || !!run.waiting} />
           </form>}
       </section>}
@@ -124,11 +124,12 @@ function Brief({ s, begin }: { s: Scenario; begin: (slow: boolean) => void }) {
   );
 }
 
-/** What the world just did, in a line of plain text. */
+/** What the world just did, in a line of plain text. When much happens at once, each line still gets time to be read. */
 function World({ run }: { run: Run }) {
-  const [shown, show] = useState<number | null>(null); const m = run.moment;
-  useEffect(() => { if (!m) return; show(m.n); const t = setTimeout(() => show(null), Math.max(6000, m.text.length * 75)); return () => clearTimeout(t); }, [m?.n]);
-  return <div className="world" role="status">{m && shown === m.n && run.phase !== 'debrief' && <p key={m.n}>{m.text}</p>}</div>;
+  const [at, show] = useState(0); const since = useRef(0); const { news } = run; const m = news[at]; const last = news.length - 1; const jump = at < last && (news[last].look || run.phase === 'ending');
+  useEffect(() => { since.current = Date.now(); }, [at, !!m]);
+  useEffect(() => { if (jump) { show(last); return; } if (!m) return; const t = setTimeout(() => show(at + 1), at < last ? Math.max(0, 2600 - (Date.now() - since.current)) : Math.max(6000, m.text.length * 75)); return () => clearTimeout(t); }, [at, last, jump]);
+  return <div className="world" role="status">{m && run.phase !== 'debrief' && <p key={at}>{m.text}</p>}</div>;
 }
 
 function Notes({ run, pass }: { run: Run; pass: (text: string) => void }) {
@@ -137,7 +138,7 @@ function Notes({ run, pass }: { run: Run; pass: (text: string) => void }) {
   return <ul className="notes">{list.map(([id, l]) => {
     const f = s.facts.find((x) => x.id === id)!; 
     const knows = f.known_by.some((k) => k.crew === run.crew) || `${run.crew}:${id}` in world.told;
-    return <li key={id}><p>{f.statement}</p><div><span>{source(s, f, l.from)}, {clockLabel(s.clock.start, l.minute)}</span>{!knows && <button type="button" className="textlink" disabled={!!run.waiting} onClick={() => pass(f.statement)}>Tell the {run.name.job.toLowerCase()}</button>}</div></li>;
+    return <li key={id}><p>{f.statement}</p><div><span>{source(s, f, l.from)}, {clockLabel(s.clock.start, l.minute)}</span>{!knows && <button type="button" className="textlink" disabled={!!run.waiting} onClick={() => pass(f.statement)}>Tell {the(run.name.job)}</button>}</div></li>;
   })}</ul>;
 }
 

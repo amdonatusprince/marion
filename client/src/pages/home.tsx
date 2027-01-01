@@ -23,7 +23,7 @@ export function Home() {
       <section className="pick" aria-label="Simulations">
         <h2>Five days that could have gone differently</h2>
         {error && <p className="problem">{error}</p>}
-        <ul>{cards ? cards.map((c) => <li key={c.id}><Link to={`/play/${c.id}`}><h3>{c.title}</h3><p>{c.hook}</p><span>{c.industry}, {c.date.split(' ').at(-1)}</span><Icon name="right" /></Link></li>) : !error && [0, 1, 2, 3, 4].map((i) => <li key={i} className="ghost" />)}</ul>
+        <ul>{cards ? cards.map((c) => <li key={c.id}><Link to={`/play/${c.id}`}><img src={`/pictures/${c.id}.jpg`} alt="" width={720} height={450} loading="lazy" /><div><h3>{c.title}</h3><p>{c.hook}</p></div><span>{c.industry}, {c.date.split(' ').at(-1)}</span><Icon name="right" /></Link></li>) : !error && [0, 1, 2, 3, 4].map((i) => <li key={i} className="ghost" />)}</ul>
       </section>
       <section className="own">
         <h2>Play your own incident report</h2>

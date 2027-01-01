@@ -18,11 +18,14 @@ export class Run {
   talk: Record<string, Line[]> = {};
   /** The crew member whose answer is on its way. */
   waiting: string | null = null;
-  moment: (Moment & { n: number }) | null = null;
+  news: (Moment & { look?: boolean })[] = [];
   error = '';
   slow = false;
-  /** Time runs faster while the player waits for an order to be carried out. */
-  fast = false;
+  /** How many times faster time runs while the player skips ahead. Zero when they don't. */
+  fast = 0;
+  /** The minute it ends if the player does nothing more, once they have already changed the ending. */
+  safe: number | null = null;
+  won = false;
   /** True when the order waiting for confirmation was spoken, so it can be confirmed by voice too. */
   spoken = false;
   private minute = 0;
@@ -69,7 +72,7 @@ export class Run {
     const now = performance.now(); const dt = Math.min(1, (now - this.last) / 1000); this.last = now;
     if (this.phase !== 'live' || this.holds.size) return;
     const before = Math.floor(this.minute * 60);
-    this.minute += dt / (this.s.clock.seconds_per_minute * (this.slow ? 2 : 1)) * (this.fast ? 12 : 1) * PACE;
+    this.minute += dt / (this.s.clock.seconds_per_minute * (this.slow ? 2 : 1)) * (this.fast || 1) * PACE;
     this.apply({ type: 'wait' }, false);
     if (Math.floor(this.minute * 60) !== before) this.changed();
   }
@@ -82,14 +85,21 @@ export class Run {
     if (keep || r.world.ending) this.log.push({ minute: at, action });
     for (const m of this.world.moments.slice(this.seen)) {
       this.onMoment?.(m);
-      if (m.kind === 'event' || m.kind === 'order') { this.fast = false; this.moment = { ...m, n: ++this.ids }; }
+      if (m.kind === 'event' || m.kind === 'order') this.news.push(m);
     }
-    if (this.world.moments.length !== this.seen) { this.seen = this.world.moments.length; this.changed(); }
+    if (this.world.moments.length !== this.seen) { this.seen = this.world.moments.length; this.ahead(); this.changed(); } else if (keep) this.ahead();
     if (this.world.ending && this.phase === 'live') { this.phase = 'ending'; this.stop(); this.changed(); }
     return r;
   }
 
-  skip() { this.fast = this.world.working.length > 0; this.changed(); }
+/** Lets the engine run on without the player, to see whether the ending has already changed. */
+  private ahead() {
+    if (this.world.ending || this.world.working.length || this.world.pending) { this.safe = null; if (!this.world.working.length) this.fast = 0; return; }
+    const end = act(this.s, this.world, this.s.clock.length, { type: 'wait' }).world; this.won = this.s.endings.find((e) => e.id === end.ending)?.outcome === 'averted';
+    this.safe = this.s.endings.find((e) => e.id === end.ending)?.outcome !== 'historical' ? end.minute : null;
+    if (this.safe === null) this.fast = 0;
+  }
+  skip() { this.fast = this.world.working.length ? 12 : this.safe === null ? 0 : Math.max(4, ((this.safe - this.minute) * this.s.clock.seconds_per_minute) / 5); this.changed(); }
   select(crew: string) { if (crew !== this.crew) { this.crew = crew; this.error = ''; this.changed(); } }
   look(object: string) { this.apply({ type: 'inspected', object }); this.changed(); }
 

@@ -736,7 +736,13 @@
    {
     "id": "control_line",
     "label": "",
-    "lost": null,
+    "lost": {
+     "all": [
+      "learned:not_passed_on"
+     ],
+     "any": [],
+     "none": []
+    },
     "from": "management",
     "to": "control"
    },

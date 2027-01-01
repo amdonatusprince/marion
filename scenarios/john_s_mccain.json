@@ -938,7 +938,7 @@
    },
    {
     "id": "ship_c",
-    "label": "Tanker",
+    "label": "Another tanker",
     "kind": "ship",
     "path": [
      {
