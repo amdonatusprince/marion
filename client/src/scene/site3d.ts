@@ -76,6 +76,8 @@ export class Site3D {
 
   constructor(private holder: HTMLElement, private data: Scene3D, private opts: { mode: 'home' | 'play'; still: boolean }) {
     const light = LIGHT[data.time_of_day];
+    // Somebody is working inside after dark.
+    if (data.time_of_day !== 'day') { this.m.window.color.set('#6b5330'); this.m.window.emissive.set('#ffc46b'); this.m.window.emissiveIntensity = 0.85; this.m.window.metalness = 0; }
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, opts.mode === 'home' ? 1.5 : 1.75));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = light.exposure;

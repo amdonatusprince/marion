@@ -227,7 +227,7 @@ const horn: Draw = (o, m) => {
 };
 const building: Draw = (o, m) => {
   const g = new THREE.Group(); g.add(mesh(box(o.w, o.h, o.d), m.concrete, [0, o.h / 2, 0])); g.add(mesh(box(o.w + 0.5, 0.3, o.d + 0.5), m.white, [0, o.h, 0]));
-  for (let x = -o.w / 2 + 1.6; x < o.w / 2 - 1; x += 2.6) for (const z of [-1, 1]) g.add(mesh(box(1.5, 1, 0.08), m.glass, [x, o.h * 0.62, (z * o.d) / 2]));
+  for (let x = -o.w / 2 + 1.6; x < o.w / 2 - 1; x += 2.6) for (const z of [-1, 1]) g.add(mesh(box(1.5, 1, 0.08), m.window, [x, o.h * 0.62, (z * o.d) / 2]));
   g.add(mesh(box(1.1, 2.1, 0.1), m.dark, [o.w * 0.1, 1.05, o.d / 2 + 0.02])); for (const x of [-0.25, 0.22]) g.add(mesh(box(2, 1.1, 1.6), m.steel, [o.w * x, o.h + 0.65, 0])); g.add(mesh(rod(0.05, 5, 8), m.steel, [o.w * 0.42, o.h + 2.5, 0])); return g;
 };
 const vehicle: Draw = (o, m) => {

@@ -86,6 +86,7 @@ export function materials() {
     asphalt: std('#5a5c5c', 0.95, 0),
     grating: std('#8b9496', 0.5, 0.6, { alphaMap: grating(), alphaTest: 0.5, side: THREE.DoubleSide }),
     glass: std('#20323a', 0.12, 0.6),
+    window: std('#20323a', 0.12, 0.6),
     red: std('#c8302e', 0.5, 0.1),
     orange: std('#f0782c', 0.55, 0.05),
     blue: std('#2f6fb3', 0.6, 0.05),
