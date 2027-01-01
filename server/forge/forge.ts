@@ -14,7 +14,12 @@ export type Forged =
 const VOICES = ['Charon', 'Kore', 'Orus', 'Leda', 'Fenrir', 'Aoede'];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').replace(/^(\d)/, 'n$1').slice(0, 40) || 'item';
 /** Shortens text, and drops any stray JSON that a model left on the end of it. */
-export const cut = (text: string, n: number) => { const s = text.replace(/["\]}]*\s*[{[]\s*".*$/s, '').trim(); return s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`; };
+/** Drops stray JSON from the end, then shortens long text to the last whole sentence that fits, or to a word when one sentence is too long. */
+export const cut = (text: string, n: number) => {
+  const s = text.replace(/["\]}]*\s*[{[]\s*".*$/s, '').trim(); if (s.length <= n) return s;
+  const whole = s.slice(0, n + 1).match(/^.*(?<!\b\w)[.!?][”"’)]*(?=\s+[A-Z0-9“"]|$)/s)?.[0];
+  return whole && whole.length > n * 0.4 ? whole : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`;
+};
 
 /** Moves solid objects apart when they overlap, so Gemini isn't asked to do arithmetic. The smaller one moves. */
 export function settle(objects: Pick<SceneObject, 'part' | 'x' | 'y' | 'z' | 'w' | 'h' | 'd'>[]) {
