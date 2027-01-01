@@ -22,35 +22,35 @@ Gemini never decides what happens. Code runs the clock, the hazards and the endi
 
 ## Video narration
 
-Under two minutes. The crew speaks in the pauses.
+Under two minutes, spoken over Marion being played from start to finish.
 
 Marion turns critical industry disasters into simulations you can play, powered by Gemini.
 
-Five real disasters. Oil and gas. Space. Defense. Energy. Aviation.
+A refinery. A space launch. A warship. A power grid. A passenger jet. Five real disasters, and this time, you're in charge.
 
-This is Texas, 2024. Minutes from now, this crew will open the wrong pipe, and two people will die. You're in charge. So ask.
+Let me show you.
 
-*(pause 10 seconds)*
+Texas, 2024. Two workers, two identical pipes. One is safe to open. The other is full of toxic gas. Minutes from now, they'll open the wrong one.
 
-Every crew member is a separate Gemini agent that knows only what that person knew. The warning signs are split between them, and they haven't told each other. Find the right one, and give the order.
+I can talk to anyone here. So I ask the workers how they know which pipe is right. They tell me they look for an unlocked red lock.
 
-*(pause 12 seconds)*
+Then I ask the day shift operator, who tells me locks don't mean anything on this unit.
 
-Everyone goes home.
+That's it. That's the disaster. Two people, each holding half the truth, and neither has told the other. In real life, nobody caught it, and two workers died.
 
-Then Marion shows you who knew, what nobody said, and the page of the official report behind it.
+This time, I tell them to wait, and I point out the right pipe. Everyone goes home.
 
-Now, give it a new accident report. Marion builds the simulation itself.
+It works because every crew member is a separate Gemini agent that knows only what that person knew. Gemini gives them a voice. Plain code decides what happens.
 
-One Gemini agent pulls out the facts, and code checks every quote. A second challenges who knew what. A third writes the rules. A fourth builds the world.
+Afterward, Marion shows me who knew, what nobody said, and the page of the report behind it.
 
-Code plays it fifteen hundred times, and sends the mistakes back to be fixed.
+But every industry has its own disasters. So I give Marion a new report, fifty-two pages long, and it builds the simulation itself.
 
-A person checks it and signs it off. Then the whole team can play.
+One Gemini agent finds the facts. A second challenges who knew what. A third writes the rules. A fourth builds the world. Then code plays it fifteen hundred times, and sends the mistakes back to be fixed.
 
-Gemini reads, writes and talks. Plain code decides what happens.
+I check it against the report, sign my name, and send it to my team.
 
-The official report on that refinery took sixteen months. The next crew can play the warning before their shift.
+The report on that refinery took sixteen months. The next crew shouldn't have to wait.
 
 Marion. Play the disaster. Stop the next one.
 
