@@ -1,6 +1,6 @@
-import { checkScenario, quoteOnPage, type Problem } from '../../shared/check.ts';
+import { checkScenario, quoteOnPage, SOFT, type Problem } from '../../shared/check.ts';
 import { inspectables } from '../../shared/engine.ts';
-import { Scenario, type Scene } from '../../shared/scenario.ts';
+import { Scenario, type Scene, type SceneObject } from '../../shared/scenario.ts';
 import { askJson } from '../gemini.ts';
 import { AuditorDraft, GiveawayDraft, InvestigatorDraft, PROMPTS, QuoteFixes, Scene2DDraft, Scene3DDraft, ViewChoice, WriterDraft } from './drafts.ts';
 import { asInput } from './pages.ts';
@@ -13,7 +13,21 @@ export type Forged =
 
 const VOICES = ['Charon', 'Kore', 'Orus', 'Leda', 'Fenrir', 'Aoede'];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').replace(/^(\d)/, 'n$1').slice(0, 40) || 'item';
-const cut = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
+/** Shortens text, and drops any stray JSON that a model left on the end of it. */
+export const cut = (text: string, n: number) => { const s = text.replace(/["\]}]*\s*[{[]\s*".*$/s, '').trim(); return s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`; };
+
+/** Moves solid objects apart when they overlap, so Gemini isn't asked to do arithmetic. The smaller one moves. */
+export function settle(objects: Pick<SceneObject, 'part' | 'x' | 'y' | 'z' | 'w' | 'h' | 'd'>[]) {
+  const solid = objects.filter((o) => !SOFT.has(o.part));
+  for (let pass = 0; pass < 60; pass++) {
+    let moved = false;
+    solid.forEach((a, i) => { for (const b of solid.slice(i + 1)) {
+      const dx = (a.w + b.w) / 2 - Math.abs(a.x - b.x); const dz = (a.d + b.d) / 2 - Math.abs(a.z - b.z); if (dx <= 0.05 || dz <= 0.05 || a.y >= b.y + b.h - 0.05 || b.y >= a.y + a.h - 0.05) continue;
+      const [small, big] = a.w * a.d <= b.w * b.d ? [a, b] : [b, a]; const axis = dx <= dz ? 'x' : 'z'; small[axis] += (small[axis] >= big[axis] ? 1 : -1) * (Math.min(dx, dz) + 0.1); moved = true;
+    } });
+    if (!moved) return;
+  }
+}
 
 /** Turns an accident report into a scenario. Gemini drafts, code checks, and a person approves. */
 export async function forge(pages: string[], source: { url: string; id: string }, progress: Progress = () => {}): Promise<Forged> {
@@ -148,6 +162,7 @@ async function writeRules(report: string, known: string, base: Base, job: string
       scene: stubScene(d.hazard_flag),
     };
     problems = checkScenario(scenario);
+    if (problems.length && process.env.FORGE_DEBUG) console.log(problems.slice(0, 12));
     if (!problems.length) return { ok: true, scenario: Scenario.parse(scenario) };
     progress('writing', `Fixing ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'} the checks found`);
     feedback = `\n\nYour last rules failed these checks:\n${problems.slice(0, 20).map((p) => `- ${p.where}: ${p.what}`).join('\n')}\nYour last rules were:\n${JSON.stringify(d)}\nReturn the full corrected rules.`;
@@ -173,6 +188,7 @@ async function buildScene(view: '3d_site' | '2d', pages: string[], report: strin
         if (o.basis === 'confirmed' && !quoteOnPage(pages, o.page, o.quote)) { o.basis = 'inferred'; notes.push(`Marked "${o.label}" as inferred, because its quote could not be found.`); }
         if (o.basis === 'inferred') { o.page = 0; o.quote = ''; }
       }
+      settle(d.objects);
       scene = { view, ...d, connections: d.connections.map((c) => ({ ...c, from: slug(c.from), to: slug(c.to) })), hazard: { ...d.hazard, source: slug(d.hazard.source), flag } };
     } else {
       const d = await askJson({ schema: Scene2DDraft, system: PROMPTS.scene2d, input, level: 'medium', timeoutMs: 200_000 });
@@ -187,6 +203,12 @@ async function buildScene(view: '3d_site' | '2d', pages: string[], report: strin
       };
     }
     problems = checkScenario({ ...scenario, scene }, pages);
+    // Looking around must never be enough to win. If it is, the clues go back to the people who knew them.
+    if (problems.length && problems.every((p) => p.where === 'scene')) {
+      const plain = structuredClone(scene) as any; for (const o of [...(plain.objects ?? []), ...(plain.places ?? []), ...(plain.gauges ?? [])]) o.reveals = [];
+      if (!checkScenario({ ...scenario, scene: plain }, pages).length) { scene = plain; problems = []; }
+    }
+    if (problems.length && process.env.FORGE_DEBUG) console.log(problems.slice(0, 5));
     if (!problems.length) return { ok: true, scenario: Scenario.parse({ ...scenario, scene }) };
     progress('building', `Fixing ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'} in the scene`);
     feedback = `\n\nYour last scene failed these checks:\n${problems.slice(0, 20).map((p) => `- ${p.where}: ${p.what}`).join('\n')}\nYour last scene was:\n${JSON.stringify(scene)}\nReturn the full corrected scene.`;

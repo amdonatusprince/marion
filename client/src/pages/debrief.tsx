@@ -38,7 +38,7 @@ export function DebriefView({ run, again }: { run: Run; again: () => void }) {
 
       <section className="about"><h2>What we changed</h2>
         <ul>{s.liberties.map((l) => <li key={l}>{l}</li>)}</ul>
-        <p>Everything else comes from <a href={s.source.url} target="_blank" rel="noreferrer">{s.source.title}</a>, published by the {s.source.publisher}. {s.review.note}</p>
+        <p>Everything else comes from {s.source.url ? <a href={s.source.url} target="_blank" rel="noreferrer">{s.source.title}</a> : s.source.title}, published by {s.source.url && !s.id.startsWith('r_') ? 'the ' : ''}{s.source.publisher}. {s.review.note}</p>
         <p>Crew lines are written by AI as you play. This is for practice, not for running a real site.</p>
       </section>
     </div></div>
@@ -46,7 +46,9 @@ export function DebriefView({ run, again }: { run: Run; again: () => void }) {
 }
 
 const Pages = ({ facts, run }: { facts: { page: number }[]; run: Run }) => <span className="pages">{[...new Set(facts.map((f) => f.page))].sort((a, b) => a - b).map((p) => <PageLink key={p} page={p} run={run} />)}</span>;
-const PageLink = ({ page, run }: { page: number; run: Run }) => <a href={run.s.source.page_links ? `${run.s.source.url}#page=${page}` : run.s.source.url} target="_blank" rel="noreferrer">page {page}</a>;
+const PageLink = ({ page, run }: { page: number; run: Run }) => <PageOf s={run.s} page={page} />;
+/** A link to the page that supports a fact. Uploaded reports stay with their owner, so those show only the number. */
+export const PageOf = ({ s, page }: { s: Scenario; page: number }) => (s.source.url ? <a href={s.source.page_links ? `${s.source.url}#page=${page}` : s.source.url} target="_blank" rel="noreferrer">page {page}</a> : <>page {page}</>);
 
 function Facts({ title, facts, note }: { title: string; facts: DebriefFact[]; note?: (f: DebriefFact) => ReactNode }) {
   const [all, setAll] = useState(false); const shown = all ? facts : facts.slice(0, 5);

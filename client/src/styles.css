@@ -74,11 +74,26 @@ h1:focus { outline: none; }
 .own { display: grid; gap: var(--s4); justify-items: start; } .own p { max-width: 64ch; color: var(--muted); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4) var(--s7); padding: var(--s9) var(--gutter) var(--s6); color: var(--muted); font-size: 14px; } footer p { max-width: 74ch; } footer a { color: var(--muted); }
 
+/* Your own report */
+.report { max-width: 760px; display: grid; gap: var(--s5); justify-items: start; } .report > *, .report section > * { max-width: 100%; }
+.report h1 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.08; letter-spacing: -.02em; } .report h2, dialog h2 { font-size: 24px; } .report .lead { font-size: 18px; max-width: 62ch; }
+.report section, .approve { width: 100%; display: grid; gap: var(--s4); justify-items: start; margin-top: var(--s6); } .small { font-size: 14px; color: var(--muted); max-width: 72ch; }
+.drop { width: 100%; min-height: 200px; display: grid; place-content: center; justify-items: center; gap: var(--s3); padding: var(--s5); border: 2px dashed var(--line); border-radius: var(--radius); text-align: center; } .drop.over { border-color: var(--orange); background: var(--raised); } .drop p { color: var(--muted); overflow-wrap: anywhere; }
+.mine-list { width: 100%; } .mine-list a { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 52px; border-top: 1px solid var(--line); text-decoration: none; } .mine-list a:hover { color: var(--orange); }
+.steps { display: grid; gap: var(--s5); padding: 0; list-style: none; } .steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--s4); align-items: start; color: var(--muted); } .steps li > span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--raised); font-weight: 700; } .steps li div { padding-top: 6px; } .steps b { font-weight: 400; }
+.steps .done { color: var(--text); } .steps .done > span { background: var(--higher); } .steps .now { color: var(--text); } .steps .now b { font-weight: 700; } .steps .now > span { background: var(--orange); color: var(--orange-ink); animation: breathe 1.6s ease-in-out infinite; } .steps .now p { color: var(--muted); } @keyframes breathe { 50% { opacity: .55; } }
+.plain { display: grid; gap: var(--s4); padding: 0; list-style: none; } .plain p { color: var(--muted); max-width: 68ch; }
+.preview { position: relative; height: min(52dvh, 520px); min-height: 280px; overflow: hidden; background: var(--raised); } .preview .top { position: relative; z-index: 1; } .preview .top .brand { background: var(--base); padding: var(--s2) var(--s3); border-radius: var(--radius); } .preview canvas { pointer-events: none; }
+.facts-list { width: 100%; display: grid; padding: 0; list-style: none; } .facts-list > li { display: grid; gap: var(--s2); padding: var(--s4) 0; border-top: 1px solid var(--line); } .statement { display: flex; justify-content: space-between; gap: var(--s4); align-items: start; } .statement .textlink { flex: none; min-height: 28px; } .facts-list blockquote { margin: 0; color: var(--muted); max-width: 68ch; overflow-wrap: anywhere; } .facts-list form { display: grid; gap: var(--s3); }
+.field { display: grid; gap: var(--s2); width: 100%; max-width: 480px; } .facts-list .field { max-width: none; } .field input, .field textarea { font: inherit; font-size: 16px; color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); min-height: var(--control); padding: var(--s2) var(--s3); width: 100%; resize: vertical; }
+.approve .tick { color: var(--text); align-items: start; padding-block: var(--s2); } .approve .tick input { flex: none; margin-top: 2px; } .approve .small { margin-top: calc(var(--s2) * -1); }
+dialog { margin: auto; width: min(440px, calc(100vw - 32px)); padding: var(--s5); border: 0; border-radius: var(--radius); background: var(--raised); color: var(--text); } dialog[open] { display: grid; gap: var(--s4); } dialog::backdrop { background: rgba(0, 0, 0, .6); }
+
 /* Playing */
 .game { position: fixed; inset: 0; overflow: hidden; }
 .brief { position: absolute; inset: 0; display: flex; align-items: flex-end; overflow: auto; }
 .sheet { width: min(620px, 100%); max-height: 100%; overflow: auto; padding: var(--s5) var(--gutter) var(--s6); background: var(--base); display: grid; gap: var(--s4); }
-.sheet h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -.02em; } .sheet .where { color: var(--muted); } .sheet .text { display: grid; gap: var(--s3); }
+.sheet h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -.02em; } .sheet h1.long { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; } .sheet .where { color: var(--muted); } .sheet .text { display: grid; gap: var(--s3); }
 .sheet .row { margin-top: var(--s2); }
 .backlink { display: inline-flex; align-items: center; gap: var(--s1); color: var(--muted); text-decoration: none; min-height: var(--control); justify-self: start; } .backlink:hover { color: var(--text); }
 .tick { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--control); cursor: pointer; color: var(--muted); } .tick input { width: 20px; height: 20px; accent-color: var(--orange); }

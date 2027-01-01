@@ -112,14 +112,16 @@ function Digits({ run }: { run: Run }) {
 }
 
 function Brief({ s, begin }: { s: Scenario; begin: (slow: boolean) => void }) {
-  const [slow, setSlow] = useState(false);
+  const [slow, setSlow] = useState(false); const row = useRef<HTMLDivElement>(null);
+  // Enter starts the game, but a long briefing still opens at the top.
+  useEffect(() => row.current?.querySelector('button')?.focus({ preventScroll: true }), []);
   return (
     <div className="brief"><div className="sheet">
       <Link to="/" className="backlink"><Icon name="back" size={18} />All simulations</Link>
-      <h1>{s.hook}</h1>
+      <h1 className={s.hook.length > 90 ? 'long' : ''}>{s.hook}</h1>
       <p className="where">{s.place[0].toUpperCase() + s.place.slice(1)}, {s.date}, {clockLabel(s.clock.start, 0)}</p>
       <div className="text">{s.seat.brief.map((b) => <p key={b}>{b}</p>)}<p>Ask your crew what they know. Each of them knows something the others don’t. Then give your orders.</p><p>Hold Space to talk on the radio, or type. What you say goes to Google’s Gemini, which plays the crew.</p></div>
-      <div className="row"><Button look="primary" autoFocus onClick={() => begin(slow)}>Take charge</Button><label className="tick"><input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />Run the clock at half speed</label></div>
+      <div className="row" ref={row}><Button look="primary" onClick={() => begin(slow)}>Take charge</Button><label className="tick"><input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />Run the clock at half speed</label></div>
     </div></div>
   );
 }

@@ -113,7 +113,7 @@ export function checkScenario(input: unknown, pages?: Pages): Problem[] {
 }
 
 /** Thin or flat parts that are expected to touch others. */
-const SOFT = new Set(['tag', 'lock', 'crew_marker', 'assembly_point', 'platform', 'building', 'pipe_rack', 'control_room', 'console', 'ladder', 'barrier']);
+export const SOFT = new Set(['tag', 'lock', 'crew_marker', 'assembly_point', 'platform', 'building', 'pipe_rack', 'control_room', 'console', 'ladder', 'barrier']);
 
 function checkScene3D(scene: Scene3D, flags: Set<string>, pages?: Pages): Problem[] {
   const problems: Problem[] = [];
