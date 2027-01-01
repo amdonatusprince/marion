@@ -19,9 +19,10 @@ export function gemini(): GoogleGenAI {
 export const safeError = (e: unknown) => String((e as Error)?.message ?? e).replaceAll(env.key || '\0', '[key]').slice(0, 300);
 
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
-/** closed means Gemini is refusing this key or its balance has run out. Trying again won't help. */
+/** closed means there is no key, Gemini is refusing it, or its money or daily allowance has run out. Trying again won't help. */
 export class GeminiError extends Error { closed = false; }
-export const isClosed = (e: unknown) => (e instanceof GeminiError ? e.closed : /\b(401|402|403)\b/.test(safeError(e)));
+const CLOSED = /\b(401|402|403)\b|\bper day\b|GEMINI_API_KEY is not set/;
+export const isClosed = (e: unknown) => (e instanceof GeminiError ? e.closed : CLOSED.test(safeError(e)));
 
 /** Gemini accepts a subset of JSON Schema, so drop the parts it doesn't use. */
 function forGemini(node: any): any {
@@ -33,7 +34,7 @@ function forGemini(node: any): any {
 export type Ask<T extends z.ZodType> = {
   schema: T;
   system: string;
-  /** A long text that several requests share. It goes first and is sent the same way every time, so Gemini charges 95% less for reading it again. */
+  /** A long text that several requests share. It goes first, which Gemini's repeat discount needs. In our tests the discount appeared only when the answer format also matched, so builds still pay full price. */
   document?: string;
   input: string;
   level?: 'minimal' | 'low' | 'medium' | 'high';
@@ -58,7 +59,7 @@ export async function askJson<T extends z.ZodType>({ schema, system, document, i
       const ask = input + note; const text = (words: string) => [{ type: 'text', text: words }];
       const call = gemini().interactions.create({
         model: READER,
-        // Gemini reads the thinking level, then the system text, then earlier turns. Any difference there would lose the discount on the document.
+        // Gemini reads the thinking level, then the system text, then earlier turns, so those stay the same for every step that shares a document.
         system_instruction: document ? WITH_DOCUMENT : system,
         input: document ? [{ type: 'user_input', content: text(document) }, { type: 'model_output', content: text('I have read it.') }, { type: 'user_input', content: text(`${system}\n\n${ask}`) }] : ask,
         generation_config: { thinking_level: document ? 'medium' : level },
@@ -74,7 +75,7 @@ export async function askJson<T extends z.ZodType>({ schema, system, document, i
     } catch (e) {
       last = safeError(e);
       // A bad key or an empty balance will not fix itself.
-      closed = /\b(401|402|403)\b/.test(last); if (closed || /\b400\b/.test(last)) break;
+      closed = CLOSED.test(last); if (closed || /\b400\b/.test(last)) break;
       if (attempt < tries) await pause(900 * 2 ** (attempt - 1) + Math.random() * 400);
     }
   }

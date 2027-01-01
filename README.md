@@ -6,7 +6,7 @@
 
 *A real answer from a Gemini crew member. The report documents that habit, and it led the crew to the wrong pipe.*
 
-**Live demo and video:** coming before the January 10 deadline. Until then, you can [run it yourself](#run-it-yourself).
+**[Play the live demo](https://marion-production-a1ee55cd.up.railway.app)**. The video is coming before the January 10 deadline.
 
 ---
 
@@ -57,7 +57,7 @@ One pattern runs through all five: **the people in charge were missing a piece o
 
 ## Upload your own report
 
-Five disasters are the start. A refinery, utility, airline or shipyard can upload an investigation report as a PDF, and Marion builds a simulation its own crews can play, in about three minutes.
+Five disasters are the start. A refinery, utility, airline or shipyard can upload an investigation report as a PDF, and Marion builds a simulation its own crews can play, in three to six minutes.
 
 ![A simulation Marion built from a public report on an explosion at a chemical plant, waiting for a person to check it](docs/upload.jpg)
 
@@ -186,7 +186,7 @@ sequenceDiagram
 | An order is misheard | The crew repeats it back, and nothing changes until you confirm. |
 | An agent returns broken data | Code checks the format and sends the exact error back, with a limited number of tries. |
 | Voice drops or the microphone is blocked | Marion tells you, and the same crew carries on in text. The clock waits while an answer is on its way. |
-| Someone hammers the public site | Each visitor and the whole site have limits on messages, voice calls and uploads. |
+| Someone hammers the public site | Each visitor and the whole site have limits on messages, voice calls and uploads. A daily limit in dollars stops report builds first, then everything else. |
 
 The Guard checks a spoken answer just after you hear it, because live speech can't be held back without an awkward delay. That is why a wrong statement is corrected openly and never affects the ending.
 
@@ -251,7 +251,7 @@ The gap is small, because Gemini keeps secrets well when told to. But in Marion 
 
 ### Can it turn a new report into a game?
 
-We gave the finished Forge seven public reports. All seven became playable and passed every automatic check, in 166 to 197 seconds each.
+We gave the finished Forge seven public reports. All seven became playable and passed every automatic check, in 166 to 197 seconds each. We then lowered the thinking level on two steps to save money and built the Dow report once more. It passed again, at about 40 cents by Google's list prices. Gemini was busy that time, and it took 346 seconds.
 
 | Report | Pages | View Gemini chose |
 |---|---|---|
@@ -284,7 +284,7 @@ To pass, every fact's quote must be on its page, the real outcome must happen if
 
 | Need | Choice | Why |
 |---|---|---|
-| Reading reports and building scenarios | `gemini-helium`, medium to high thinking | Its 1M-token context fits a whole report, and it returns structured data that code can check |
+| Reading reports and building scenarios | `gemini-helium`, medium thinking | Its 1M-token context fits a whole report, and it returns structured data that code can check |
 | Crew answers in text | `gemini-helium`, minimal thinking | Fast enough for a conversation |
 | Live crew voices | `gemini-live-1` | Low delay, a different voice for each person, and function calling for orders |
 | Checking answers during play | `gemini-helium`, low thinking | Live voice doesn't return structured data, so a second model does the checking |
@@ -292,6 +292,7 @@ To pass, every fact's quote must be on its page, the real outcome must happen if
 | 3D scenes | Three.js and a fixed parts kit | Every object can be checked, clicked and traced to a page, which a generated image can't offer |
 | 2D scenes | Canvas | Maps, ships and rooms stay sharp and load fast, even on a phone |
 | Danger you can hear | Web Audio, made in code | Hissing gas and alarms come from the right direction, with no sound files |
+| Hosting | Railway, from the `Dockerfile` in this repo | One small server and one disk. The Gemini key stays on the server |
 | Running the agents | Google Gen AI SDK with a simple step-by-step pipeline | Each step can be tested on its own, and there is no hidden framework behavior |
 
 **What we chose not to do**
@@ -340,7 +341,7 @@ npm run dev
 
 | Command | What it does |
 |---|---|
-| `npm test` | 102 fast tests. No key needed |
+| `npm test` | 104 fast tests. No key needed |
 | `npm run test:browser` | 17 browser tests of the production build, with a stand-in for Gemini. No key needed |
 | `npm run evals` | The crew, memory and debrief tests above. Uses your key |
 | `npm run build && npm start` | The production server |
