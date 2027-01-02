@@ -53,6 +53,10 @@ describe('debrief', () => {
     expect(d.unknown.map((f) => f.id)).toEqual(['isolation_works']);
     expect(d.ending.outcome).toBe('historical');
   });
+  it('never lists something untrue as a thing nobody knew', () => {
+    const wrong = fixture(); wrong.facts.find((f) => f.id === 'isolation_works')!.false_belief = true;
+    expect(debrief(wrong, playOut(wrong, [])).unknown).toEqual([]);
+  });
   it('credits the person who said it', () => {
     const w = act(s, replay(s, [{ minute: 1, action: { type: 'heard', crew: 'mechanic', facts: ['gauge_high'] } }]), 10, { type: 'wait' }).world;
     const d = debrief(s, w);

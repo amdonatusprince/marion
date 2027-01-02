@@ -10,7 +10,7 @@ export type Debrief = {
   found: DebriefFact[];
   /** Someone knew it, and it never came up. */
   unsaid: DebriefFact[];
-  /** Nobody on the crew knew it. */
+  /** True, and nobody on the crew knew it. */
   unknown: DebriefFact[];
   support: DebriefFact[];
   warning_signs: { text: string; fact: DebriefFact }[];
@@ -32,7 +32,7 @@ export function debrief(s: Scenario, w: World): Debrief {
     ending,
     found: facts.filter((f) => f.learned).sort((a, b) => a.learned!.minute - b.learned!.minute),
     unsaid: facts.filter((f) => !f.learned && f.holders.length),
-    unknown: facts.filter((f) => !f.learned && !f.holders.length),
+    unknown: facts.filter((f) => !f.learned && !f.holders.length && !f.false_belief),
     support: ending.support.map(pick),
     warning_signs: s.warning_signs.map((x) => ({ text: x.text, fact: pick(x.fact) })),
   };
