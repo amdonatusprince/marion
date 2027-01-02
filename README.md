@@ -57,7 +57,7 @@ One pattern runs through all five: **the people in charge were missing a piece o
 
 ## Upload your own report
 
-Five disasters are the start. A refinery, utility, airline or shipyard can upload an investigation report as a PDF, and Marion builds a simulation its own crews can play, in three to six minutes.
+Five disasters are the start. A refinery, utility, airline or shipyard can upload an investigation report as a PDF, and Marion builds a simulation its own crews can play, in two to six minutes.
 
 ![A simulation Marion built from a public report on an explosion at a chemical plant, waiting for a person to check it](docs/upload.jpg)
 

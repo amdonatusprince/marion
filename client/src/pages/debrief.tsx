@@ -30,9 +30,9 @@ export function DebriefView({ run, again }: { run: Run; again: () => void }) {
 
       {story !== 'failed' && <section><h2>How it came to this</h2>{story === 'loading' ? <div className="skeleton" aria-label="Writing your debrief"><i /><i /><i /></div> : <div className="story">{story.map((x) => <p key={x.text}>{x.text} <Pages facts={x.facts.map((f) => s.facts.find((y) => y.id === f)!)} run={run} /></p>)}</div>}</section>}
 
-      {d.unsaid.length > 0 && <Facts title="They knew, and it never came up" facts={d.unsaid} note={(f) => `${f.holders.every((h) => h.basis === 'inferred') ? 'Probably ' : ''}${list(f.holders.map((h) => the(h.job)))}${f.false_belief ? ', who had it wrong' : ''}`} />}
-      {wrong.length > 0 && <Facts title="You were told this, and it wasn’t true" facts={wrong} note={(f) => source(s, f, f.learned!.from)} />}
-      {d.unknown.length > 0 && <Facts title="Nobody on the crew knew" facts={d.unknown} />}
+      {d.unsaid.length > 0 && <Facts s={s} title="They knew, and it never came up" facts={d.unsaid} note={(f) => `${f.holders.every((h) => h.basis === 'inferred') ? 'Probably ' : ''}${list(f.holders.map((h) => the(h.job)))}${f.false_belief ? ', who had it wrong' : ''}`} />}
+      {wrong.length > 0 && <Facts s={s} title="You were told this, and it wasn’t true" facts={wrong} note={(f) => source(s, f, f.learned!.from)} />}
+      {d.unknown.length > 0 && <Facts s={s} title="Nobody on the crew knew" facts={d.unknown} />}
       <section><h2>Watch for these at work</h2><ul className="signs">{d.warning_signs.map((w) => <li key={w.text}>{w.text}</li>)}</ul></section>
       <section className="about"><h2>What Marion changed</h2>
         <ul>{s.liberties.map((l) => <li key={l}>{l}</li>)}</ul>
@@ -45,10 +45,10 @@ export function DebriefView({ run, again }: { run: Run; again: () => void }) {
 const Pages = ({ facts, run }: { facts: { page: number }[]; run: Run }) => <span className="pages">{[...new Set(facts.map((f) => f.page))].sort((a, b) => a - b).map((p) => <PageLink key={p} page={p} run={run} />)}</span>;
 const PageLink = ({ page, run }: { page: number; run: Run }) => <PageOf s={run.s} page={page} />;
 /** A link to the page that supports a fact. Uploaded reports stay with their owner, so those show only the number. */
-export const PageOf = ({ s, page }: { s: Scenario; page: number }) => (s.source.url ? <a href={s.source.page_links ? `${s.source.url}#page=${page}` : s.source.url} target="_blank" rel="noreferrer">page {page}</a> : <>page {page}</>);
+export const PageOf = ({ s, page }: { s: Scenario; page: number }) => (s.source.url ? <a href={s.source.page_links ? `${s.source.url}#page=${page}` : s.source.url} target="_blank" rel="noreferrer">page {page}</a> : <span>page {page}</span>);
 
-function Facts({ title, facts, note }: { title: string; facts: DebriefFact[]; note?: (f: DebriefFact) => string }) {
+function Facts({ s, title, facts, note }: { s: Scenario; title: string; facts: DebriefFact[]; note?: (f: DebriefFact) => string }) {
   const [all, setAll] = useState(false); const shown = all ? facts : facts.slice(0, 5);
-  return <section><h2>{title}</h2><ul className="facts">{shown.map((f) => <li key={f.id}><p>{f.statement}</p>{note && <span>{upper(note(f))}</span>}<a href={f.link} target="_blank" rel="noreferrer" title={`The report says: “${f.quote}”`}>page {f.page}</a></li>)}</ul>
+  return <section><h2>{title}</h2><ul className="facts">{shown.map((f) => <li key={f.id}><p>{f.statement}</p>{note && <span>{upper(note(f))}</span>}<span className="cite" title={`The report says: “${f.quote}”`}><PageOf s={s} page={f.page} /></span></li>)}</ul>
     {facts.length > 5 && !all && <button type="button" className="textlink" onClick={() => setAll(true)}>Show {facts.length - 5} more</button>}</section>;
 }

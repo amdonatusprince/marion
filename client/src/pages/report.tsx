@@ -29,7 +29,7 @@ function Upload() {
       <div className="upload">
         <div>
           <h1>Upload a report</h1>
-          <p>Get a simulation your team can play, in three to six minutes.</p>
+          <p>Get a simulation your team can play, in two to six minutes.</p>
           <div className={`drop ${over ? 'over' : ''}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop} aria-busy={!!busy}>
             <input ref={input} type="file" accept="application/pdf,.pdf" aria-label="Report" hidden onChange={(e) => { take(e.target.files?.[0]); e.target.value = ''; }} />
             {busy ? <p role="status">{busy}</p> : <><Button look="primary" icon="upload" onClick={() => input.current?.click()}>Choose a PDF</Button><p>Up to 25 MB and 320 pages</p></>}
@@ -74,7 +74,7 @@ function Progress({ r }: { r: Report }) {
   return (
     <><Header /><Page><div className="progress">
       <h1>Building your simulation</h1>
-      <p>{r.status === 'queued' ? 'Two other reports are being built. Yours is next.' : 'This takes three to six minutes. You can leave and come back.'}</p>
+      <p>{r.status === 'queued' ? 'Two other reports are being built. Yours is next.' : 'This takes two to six minutes. You can leave and come back.'}</p>
       <ol className="steps">{STEPS.map(([k, label], i) => <li key={k} className={i === at ? 'now' : ''} aria-current={i === at ? 'step' : undefined}>{i < at ? <Icon name="check" /> : <i />}<div>{label}{i === at && <p role="status">{r.note}</p>}</div></li>)}</ol>
       <Link to="/" className="button quiet">Play one while you wait</Link>
     </div></Page></>

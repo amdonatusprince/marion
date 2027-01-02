@@ -78,9 +78,12 @@ function Ask() {
   );
 }
 
+/** Kept after the first visit, so coming back from a simulation shows the page at once. */
+let kept: Card[] | null = null;
+
 export function Home() {
-  const [cards, set] = useState<Card[] | null>(null); const [error, setError] = useState('');
-  useEffect(() => { document.title = 'Marion'; api.cards().then(set, (e) => setError(e.message)); }, []);
+  const [cards, set] = useState(kept); const [error, setError] = useState('');
+  useEffect(() => { document.title = 'Marion'; if (!kept) api.cards().then((c) => set((kept = c)), (e) => setError(e.message)); }, []);
   return (
     <main className="home">
       {cards ? <Hero cards={cards} /> : <section className="hero"><div className="screen"><Header /></div>{error && <p className="pitch problem" role="alert">{error}</p>}</section>}
