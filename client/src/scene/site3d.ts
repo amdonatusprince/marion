@@ -44,6 +44,12 @@ export type Spot = { id: string; at: THREE.Vector3 };
 type Walker = { o: SceneObject; body: THREE.Group; key: string; path: THREE.Vector3[]; phase: number };
 
 const words = (s: string) => s.toLowerCase().split(/\W+/).map((w) => w.replace(/s$/, '')).filter((w) => w.length > 3);
+/** True when someone seen from here would stand in front of a building's wall instead of the site. */
+export function wallBehind(from: { x: number; z: number }, to: { x: number; z: number }, objects: SceneObject[]): boolean {
+  const walls = objects.filter((o) => o.part === 'building' || o.part === 'control_room'); const way = Math.atan2(to.x - from.x, to.z - from.z);
+  return [-0.3, 0, 0.3].some((turn) => [1, 2, 3, 4, 6, 8, 10, 12].some((m) => { const x = to.x + Math.sin(way + turn) * m; const z = to.z + Math.cos(way + turn) * m; return walls.some((o) => Math.abs(x - o.x) < o.w / 2 && Math.abs(z - o.z) < o.d / 2); }));
+}
+
 /** The figure in the scene that stands for a crew member, found by job title. */
 export function figureFor(crew: Crew, scene: Scene3D): SceneObject | undefined {
   const mine = words(crew.job);
@@ -240,8 +246,8 @@ export class Site3D {
     const faces = w ? w.body.children[0].rotation.y : 0; const busy = person && this.data.objects.some((f) => f.part === 'flange' && Math.hypot(f.x - at.x, f.z - at.z) < 2.2 && Math.abs(f.y - at.y) < 2.5);
     const best = o.part === 'tag' ? Math.PI - 0.3 : person ? faces + (busy ? 2.5 : 0.5) : Math.atan2(-d.x - side.x * 0.35, -d.z - side.z * 0.35);
     const stand = (angle: number) => look.clone().add(new THREE.Vector3(Math.sin(angle) * back, back * 0.34, Math.cos(angle) * back));
-    for (const turn of [0, 0.35, -0.35, 0.7, -0.7, 1.05, -1.05, 1.5, -1.5, 2, -2, 2.6, -2.6]) { const p = stand(best + turn); if (this.open(look, p, o)) return [p, look]; }
-    return [stand(best), look];
+    const clear = [0, 0.35, -0.35, 0.7, -0.7, 1.05, -1.05, 1.5, -1.5, 2, -2, 2.6, -2.6].map((turn) => stand(best + turn)).filter((p) => this.open(look, p, o));
+    return [(person && clear.find((p) => !wallBehind(p, look, this.data.objects))) || clear[0] || stand(best), look];
   }
 
   private drift: [number, number] | null = null;
